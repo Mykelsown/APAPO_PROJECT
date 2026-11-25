@@ -1,0 +1,10 @@
+.git
+**/node_modules
+frontend/dist
+**/.env
+**/.env.*
+!**/.env.example
+backend/bin
+docs
+*.md
+.impeccable
