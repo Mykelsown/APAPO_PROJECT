@@ -8,6 +8,7 @@ exec > /var/log/apapo-setup.log 2>&1
 
 REPO_URL="https://github.com/Mykelsown/APAPO_PROJECT.git"
 BRANCH="master"
+DOMAIN=""   # e.g. apapo.duckdns.org for HTTPS (DNS must point here first); empty means plain HTTP
 APP_DIR="/opt/apapo"
 KIT="/opt/apapo-deploy"
 ENV_FILE="/etc/apapo.env"
@@ -166,15 +167,20 @@ fi
 if [ ! -f "$APP_DIR/Dockerfile" ]; then
   cp -r "$KIT/." "$APP_DIR/"
 fi
+PUBLISH=80:8080   # behind Caddy (deploy/enable-https.sh) only localhost may reach the app
+if docker ps -a --format "{{.Names}}" | grep -qx caddy; then PUBLISH=127.0.0.1:8080:8080; fi
 docker build -t apapo:latest "$APP_DIR"
 docker rm -f apapo >/dev/null 2>&1 || true
-docker run -d --name apapo --restart unless-stopped --env-file /etc/apapo.env -p 80:8080 apapo:latest
+docker run -d --name apapo --restart unless-stopped --env-file /etc/apapo.env -p "$PUBLISH" apapo:latest
 docker image prune -f >/dev/null
-echo "Apapo deployed. Check: curl http://localhost/healthz"
+echo "Apapo deployed. Check: curl http://127.0.0.1:8080/healthz"
 DEPLOYEOF
 chmod +x /usr/local/bin/apapo-deploy
 
 /usr/local/bin/apapo-deploy
 sleep 10
-curl -fsS http://localhost/healthz
+curl -fsS http://127.0.0.1:8080/healthz
+if [ -n "$DOMAIN" ] && [ -f "$APP_DIR/deploy/enable-https.sh" ]; then
+  bash "$APP_DIR/deploy/enable-https.sh" "$DOMAIN"
+fi
 echo "APAPO SETUP DONE"

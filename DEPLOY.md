@@ -31,17 +31,35 @@ tick **Dockerfile Present** only, smallest spec (about 1 vCPU, 1 GB). Add the va
 
 1. Compute > Instances > Create Instance: Ubuntu 22.04 or 24.04, smallest flavor with at least 1 GB RAM (2 GB is safer for the build), 20 GB disk, a keypair.
 2. Network: one that gives a public IP (or attach a floating IP after).
-3. Security group: allow inbound TCP 22 and 80.
-4. User Data: paste all of `deploy/vm-user-data.sh`. It generates the secrets on the VM.
+3. Security group: allow inbound TCP 22, 80 and 443.
+4. User Data: paste all of `deploy/vm-user-data.sh`. It generates the secrets on the VM. For HTTPS from the start, set `DOMAIN` at the top of the script to a name whose DNS already points at the VM's public IP.
 5. Wait about 5 to 8 minutes (first build), then open `http://<public-ip>/`.
 
 On the VM: setup log `sudo tail -50 /var/log/apapo-setup.log` (ends with `APAPO SETUP DONE`),
 redeploy after a new commit `sudo apapo-deploy`, app logs `sudo docker logs -f apapo`,
 reset the demo `sudo docker restart apapo`.
 
+## HTTPS on the VM
+
+`deploy/enable-https.sh` puts Caddy in front of the app. Caddy listens on ports 80 and 443, gets a free
+Let's Encrypt certificate for the domain and renews it by itself. The app container then listens on
+`127.0.0.1:8080` only, and every plain HTTP visit (by domain or by IP) is redirected to `https://<domain>`.
+
+1. Point the domain at the VM's public IP (for DuckDNS, set the IP on the DuckDNS page).
+2. Open inbound TCP 80 and 443 in the security group.
+3. On the VM, from the repository checkout: `sudo bash /opt/apapo/deploy/enable-https.sh <domain>`.
+   It ends with `HTTPS ready`.
+
+After that, `sudo apapo-deploy` keeps working as before: it sees the Caddy container and publishes the
+app on localhost only. The certificate is kept in the Docker volume `caddy_data`, so restarts and
+redeploys reuse it. Caddy logs: `sudo docker logs caddy`. nginx in the container takes the visitor's
+address from Caddy's `X-Forwarded-For`, so the API's per IP limits still see real users.
+
+Live today: https://apapo.duckdns.org
+
 ## Checks after deploying
 
-- `http://<host>/healthz` returns `{"status":"ok"}`.
+- `https://<host>/healthz` (or `http://` without HTTPS) returns `{"status":"ok"}`.
 - `http://<host>/` shows the app. Log in with `08012345678` and PIN `4821` (or `08098765432`, PIN `5912`).
 - In the logs, the `config:` line shows `provider=mock` and `encryption_key=set`.
 
