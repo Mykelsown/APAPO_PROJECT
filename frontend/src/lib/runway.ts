@@ -18,9 +18,9 @@ export function computeRunway(totalKobo: number) {
   const bufferKobo = Math.max(0, totalKobo - fixedBillsKobo - livingKobo)
 
   const shares: RunwayShare[] = [
-    { id: 'bills', name: 'Bills & Essentials', percent: 35, amountKobo: fixedBillsKobo, color: '#059669' }, // Emerald
-    { id: 'daily', name: 'Daily Spending', percent: 25, amountKobo: livingKobo, color: '#0284c7' }, // Sky
-    { id: 'savings', name: 'Emergency Savings', percent: 40, amountKobo: bufferKobo, color: '#6366f1' }, // Indigo
+    { id: 'bills', name: 'Bills & Essentials', percent: 35, amountKobo: fixedBillsKobo, color: '#548687' }, // Dark cyan
+    { id: 'daily', name: 'Daily Spending', percent: 25, amountKobo: livingKobo, color: '#d3d32b' }, // Canary
+    { id: 'savings', name: 'Emergency Savings', percent: 40, amountKobo: bufferKobo, color: '#2b6e07' }, // Apapo green
   ]
   return { dailyBurnKobo, runwayDays, shares }
 }

@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Account, BankCard as BankCardData } from '../../api/types'
 import { useBalancePrivacy } from '../../context/useBalancePrivacy'
+import { APAPO_SERIES, BANK_COLORS } from '../../lib/donut'
 import { formatKobo } from '../../lib/money'
-import { Badge, cx } from '../ui'
+import { Icon } from '../icons/ApapoIcons'
+import { Amount, Badge, cx } from '../ui'
 
 interface Props {
   cards: BankCardData[]
@@ -11,117 +13,23 @@ interface Props {
 }
 
 interface BankTheme {
-  bgColor: string
-  borderColor: string
-  accentColor: string
-  badgeBg: string
   tag: string
-  logoText: string
-  ringColor: string
 }
 
 const bankThemes: Record<string, BankTheme> = {
-  'Access Bank': {
-    bgColor: 'bg-[#003865]',
-    borderColor: 'border-[#004d8c]',
-    accentColor: 'text-[#F37023]',
-    badgeBg: 'bg-[#F37023]',
-    tag: 'Access Direct',
-    logoText: 'ACCESS',
-    ringColor: 'ring-[#F37023]',
-  },
-  GTBank: {
-    bgColor: 'bg-[#E05A10]',
-    borderColor: 'border-[#b84305]',
-    accentColor: 'text-white',
-    badgeBg: 'bg-black/25',
-    tag: 'GT Connect',
-    logoText: 'GTBANK',
-    ringColor: 'ring-[#E05A10]',
-  },
-  'Zenith Bank': {
-    bgColor: 'bg-[#D2232A]',
-    borderColor: 'border-[#a8141a]',
-    accentColor: 'text-white',
-    badgeBg: 'bg-black/25',
-    tag: 'Zenith Direct',
-    logoText: 'ZENITH',
-    ringColor: 'ring-[#D2232A]',
-  },
-  UBA: {
-    bgColor: 'bg-[#BA0C12]',
-    borderColor: 'border-[#8f090e]',
-    accentColor: 'text-white',
-    badgeBg: 'bg-black/25',
-    tag: 'UBA Global',
-    logoText: 'UBA',
-    ringColor: 'ring-[#BA0C12]',
-  },
-  'Kuda Bank': {
-    bgColor: 'bg-[#40196D]',
-    borderColor: 'border-[#2d0f50]',
-    accentColor: 'text-white',
-    badgeBg: 'bg-black/25',
-    tag: 'Kuda Vault',
-    logoText: 'KUDA',
-    ringColor: 'ring-[#40196D]',
-  },
-  'First Bank': {
-    bgColor: 'bg-[#002B49]',
-    borderColor: 'border-[#001e33]',
-    accentColor: 'text-[#F2C037]',
-    badgeBg: 'bg-[#F2C037] text-slate-900',
-    tag: 'First Direct',
-    logoText: 'FIRSTBANK',
-    ringColor: 'ring-[#F2C037]',
-  },
-  'Apex Bank': {
-    bgColor: 'bg-[#0f4c5c]',
-    borderColor: 'border-[#0a323d]',
-    accentColor: 'text-[#fb8500]',
-    badgeBg: 'bg-[#fb8500] text-slate-900',
-    tag: 'Apex Direct',
-    logoText: 'APEX',
-    ringColor: 'ring-[#fb8500]',
-  },
-  'Delta Trust Bank': {
-    bgColor: 'bg-[#1d3557]',
-    borderColor: 'border-[#112238]',
-    accentColor: 'text-[#48cae4]',
-    badgeBg: 'bg-[#48cae4] text-slate-900',
-    tag: 'Delta Vault',
-    logoText: 'DELTA',
-    ringColor: 'ring-[#48cae4]',
-  },
-  'Savanna Bank': {
-    bgColor: 'bg-[#b05817]',
-    borderColor: 'border-[#8f440d]',
-    accentColor: 'text-[#ffe8d6]',
-    badgeBg: 'bg-black/25',
-    tag: 'Savanna Rail',
-    logoText: 'SAVANNA',
-    ringColor: 'ring-[#b05817]',
-  },
-  'Harbor MFB': {
-    bgColor: 'bg-[#28536b]',
-    borderColor: 'border-[#1b3a4b]',
-    accentColor: 'text-[#90e0ef]',
-    badgeBg: 'bg-black/25',
-    tag: 'Harbor MFB',
-    logoText: 'HARBOR',
-    ringColor: 'ring-[#28536b]',
-  },
+  'Access Bank': { tag: 'Access Direct' },
+  GTBank: { tag: 'GT Connect' },
+  'Zenith Bank': { tag: 'Zenith Direct' },
+  UBA: { tag: 'UBA Global' },
+  'Kuda Bank': { tag: 'Kuda Vault' },
+  'First Bank': { tag: 'First Direct' },
+  'Apex Bank': { tag: 'Apex Direct' },
+  'Delta Trust Bank': { tag: 'Delta Vault' },
+  'Savanna Bank': { tag: 'Savanna Rail' },
+  'Harbor MFB': { tag: 'Harbor MFB' },
 }
 
-const defaultTheme: BankTheme = {
-  bgColor: 'bg-[#0f766e]',
-  borderColor: 'border-[#115e59]',
-  accentColor: 'text-teal-200',
-  badgeBg: 'bg-black/25',
-  tag: 'Open Rail',
-  logoText: 'BANK',
-  ringColor: 'ring-teal-500',
-}
+const defaultTheme: BankTheme = { tag: 'Open Rail' }
 
 /** Short balance for the small thumbnails, for example ₦185k. The full amount is in the tooltip. */
 function compactNaira(kobo: number): string {
@@ -142,6 +50,13 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
   const currentAccount = accounts.find((a) => a.bank_name === currentCard?.bank_name)
   const theme = currentCard ? (bankThemes[currentCard.bank_name] ?? defaultTheme) : defaultTheme
   const masked = currentAccount?.masked_number ?? '•••• 0000'
+  const accentOf = (name: string, i: number) => BANK_COLORS[name] ?? APAPO_SERIES[i % APAPO_SERIES.length]
+  const accent = currentCard ? accentOf(currentCard.bank_name, activeBankIndex) : APAPO_SERIES[0]
+  /** Dark glass card lit from one corner by the bank's colour, over adire cloth. */
+  const cardFace = {
+    backgroundColor: '#11140f',
+    backgroundImage: `radial-gradient(120% 90% at 100% 0%, ${accent}55 0%, transparent 55%), radial-gradient(80% 70% at 0% 100%, rgb(43 110 7 / 0.45) 0%, transparent 60%)`,
+  }
 
   function triggerCardFlip(targetIndex: number) {
     if (targetIndex === activeBankIndex || isFlipping || count <= 1) return
@@ -176,7 +91,7 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
 
   return (
     <div
-      className="@container rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-3"
+      className="@container surface rounded-[1.75rem] ring-1 ring-slate-200/80 dark:ring-slate-800 bg-white/90 dark:bg-slate-900/80 p-5 sm:p-6 space-y-4"
     >
       <style>{`
         @keyframes apapoCardFlip {
@@ -219,22 +134,18 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
               onClick={handlePrev}
               title="Previous bank card"
               aria-label="Previous bank card"
-              className="flex size-7 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+              className="press flex size-8 items-center justify-center rounded-xl ring-1 ring-slate-200 dark:ring-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:ring-teal-300 hover:text-teal-800 dark:hover:text-white"
             >
-              <svg className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
-              </svg>
+              <Icon.ChevronLeft className="size-4" />
             </button>
             <button
               type="button"
               onClick={handleNext}
               title="Next bank card"
               aria-label="Next bank card"
-              className="flex size-7 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+              className="press flex size-8 items-center justify-center rounded-xl ring-1 ring-slate-200 dark:ring-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:ring-teal-300 hover:text-teal-800 dark:hover:text-white"
             >
-              <svg className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
-              </svg>
+              <Icon.ChevronRight className="size-4" />
             </button>
           </div>
 
@@ -280,19 +191,20 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
               style={{
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
+                ...(currentCard.unavailable ? {} : cardFace),
               }}
               className={cx(
-                'absolute inset-0 flex flex-col justify-between rounded-2xl p-4 text-white border',
+                'on-dark absolute inset-0 flex flex-col justify-between rounded-[1.4rem] p-4 text-white border shadow-[0_24px_40px_-20px_rgb(0_0_0/0.6)]',
                 currentCard.unavailable
                   ? 'bg-slate-800 border-slate-700 opacity-80'
-                  : `${theme.bgColor} ${theme.borderColor}`,
+                  : 'border-white/10',
               )}
             >
               {/* Top Row: Bank identity & Contactless icon & Flip pill */}
               <div className="flex items-start justify-between gap-2">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-1.5">
-                    <span className={cx('text-xs sm:text-sm font-bold tracking-normal uppercase', theme.accentColor)}>
+                    <span className="font-display text-sm sm:text-base font-extrabold tracking-tight" style={{ color: accent }}>
                       {currentCard.bank_name}
                     </span>
                   </div>
@@ -307,19 +219,13 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
                   ) : (
                     <div className="flex items-center gap-2">
                       <div className="flex items-center gap-1 text-white/75" title="Open Banking Contactless Rail">
-                        <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                          <path strokeLinecap="round" d="M8.5 16.5a5 5 0 0 1 0-7" />
-                          <path strokeLinecap="round" d="M12 19a8.5 8.5 0 0 0 0-14" />
-                          <path strokeLinecap="round" d="M15.5 21.5a12 12 0 0 0 0-21" />
-                        </svg>
+                        <Icon.Contactless className="size-4" />
                       </div>
                       <span
                         className="rounded-full bg-black/25 hover:bg-black border border-white/20 px-2.5 py-0.5 text-[10px] font-bold text-white transition-colors flex items-center gap-1"
                       >
                         <span>Flip Details</span>
-                        <svg className="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
-                        </svg>
+                        <Icon.Flip className="size-3.5" />
                       </span>
                     </div>
                   )}
@@ -330,11 +236,11 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
               <div className="flex items-center justify-between">
                 <div
                   aria-hidden="true"
-                  className="relative h-7 w-9 rounded-md bg-amber-400 border border-amber-500 p-0.5"
+                  className="relative h-7 w-9 rounded-md bg-gradient-to-br from-canary-200 to-canary-500 border border-canary-600/60 p-0.5"
                 >
-                  <div className="size-full rounded-[3px] border border-amber-600 bg-amber-300 flex items-center justify-center">
-                    <div className="h-full w-px bg-amber-700" />
-                    <div className="w-full h-px bg-amber-700 absolute" />
+                  <div className="size-full rounded-[3px] border border-canary-700/50 flex items-center justify-center">
+                    <div className="h-full w-px bg-canary-800/60" />
+                    <div className="w-full h-px bg-canary-800/60 absolute" />
                   </div>
                 </div>
 
@@ -349,8 +255,8 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
                   <span className="text-[10px] font-medium text-white/70">
                     Available Balance
                   </span>
-                  <span className="text-[10px] font-mono text-emerald-300 font-medium flex items-center gap-1.5">
-                    <span className="size-1.5 rounded-full bg-emerald-400" />
+                  <span className="text-[10px] font-mono text-canary-300 font-medium flex items-center gap-1.5">
+                    <span className="size-1.5 rounded-full bg-canary-400 animate-breathe" />
                     Verified & Active
                   </span>
                 </div>
@@ -358,8 +264,8 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
                 {currentCard.unavailable ? (
                   <p className="text-xs text-amber-200 font-medium">Bank rail offline. Reconnecting...</p>
                 ) : (
-                  <p className="text-xl font-bold tabular-nums text-white">
-                    {formatKobo(currentCard.balance_kobo, hideBalance)}
+                  <p className="text-2xl font-extrabold text-white">
+                    <Amount key={currentCard.bank_name} kobo={currentCard.balance_kobo} hide={hideBalance} animate />
                   </p>
                 )}
               </div>
@@ -371,12 +277,13 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
                 transform: 'rotateY(180deg)',
+                ...(currentCard.unavailable ? {} : cardFace),
               }}
               className={cx(
-                'absolute inset-0 flex flex-col justify-between rounded-2xl py-4 sm:py-5 text-white border overflow-hidden',
+                'on-dark absolute inset-0 flex flex-col justify-between rounded-[1.4rem] py-4 sm:py-5 text-white border overflow-hidden',
                 currentCard.unavailable
                   ? 'bg-slate-800 border-slate-700 opacity-80'
-                  : `${theme.bgColor} ${theme.borderColor}`,
+                  : 'border-white/10',
               )}
             >
               {/* Magnetic Stripe */}
@@ -404,7 +311,7 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
               {/* Back Bottom */}
               <div className="px-5 sm:px-6 flex items-center justify-between text-[10px] text-white/70 border-t border-white/10 pt-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="size-1.5 rounded-full bg-emerald-400" />
+                  <span className="size-1.5 rounded-full bg-canary-400 animate-breathe" />
                   <span>Open Banking Consent Active</span>
                 </div>
 
@@ -412,9 +319,7 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
                   className="rounded-full bg-black/25 hover:bg-black border border-white/20 px-2.5 py-0.5 text-[10px] font-bold text-white transition-colors flex items-center gap-1"
                 >
                   <span>Flip to Front</span>
-                  <svg className="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
-                  </svg>
+                  <Icon.Flip className="size-3.5" />
                 </span>
               </div>
             </div>
@@ -431,10 +336,10 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
           </span>
         </div>
 
-        <div className="flex gap-2 overflow-x-auto pb-1">
+        <div className="no-scrollbar flex gap-2.5 overflow-x-auto px-1 pt-2 pb-2">
           {cards.map((c, idx) => {
             const isActive = idx === activeBankIndex
-            const t = bankThemes[c.bank_name] ?? defaultTheme
+            const tone = accentOf(c.bank_name, idx)
 
             return (
               <button
@@ -444,17 +349,17 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
                 aria-label={`Select ${c.bank_name} card`}
                 title={hideBalance ? c.bank_name : `${c.bank_name}: ${formatKobo(c.balance_kobo)}`}
                 className={cx(
-                  'group relative flex size-16 shrink-0 flex-col items-center justify-center gap-1 rounded-lg p-1 text-center transition-all duration-200 text-white cursor-pointer overflow-hidden',
-                  t.bgColor,
+                  'press group relative flex h-[4.5rem] w-[5.25rem] shrink-0 flex-col items-start justify-end gap-0.5 rounded-2xl bg-slate-950 p-2.5 text-left text-white cursor-pointer overflow-hidden transition-all duration-300',
                   isActive
-                    ? 'opacity-100 scale-[1.02]'
-                    : 'opacity-55 hover:opacity-90 hover:scale-[1.01]',
+                    ? 'opacity-100 -translate-y-1 ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-900'
+                    : 'opacity-60 hover:opacity-95 hover:-translate-y-0.5',
                 )}
+                style={{ backgroundImage: `radial-gradient(90% 90% at 100% 0%, ${tone}66, transparent 60%)`, ['--tw-ring-color' as string]: tone }}
               >
-                <span className={cx('w-full truncate text-[9px] font-bold tracking-normal uppercase', t.accentColor)}>
-                  {c.bank_name.split('')[0]}
+                <span className="w-full truncate text-[10px] font-extrabold uppercase tracking-wide" style={{ color: tone }}>
+                  {c.bank_name.replace(/ (Bank|Trust Bank|MFB)$/, '')}
                 </span>
-                <span className="w-full truncate text-[10px] font-bold tabular-nums text-white">
+                <span className="font-amount w-full truncate text-sm font-bold text-white">
                   {hideBalance ? '••••' : compactNaira(c.balance_kobo)}
                 </span>
               </button>

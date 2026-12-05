@@ -1,20 +1,197 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/jetbrains-mono";
 
 @custom-variant dark (&:is(.dark, .dark *));
 
+/*
+  Apapo design tokens.
+  Brand pair: Apapo Green #2B6E07 (trust, growth, money that is safe) and Canary #ECEC45
+  (the spark: totals, highlights, the one thing to look at). Dark Cyan was left out: next to the
+  green it reads muddy, while green and canary give a bright, high contrast, unmistakably Nigerian
+  pairing (think market umbrellas and kola).
+
+  The old teal and slate names are kept on purpose and repointed to the new palette, so every
+  existing class (bg-teal-700, text-slate-600, ...) picks up the new look without touching logic.
+*/
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --color-brand-50: #f0fdfa;
-  --color-brand-100: #ccfbf1;
-  --color-brand-200: #99f6e4;
-  --color-brand-300: #5eead4;
-  --color-brand-400: #2dd4bf;
-  --color-brand-500: #14b8a6;
-  --color-brand-600: #0d9488;
-  --color-brand-700: #0f766e;
-  --color-brand-800: #115e59;
-  --color-brand-900: #134e4a;
-  --color-brand-950: #042f2e;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Apapo Green (700 is the brand value). */
+  --color-teal-50: #f2f8ea;
+  --color-teal-100: #e1f0cf;
+  --color-teal-200: #c4e2a3;
+  --color-teal-300: #9dcd6c;
+  --color-teal-400: #79b541;
+  --color-teal-500: #5a9a22;
+  --color-teal-600: #3f8213;
+  --color-teal-700: #2b6e07;
+  --color-teal-800: #22570a;
+  --color-teal-900: #1c470d;
+  --color-teal-950: #0b2803;
+
+  --color-brand-50: #f2f8ea;
+  --color-brand-100: #e1f0cf;
+  --color-brand-200: #c4e2a3;
+  --color-brand-300: #9dcd6c;
+  --color-brand-400: #79b541;
+  --color-brand-500: #5a9a22;
+  --color-brand-600: #3f8213;
+  --color-brand-700: #2b6e07;
+  --color-brand-800: #22570a;
+  --color-brand-900: #1c470d;
+  --color-brand-950: #0b2803;
+
+  /* Success follows the brand green so "good" and "Apapo" feel the same. */
+  --color-emerald-50: #f2f8ea;
+  --color-emerald-100: #e1f0cf;
+  --color-emerald-200: #c4e2a3;
+  --color-emerald-300: #a9d67a;
+  --color-emerald-400: #8cc653;
+  --color-emerald-500: #5a9a22;
+  --color-emerald-600: #3f8213;
+  --color-emerald-700: #2b6e07;
+  --color-emerald-800: #22570a;
+  --color-emerald-900: #1c470d;
+  --color-emerald-950: #0b2803;
+
+  /* Canary (400 is the brand value). Use as a fill with dark text, never as text on white. */
+  --color-canary-50: #fdfde9;
+  --color-canary-100: #fbfbc6;
+  --color-canary-200: #f7f790;
+  --color-canary-300: #f1f162;
+  --color-canary-400: #ecec45;
+  --color-canary-500: #d3d32b;
+  --color-canary-600: #a6a61d;
+  --color-canary-700: #7b7b18;
+  --color-canary-800: #62621a;
+  --color-canary-900: #51511b;
+  --color-canary-950: #2e2e09;
+
+  /* Ink: neutrals with a faint green cast, so greys sit inside the brand instead of beside it. */
+  --color-slate-50: #f5f6f0;
+  --color-slate-100: #ebede4;
+  --color-slate-200: #dcdfd2;
+  --color-slate-300: #c0c5b4;
+  --color-slate-400: #8e9582;
+  --color-slate-500: #6b7261;
+  --color-slate-600: #50574a;
+  --color-slate-700: #3c4237;
+  --color-slate-800: #252922;
+  --color-slate-900: #171a14;
+  --color-slate-950: #0c0e0a;
+
+
+  /* Lagoon: Dark Cyan #548687 from the brand swatch, for secondary information (transfers, bills, info). */
+  --color-purple-50: #f0f6f6;
+  --color-purple-100: #dcebeb;
+  --color-purple-200: #bcd8d8;
+  --color-purple-300: #93bcbd;
+  --color-purple-400: #6c9fa0;
+  --color-purple-500: #548687;
+  --color-purple-600: #456f70;
+  --color-purple-700: #3a5b5c;
+  --color-purple-800: #324c4d;
+  --color-purple-900: #2c4142;
+  --color-purple-950: #182627;
+  --color-sky-50: #f0f6f6;
+  --color-sky-100: #dcebeb;
+  --color-sky-200: #bcd8d8;
+  --color-sky-300: #93bcbd;
+  --color-sky-400: #6c9fa0;
+  --color-sky-500: #548687;
+  --color-sky-600: #456f70;
+  --color-sky-700: #3a5b5c;
+  --color-sky-800: #324c4d;
+  --color-sky-900: #2c4142;
+  --color-sky-950: #182627;
+  --color-indigo-50: #f0f6f6;
+  --color-indigo-100: #dcebeb;
+  --color-indigo-200: #bcd8d8;
+  --color-indigo-300: #93bcbd;
+  --color-indigo-400: #6c9fa0;
+  --color-indigo-500: #548687;
+  --color-indigo-600: #456f70;
+  --color-indigo-700: #3a5b5c;
+  --color-indigo-800: #324c4d;
+  --color-indigo-900: #2c4142;
+  --color-indigo-950: #182627;
+  --color-blue-50: #f0f6f6;
+  --color-blue-100: #dcebeb;
+  --color-blue-200: #bcd8d8;
+  --color-blue-300: #93bcbd;
+  --color-blue-400: #6c9fa0;
+  --color-blue-500: #548687;
+  --color-blue-600: #456f70;
+  --color-blue-700: #3a5b5c;
+  --color-blue-800: #324c4d;
+  --color-blue-900: #2c4142;
+  --color-blue-950: #182627;
+  --color-cyan-50: #f0f6f6;
+  --color-cyan-100: #dcebeb;
+  --color-cyan-200: #bcd8d8;
+  --color-cyan-300: #93bcbd;
+  --color-cyan-400: #6c9fa0;
+  --color-cyan-500: #548687;
+  --color-cyan-600: #456f70;
+  --color-cyan-700: #3a5b5c;
+  --color-cyan-800: #324c4d;
+  --color-cyan-900: #2c4142;
+  --color-cyan-950: #182627;
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-rise: rise 600ms var(--ease-out-expo) both;
+  --animate-pop: pop 420ms var(--ease-spring) both;
+  --animate-fade: fade 400ms ease-out both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-orbit: orbit 14s linear infinite;
+  --animate-breathe: breathe 3.2s ease-in-out infinite;
+  --animate-toast-in: toast-in 480ms var(--ease-spring) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sheen {
+  from { transform: translateX(-120%) skewX(-18deg); }
+  to { transform: translateX(220%) skewX(-18deg); }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
 }
 
 html,
@@ -25,22 +202,174 @@ body,
 
 body {
   @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased;
+  font-feature-settings: "ss01", "cv11";
+  /* A warm canary glow top left and a green one bottom right, like light through a market awning. */
+  background-image:
+    radial-gradient(60rem 40rem at -10% -10%, rgb(236 236 69 / 0.16), transparent 60%),
+    radial-gradient(50rem 40rem at 110% 110%, rgb(43 110 7 / 0.12), transparent 60%);
+  background-attachment: fixed;
+}
+.dark body {
+  background-image:
+    radial-gradient(60rem 40rem at -10% -10%, rgb(236 236 69 / 0.06), transparent 60%),
+    radial-gradient(50rem 40rem at 110% 110%, rgb(43 110 7 / 0.18), transparent 60%);
 }
 
-/* Pure Flat Design: strictly zero shadows and zero glass/blur effects */
-*,
-::before,
-::after {
-  box-shadow: none !important;
-  text-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Every money figure lines up in columns. */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Display numerals for hero amounts. */
+.font-amount {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+
+/* Soft depth: cards float a little above the page instead of sitting flat on it. */
+.surface {
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.6) inset,
+    0 1px 2px rgb(12 14 10 / 0.04),
+    0 8px 24px -12px rgb(12 14 10 / 0.12);
+}
+.dark .surface {
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.04) inset,
+    0 10px 30px -14px rgb(0 0 0 / 0.6);
+}
+
+/* Frosted glass, used over the green hero and floating bars. */
+.glass {
+  background: rgb(255 255 255 / 0.62);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+.dark .glass {
+  background: rgb(23 26 20 / 0.62);
+}
+.glass-dark {
+  background: rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+
+/*
+  Adire texture. Adire is the Yoruba resist dyed cloth from Abeokuta, Ogun State: rows of
+  circles, dots and lines. A faint tile of it sits behind the hero instead of a generic gradient.
+*/
+.adire {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='white' stroke-opacity='0.09' stroke-width='1.2'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3Ccircle cx='48' cy='48' r='4'/%3E%3Cpath d='M38 10h20M38 16h20M38 22h20M6 42h20M6 48h20M6 54h20'/%3E%3Cg fill='white' fill-opacity='0.12' stroke='none'%3E%3Ccircle cx='16' cy='16' r='1.3'/%3E%3Ccircle cx='48' cy='48' r='1.3'/%3E%3Ccircle cx='32' cy='32' r='1.6'/%3E%3Ccircle cx='0' cy='32' r='1'/%3E%3Ccircle cx='64' cy='32' r='1'/%3E%3C/g%3E%3C/svg%3E");
+}
+.adire-ink {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%232b6e07' stroke-opacity='0.08' stroke-width='1.2'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3Ccircle cx='48' cy='48' r='4'/%3E%3Cpath d='M38 10h20M38 16h20M38 22h20M6 42h20M6 48h20M6 54h20'/%3E%3C/svg%3E");
+}
+
+/* Interaction helpers. */
+.press {
+  transition: transform 180ms var(--ease-spring), box-shadow 200ms ease, background-color 200ms ease, color 200ms ease, opacity 200ms ease;
+}
+.press:active:not(:disabled) {
+  transform: scale(0.965);
+}
+.lift {
+  transition: transform 260ms var(--ease-out-expo), box-shadow 260ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+.lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -16px rgb(43 110 7 / 0.35);
+}
+
+/* A light sweep across primary buttons on hover. */
+.sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+  z-index: -1;
+}
+.sheen:hover::after {
+  animation: sheen 900ms var(--ease-out-expo);
+}
+
+/* Children enter one after another. */
+.stagger > * {
+  animation: rise 640ms var(--ease-out-expo) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 70ms; }
+.stagger > *:nth-child(3) { animation-delay: 140ms; }
+.stagger > *:nth-child(4) { animation-delay: 210ms; }
+.stagger > *:nth-child(5) { animation-delay: 280ms; }
+.stagger > *:nth-child(6) { animation-delay: 350ms; }
+.stagger > *:nth-child(n + 7) { animation-delay: 400ms; }
+
+/* Bars that grow from the left when they appear. */
+.grow-x {
+  transform-origin: left center;
+  animation: grow-x 900ms var(--ease-out-expo) both;
+}
+
+/* Icon strokes draw themselves in (paths use pathLength="1"). */
+.icon-draw path,
+.icon-draw circle,
+.icon-draw rect {
+  stroke-dasharray: 1;
+  animation: draw 700ms var(--ease-out-expo) both;
+}
+
+/* Icon seeds (see components/icons). Canary on dark surfaces, a deeper olive on light ones. */
+:root {
+  --icon-accent: #b8b820;
+}
+.dark,
+.on-dark {
+  --icon-accent: #ecec45;
+}
+.apapo-seed {
+  fill: var(--icon-accent);
+  transition: transform 300ms var(--ease-spring);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.apapo-seed-stroke {
+  stroke: var(--icon-accent);
+}
+/* The seed pops when its control is hovered. */
+:is(a, button):hover .apapo-seed {
+  transform: scale(1.35);
+}
+
+.shimmer {
+  background-image: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.5) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+.dark .shimmer {
+  background-image: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.06) 50%, transparent 100%);
 }
 
 /* Modern sleek scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+  scrollbar-color: rgba(142, 149, 130, 0.35) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -51,11 +380,11 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
+  background: rgba(142, 149, 130, 0.3);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.45);
+  background: rgba(142, 149, 130, 0.5);
 }
 ::-webkit-scrollbar-button {
   display: none !important;
@@ -77,13 +406,21 @@ body {
   height: 0 !important;
 }
 
+::selection {
+  background: #ecec45;
+  color: #0c0e0a;
+}
+
 :focus-visible {
   @apply outline-2 outline-offset-2 outline-brand-600;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
 }

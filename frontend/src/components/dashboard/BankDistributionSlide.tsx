@@ -61,7 +61,7 @@ export function BankDistributionSlide({ bankCards, totalKobo }: Props) {
                   strokeWidth={isHovered ? 24 : 18}
                   strokeDasharray={slice.strokeDasharray}
                   strokeDashoffset={slice.strokeDashoffset}
-                  className="cursor-pointer transition-all duration-200"
+                  className="cursor-pointer transition-[stroke-width] duration-300 ease-[var(--ease-spring)]"
                   onMouseEnter={() => setHoveredBank(slice.name)}
                   onMouseLeave={() => setHoveredBank(null)}
                   onClick={() => setSelectedBank(selectedBank === slice.name ? null : slice.name)}
@@ -76,7 +76,7 @@ export function BankDistributionSlide({ bankCards, totalKobo }: Props) {
             <span className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate max-w-[120px]">
               {activeBankSlice?.name ?? 'All Banks'}
             </span>
-            <span className="text-base font-bold tabular-nums text-slate-900 dark:text-white">
+            <span className="font-amount text-lg font-extrabold text-slate-900 dark:text-white">
               {formatKobo(activeBankSlice ? activeBankSlice.amountKobo : totalKobo, hideBalance)}
             </span>
             <span className="text-[11px] font-bold text-teal-700 dark:text-teal-400">
@@ -101,12 +101,12 @@ export function BankDistributionSlide({ bankCards, totalKobo }: Props) {
                   onMouseLeave={() => setHoveredBank(null)}
                   onClick={() => setSelectedBank(selectedBank === b.name ? null : b.name)}
                   className={cx(
-                    'flex items-center justify-between gap-2 px-3 py-2 rounded-xl transition-colors cursor-pointer text-xs',
-                    isHovered ? 'bg-slate-100 dark:bg-slate-800' : 'hover:bg-slate-50 dark:hover:bg-slate-800',
+                    'flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl transition-all duration-300 cursor-pointer text-xs',
+                    isHovered ? 'bg-slate-100 dark:bg-slate-800 translate-x-1' : 'hover:bg-slate-50 dark:hover:bg-slate-800',
                   )}
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="size-2.5 rounded-full shrink-0" style={{ backgroundColor: b.color }} />
+                    <span className={cx('size-2.5 rounded-full shrink-0 transition-transform duration-300', isHovered && 'scale-150')} style={{ backgroundColor: b.color }} />
                     <span className="font-semibold text-slate-900 dark:text-slate-100 truncate">{b.name}</span>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">

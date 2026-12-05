@@ -4,6 +4,7 @@ import { formatKobo } from '../../lib/money'
 import { Button, Card, cx, useToast } from '../ui'
 import { TransactionReceiptModal } from './TransactionReceiptModal'
 import { TransactionRow } from './TransactionRow'
+import { Icon } from '../icons/ApapoIcons'
 
 const PAGE = 15
 
@@ -152,9 +153,7 @@ export function ActivityFeed({ transactions, bankNames, onOpenShield, onEditCate
             title="Download visible transactions as CSV"
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
           >
-            <svg className="size-3.5 text-teal-600 dark:text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-            </svg>
+            <Icon.Download className="size-4 text-teal-600 dark:text-teal-400" />
             <span>Export CSV</span>
           </button>
 
@@ -168,9 +167,7 @@ export function ActivityFeed({ transactions, bankNames, onOpenShield, onEditCate
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
         <div className="relative flex-1">
           <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 dark:text-slate-400">
-            <svg className="size-4" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-            </svg>
+            <Icon.Search className="size-4" />
           </span>
           <label htmlFor="feed-search" className="sr-only">
             Search transactions
@@ -261,7 +258,7 @@ export function ActivityFeed({ transactions, bankNames, onOpenShield, onEditCate
                     {group.rows.length} {group.rows.length === 1 ? 'transaction' : 'transactions'}
                   </span>
                 </div>
-                <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+                <ul className="stagger divide-y divide-slate-100 dark:divide-slate-800">
                   {group.rows.map((r, i) => (
                     <TransactionRow
                       key={r.id ?? `${r.bank_name}-${i}`}

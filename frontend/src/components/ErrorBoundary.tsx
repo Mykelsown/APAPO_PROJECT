@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { Button, Card } from './ui'
+import { Icon } from './icons/ApapoIcons'
 
 interface Props {
   children: ReactNode
@@ -34,9 +35,7 @@ export class ErrorBoundary extends Component<Props, State> {
         <div className="flex items-center justify-center p-6 min-h-[300px]">
           <Card role="alert" className="max-w-md w-full p-6 text-center space-y-4 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
             <div className="size-10 mx-auto rounded-xl bg-amber-100 dark:bg-amber-950 flex items-center justify-center text-amber-800 dark:text-amber-400">
-              <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
-              </svg>
+              <Icon.Warning className="size-5" />
             </div>
             <div>
               <h2 className="text-base font-bold text-slate-900 dark:text-white">Something went wrong</h2>
