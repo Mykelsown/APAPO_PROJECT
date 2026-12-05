@@ -45,9 +45,11 @@ else
 fi
 PUBLISH=80:8080   # behind Caddy (deploy/enable-https.sh) only localhost may reach the app
 if docker ps -a --format "{{.Names}}" | grep -qx caddy; then PUBLISH=127.0.0.1:8080:8080; fi
+NETWORK=""   # deploy/enable-postgres.sh creates apapo-net for the database
+if docker network inspect apapo-net >/dev/null 2>&1; then NETWORK="--network apapo-net"; fi
 docker build -t apapo:latest "$APP_DIR"
 docker rm -f apapo >/dev/null 2>&1 || true
-docker run -d --name apapo --restart unless-stopped --env-file "$ENV_FILE" -p "\$PUBLISH" apapo:latest
+docker run -d --name apapo \$NETWORK --restart unless-stopped --env-file "$ENV_FILE" -p "\$PUBLISH" apapo:latest
 docker image prune -f >/dev/null
 echo "Apapo deployed. Check: curl http://127.0.0.1:8080/healthz"
 DEPLOYEOF

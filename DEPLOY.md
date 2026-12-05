@@ -17,7 +17,7 @@ With no `DATABASE_URL`, all data is in memory: a restart or redeploy resets the 
 | `PROVIDER` | `mock` | Default in the image. |
 | `DEV_OTP` | `123456` | Default in the image. Demo sign in code. |
 | `TRUST_PROXY` | `true` | Default in the image (nginx in the container sets `X-Forwarded-For`). |
-| `DATABASE_URL` | leave unset | Set only to use Postgres; then a restart no longer resets the demo. |
+| `DATABASE_URL` | set by `deploy/enable-postgres.sh` | Postgres connection. Without it all data is in memory and every restart resets it. |
 | `ALLOWED_ORIGIN` | leave unset | Not needed: frontend and API share one origin. |
 
 ## Option A: Nobus Cube
@@ -57,6 +57,22 @@ address from Caddy's `X-Forwarded-For`, so the API's per IP limits still see rea
 
 Live today: https://apapo.duckdns.org
 
+## Postgres on the VM
+
+`deploy/enable-postgres.sh` gives the VM a database so data survives restarts and redeploys. Run it
+once on the VM: `sudo bash /opt/apapo/deploy/enable-postgres.sh` (it ends with `POSTGRES READY`).
+
+It runs `postgres:16-alpine` as the container `apapo-db` on a private Docker network `apapo-net`,
+with its data in the volume `apapo_pgdata`. The database is not published on any host port. The
+password is generated on the VM and stored in `/etc/apapo-db.env` and, as `DATABASE_URL`, in
+`/etc/apapo.env`. `apapo-deploy` joins the app to `apapo-net` whenever that network exists, and the
+API applies its migrations on start.
+
+Saved in Postgres: users, sessions, linked banks, payments, audit log, category overrides and limits.
+Still in memory: the simulated banks' balances, which return to their starting amounts after a
+restart. To start the demo from empty: `sudo docker exec apapo-db psql -U apapo -d apapo -c
+'DROP SCHEMA public CASCADE; CREATE SCHEMA public;'` and then `sudo docker restart apapo`.
+
 ## Automatic deploys (GitHub Actions)
 
 `.github/workflows/deploy.yml` runs the backend and frontend tests on every pull request into
@@ -70,8 +86,8 @@ The connection uses a separate SSH key that can do only two things. On the VM, i
 in the repository secret `APAPO_DEPLOY_KEY`. To replace it: make a new key pair, swap the public
 half in `authorized_keys` (keep the `command=...,restrict` prefix), and update the secret.
 
-Every deploy restarts the app and resets the in-memory demo data, so do not merge into `master`
-during a presentation.
+Every deploy restarts the app. With Postgres enabled, accounts and payments are kept, but the
+simulated bank balances reset, so avoid merging into `master` during a presentation.
 
 ## Checks after deploying
 
