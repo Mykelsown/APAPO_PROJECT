@@ -1,0 +1,97 @@
+# Tests every pull request into master. On every push to master (a merge), runs the
+# tests again and, if they pass, deploys to the Nobus VM.
+#
+# The deploy key only reaches /usr/local/bin/apapo-deploy-gate on the server, which
+# accepts "check" or "deploy" and nothing else. See DEPLOY.md, "Automatic deploys".
+# A deploy restarts the app, which resets the in-memory demo data.
+name: Test and deploy
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - run: go vet ./...
+      - run: go test -race ./...
+
+  frontend:
+    name: Frontend tests and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+
+  deploy:
+    name: Deploy to the Nobus VM
+    needs: [backend, frontend]
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    # One deploy at a time; a newer merge waits for the running one instead of cutting it off.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      DEPLOY_HOST: 102.223.38.110
+      DEPLOY_USER: ubuntu
+      SITE_URL: https://apapo.duckdns.org
+    steps:
+      - name: Load the deploy key
+        env:
+          APAPO_DEPLOY_KEY: ${{ secrets.APAPO_DEPLOY_KEY }}
+        run: |
+          if [ -z "$APAPO_DEPLOY_KEY" ]; then
+            echo "::error::Secret APAPO_DEPLOY_KEY is not set. See DEPLOY.md, Automatic deploys."
+            exit 1
+          fi
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$APAPO_DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # The server's host key, pinned so the runner never trusts an impostor.
+          echo "$DEPLOY_HOST ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE90UPsqbFG7GCw7fYDDk9GBe++OzcruzINVjPWjZu5t" > ~/.ssh/known_hosts
+
+      - name: Check the server is reachable
+        run: ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "$DEPLOY_USER@$DEPLOY_HOST" check
+
+      - name: Deploy
+        run: ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "$DEPLOY_USER@$DEPLOY_HOST" deploy
+
+      - name: Confirm the live site is healthy
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS "$SITE_URL/healthz"; then echo; echo "Live: $SITE_URL"; exit 0; fi
+            sleep 6
+          done
+          echo "::error::$SITE_URL/healthz did not answer after the deploy"
+          exit 1
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

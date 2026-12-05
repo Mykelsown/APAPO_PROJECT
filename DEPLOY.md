@@ -57,6 +57,22 @@ address from Caddy's `X-Forwarded-For`, so the API's per IP limits still see rea
 
 Live today: https://apapo.duckdns.org
 
+## Automatic deploys (GitHub Actions)
+
+`.github/workflows/deploy.yml` runs the backend and frontend tests on every pull request into
+`master`. When something is merged into `master`, it runs them again and, if they pass, connects
+to the VM and runs `apapo-deploy`, then checks `https://<domain>/healthz`. A deploy can also be
+started by hand from the Actions tab (Run workflow).
+
+The connection uses a separate SSH key that can do only two things. On the VM, its line in
+`~/.ssh/authorized_keys` forces `/usr/local/bin/apapo-deploy-gate`, which accepts `check` or
+`deploy` and refuses anything else, with no shell and no forwarding. The private half is stored
+in the repository secret `APAPO_DEPLOY_KEY`. To replace it: make a new key pair, swap the public
+half in `authorized_keys` (keep the `command=...,restrict` prefix), and update the secret.
+
+Every deploy restarts the app and resets the in-memory demo data, so do not merge into `master`
+during a presentation.
+
 ## Checks after deploying
 
 - `https://<host>/healthz` (or `http://` without HTTPS) returns `{"status":"ok"}`.
