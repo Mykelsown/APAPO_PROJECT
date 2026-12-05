@@ -3,14 +3,14 @@ import type { FeedRow } from '../api/types'
 export type TimeRange = '7d' | '30d' | 'all'
 
 export const CATEGORY_COLORS: Record<string, string> = {
-  'Food & Dining': '#0f766e', // teal-700
-  Transport: '#2563eb', // blue-600
-  Bills: '#d97706', // amber-600
-  Shopping: '#9333ea', // purple-600
-  'Airtime & Data': '#059669', // emerald-600
-  Health: '#e11d48', // rose-600
-  Transfer: '#475569', // slate-600
-  Other: '#64748b', // slate-500
+  'Food & Dining': '#2b6e07', // apapo green
+  Transport: '#d3d32b', // danfo yellow
+  Bills: '#548687', // dark cyan
+  Shopping: '#a6a61d', // olive
+  'Airtime & Data': '#79b541', // leaf
+  Health: '#d4553a', // clay
+  Transfer: '#50574a', // ink
+  Other: '#8e9582', // ink light
 }
 
 export interface CategoryStat {
@@ -159,7 +159,7 @@ export function computeSpending(
       totalKobo: stats.totalKobo,
       count: stats.count,
       percent: totalOutflowKobo > 0 ? Math.round((stats.totalKobo / totalOutflowKobo) * 100) : 0,
-      color: CATEGORY_COLORS[category] ?? '#64748b',
+      color: CATEGORY_COLORS[category] ?? '#8e9582',
     }))
     .sort((a, b) => b.totalKobo - a.totalKobo)
 

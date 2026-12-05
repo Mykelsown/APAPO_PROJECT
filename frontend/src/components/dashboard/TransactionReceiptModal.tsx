@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { FeedRow } from '../../api/types'
 import { formatKobo } from '../../lib/money'
 import { Badge, Button, useToast } from '../ui'
+import { Icon } from '../icons/ApapoIcons'
 
 interface Props {
   row: FeedRow | null
@@ -104,9 +105,7 @@ function ReceiptDialog({ row, onClose }: { row: FeedRow; onClose: () => void }) 
             className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
             aria-label="Close receipt"
           >
-            <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
-            </svg>
+            <Icon.Close className="size-5" />
           </button>
         </div>
 
@@ -188,16 +187,12 @@ function ReceiptDialog({ row, onClose }: { row: FeedRow; onClose: () => void }) 
         {/* Action Buttons */}
         <div className="flex gap-2 pt-2">
           <Button variant="secondary" onClick={handleDownloadCSV} className="flex-1 text-xs font-bold">
-            <svg className="size-3.5 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-            </svg>
+            <Icon.Download className="size-4 mr-1.5" />
             Download CSV
           </Button>
 
           <Button variant="secondary" onClick={handleCopy} className="flex-1 text-xs font-bold">
-            <svg className="size-3.5 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" />
-            </svg>
+            <Icon.Copy className="size-4 mr-1.5" />
             {copied ? 'Copied' : 'Share Receipt'}
           </Button>
 

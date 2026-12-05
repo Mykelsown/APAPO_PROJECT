@@ -5,6 +5,7 @@ import { useBalancePrivacy } from '../../context/useBalancePrivacy'
 import { formatKobo } from '../../lib/money'
 import { useAsync } from '../../lib/useAsync'
 import { Badge, Button, Card } from '../ui'
+import { Icon } from '../icons/ApapoIcons'
 
 export function InsightsCard({ feed = [] }: { feed?: FeedRow[] }) {
   const { hideBalance } = useBalancePrivacy()
@@ -41,9 +42,7 @@ export function InsightsCard({ feed = [] }: { feed?: FeedRow[] }) {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <span className="flex size-7 items-center justify-center rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800/60 text-teal-700 dark:text-teal-400">
-              <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />
-              </svg>
+              <Icon.Trend className="size-4" />
             </span>
             <div>
               <span className="text-xs font-semibold text-slate-900 dark:text-white block">Why Did My Money Move?</span>

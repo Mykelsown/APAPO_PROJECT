@@ -39,7 +39,7 @@ export function Dashboard() {
     dash.bank_cards.some((c) => !c.unavailable && c.balance_kobo > 0) || dash.total_balance_kobo > 0
 
   return (
-    <div className="space-y-8 pt-1">
+    <div className="stagger space-y-8 pt-1">
       {/* Pull to refresh indicator on touch screens */}
       <div
         aria-hidden={pull === 0}
@@ -56,6 +56,7 @@ export function Dashboard() {
         loading={loading}
         error={error}
         onSync={reload}
+        bankCards={dash.bank_cards}
       />
 
       {/* Breakdown charts and the connected-accounts showcase sit side by side on large screens */}

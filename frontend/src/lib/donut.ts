@@ -1,17 +1,20 @@
+/** Apapo chart series: canary, leaf, dark cyan, sage, olive, brand green. Readable on light and dark. */
+export const APAPO_SERIES = ['#ecec45', '#79b541', '#548687', '#c4e2a3', '#a6a61d', '#2b6e07']
+
 export const BANK_COLORS: Record<string, string> = {
-  'Access Bank': '#F37023',
-  GTBank: '#E05A10',
-  'Zenith Bank': '#D2232A',
-  UBA: '#BA0C12',
-  'Kuda Bank': '#40196D',
-  'First Bank': '#002B49',
-  'Apex Bank': '#0f766e',
-  'Delta Trust Bank': '#1d3557',
-  'Savanna Bank': '#b05817',
-  'Harbor MFB': '#28536b',
+  'Access Bank': APAPO_SERIES[0],
+  GTBank: APAPO_SERIES[1],
+  'Zenith Bank': APAPO_SERIES[2],
+  UBA: APAPO_SERIES[3],
+  'Kuda Bank': APAPO_SERIES[4],
+  'First Bank': APAPO_SERIES[5],
+  'Apex Bank': APAPO_SERIES[0],
+  'Delta Trust Bank': APAPO_SERIES[1],
+  'Savanna Bank': APAPO_SERIES[2],
+  'Harbor MFB': APAPO_SERIES[3],
 }
 
-export const FALLBACK_BANK_COLORS = ['#0f766e', '#0284c7', '#7c3aed', '#db2777', '#d97706', '#059669']
+export const FALLBACK_BANK_COLORS = APAPO_SERIES
 
 export const DONUT_RADIUS = 56
 

@@ -3,6 +3,7 @@ import { api } from '../../api/client'
 import { toApiError } from '../../api/errors'
 import { formatKobo } from '../../lib/money'
 import { Button, Card, Input, useToast } from '../ui'
+import { Icon } from '../icons/ApapoIcons'
 
 interface Props {
   open: boolean
@@ -77,20 +78,7 @@ function ScamShieldBody({
       <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
         <div className="flex items-center gap-3">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-400">
-            <svg
-              className="size-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="2"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M12 9v3.75m0-10.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285ZM12 16.5h.008v.008H12v-.008Z"
-              />
-            </svg>
+            <Icon.Shield className="size-6" draw />
           </div>
           <div>
             <h2 id="shield-title" className="text-lg font-bold text-slate-900 dark:text-white">

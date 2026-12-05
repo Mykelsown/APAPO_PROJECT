@@ -4,6 +4,7 @@ import { computeRunway } from '../../lib/runway'
 import { Card, cx } from '../ui'
 import { BankDistributionSlide } from './BankDistributionSlide'
 import { RunwaySlide } from './RunwaySlide'
+import { Icon } from '../icons/ApapoIcons'
 
 interface Props {
   bankCards: BankCard[]
@@ -11,8 +12,8 @@ interface Props {
 }
 
 const SLIDES = [
-  { label: 'Where Your Money Is', dot: 'bg-orange-400', aria: 'Show Where Your Money Is' },
-  { label: 'How Long Your Money Lasts', dot: 'bg-emerald-400', aria: 'Show How Long Your Money Lasts' },
+  { label: 'Where Your Money Is', dot: 'bg-canary-400', aria: 'Show Where Your Money Is' },
+  { label: 'How Long Your Money Lasts', dot: 'bg-teal-300', aria: 'Show How Long Your Money Lasts' },
 ] as const
 
 const arrowButton =
@@ -59,14 +60,10 @@ export function BreakdownCarousel({ bankCards, totalKobo }: Props) {
           {/* Slider Arrows */}
           <div className="flex items-center gap-1">
             <button type="button" onClick={toggle} title="Previous chart" aria-label="Previous chart" className={arrowButton}>
-              <svg className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
-              </svg>
+              <Icon.ChevronLeft className="size-4" />
             </button>
             <button type="button" onClick={toggle} title="Next chart" aria-label="Next chart" className={arrowButton}>
-              <svg className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
-              </svg>
+              <Icon.ChevronRight className="size-4" />
             </button>
           </div>
         </div>

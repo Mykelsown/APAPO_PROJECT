@@ -3,6 +3,7 @@ import { Card } from '../ui'
 import { RuleFlowDiagram } from './RuleFlowDiagram'
 import { RuleSimulator } from './RuleSimulator'
 import { RulesForm } from './RulesForm'
+import { Icon } from '../icons/ApapoIcons'
 
 export function RulesTab({ form }: { form: RulesFormState }) {
   const receivingAccount = form.accounts.find((a) => a.account_id === form.receivingId)
@@ -27,15 +28,15 @@ export function RulesTab({ form }: { form: RulesFormState }) {
           <h3 className="text-xs font-semibold text-slate-400">Apapo Guarantee</h3>
           <ul className="space-y-2 text-xs text-slate-300">
             <li className="flex items-start gap-2">
-              <span className="text-emerald-400 font-bold">✓</span>
+              <span className="text-emerald-400 font-bold"><Icon.Check className="size-3" /></span>
               <span>Double-entry balance verification on every credit.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-emerald-400 font-bold">✓</span>
+              <span className="text-emerald-400 font-bold"><Icon.Check className="size-3" /></span>
               <span>Automated distribution capped strictly at 100%.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-emerald-400 font-bold">✓</span>
+              <span className="text-emerald-400 font-bold"><Icon.Check className="size-3" /></span>
               <span>Unverified or flagged credits are held safely without auto-splitting.</span>
             </li>
           </ul>

@@ -1,5 +1,6 @@
 import type { Account, DestinationInput } from '../../api/types'
 import { Card } from '../ui'
+import { Icon } from '../icons/ApapoIcons'
 
 interface Props {
   receivingAccount: Account | undefined
@@ -55,9 +56,7 @@ export function RuleFlowDiagram({ receivingAccount, destinations, accounts, tota
           {/* Main Retained Branch */}
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 p-3 flex items-center justify-between">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="flex size-5 shrink-0 items-center justify-center rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 text-[10px] font-bold">
-                ✓
-              </span>
+              <span className="flex size-5 shrink-0 items-center justify-center rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 text-[10px] font-bold"><Icon.Check className="size-3" /></span>
               <div className="min-w-0">
                 <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
                   Retained in {receivingBankName}

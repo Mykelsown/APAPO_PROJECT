@@ -2,7 +2,8 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { api, apiMode } from '../../api/client'
 import { toApiError } from '../../api/errors'
 import type { RecentRecipient, Recipient } from '../../api/types'
-import { Button, Card, Input } from '../../components/ui'
+import { AmountDisplay, AmountKeypad } from '../../components/pay/AmountKeypad'
+import { Button, Card, Input, cx } from '../../components/ui'
 import { demoPayees } from '../../lib/demoPayees'
 import { parseNairaToKobo } from '../../lib/money'
 import { useAsync } from '../../lib/useAsync'
@@ -142,6 +143,7 @@ export function AmountStep({ initialAmount = '', initialRecipient, loading, erro
     <form onSubmit={submit} noValidate className="space-y-5">
       <Card className="space-y-5 p-6 border border-slate-200 dark:border-slate-800 dark:bg-slate-900">
         <div>
+          <AmountDisplay kobo={kobo} />
           <Input
             label="Transfer Amount (NGN)"
             inputMode="decimal"
@@ -154,31 +156,39 @@ export function AmountStep({ initialAmount = '', initialRecipient, loading, erro
           />
 
           {/* Quick presets */}
-          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300 mr-1">Quick:</span>
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 text-[11px] font-bold text-slate-700 dark:text-slate-300">Quick:</span>
             {presets.map((p) => (
               <button
                 key={p}
                 type="button"
                 onClick={() => setAmount(p)}
-                className="rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-2.5 py-1 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                className={cx(
+                  'press rounded-full px-3 py-1.5 text-xs font-bold ring-1 cursor-pointer',
+                  amount === p
+                    ? 'bg-slate-950 text-canary-400 ring-slate-950 dark:bg-canary-400 dark:text-slate-950 dark:ring-canary-400'
+                    : 'bg-white text-slate-700 ring-slate-200 hover:ring-teal-400 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700',
+                )}
               >
                 ₦{p}
               </button>
             ))}
           </div>
+
+          {/* Touch keypad: the same amount, typed with big keys */}
+          <AmountKeypad onChange={setAmount} />
         </div>
 
         {/* Recipient Mode Tab */}
         <div className="space-y-3">
           <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200">Recipient Method</label>
-          <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+          <div className="grid grid-cols-2 gap-1 rounded-2xl bg-slate-100 dark:bg-slate-800 p-1">
             <button
               type="button"
               onClick={() => setMode('bank')}
-              className={`rounded-lg py-2 text-xs font-bold transition-all cursor-pointer ${
+              className={`press rounded-xl py-2.5 text-xs font-bold transition-all duration-300 cursor-pointer ${
                 mode === 'bank'
-                  ? 'bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-400 shadow-xs'
+                  ? 'bg-slate-950 text-white dark:bg-teal-700 shadow-[0_6px_14px_-8px_rgb(0_0_0/0.6)]'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -187,9 +197,9 @@ export function AmountStep({ initialAmount = '', initialRecipient, loading, erro
             <button
               type="button"
               onClick={() => setMode('phone')}
-              className={`rounded-lg py-2 text-xs font-bold transition-all cursor-pointer ${
+              className={`press rounded-xl py-2.5 text-xs font-bold transition-all duration-300 cursor-pointer ${
                 mode === 'phone'
-                  ? 'bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-400 shadow-xs'
+                  ? 'bg-slate-950 text-white dark:bg-teal-700 shadow-[0_6px_14px_-8px_rgb(0_0_0/0.6)]'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >

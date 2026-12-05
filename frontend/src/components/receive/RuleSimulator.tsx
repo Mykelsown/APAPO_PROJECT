@@ -1,6 +1,7 @@
 import { formatKobo } from '../../lib/money'
 import type { RulesForm } from './useRulesForm'
 import { Card } from '../ui'
+import { Icon } from '../icons/ApapoIcons'
 
 const BRANCH_TONES = [
   'border-blue-500 bg-blue-500/10 text-blue-300',
@@ -83,9 +84,7 @@ export function RuleSimulator({ form }: { form: Pick<RulesForm, 'accounts' | 're
 
         {/* Flow Connector Arrow */}
         <div className="flex items-center justify-center -my-1 text-white/40">
-          <svg className="size-4" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-          </svg>
+          <Icon.ArrowDown className="size-4" />
         </div>
 
         {/* Branch Nodes */}

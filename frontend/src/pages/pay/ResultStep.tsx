@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { api } from '../../api/client'
 import type { PaymentStatus, PreviewResponse } from '../../api/types'
 import { ShareReceiptModal } from '../../components/pay/ShareReceiptModal'
-import { Button, Card } from '../../components/ui'
+import { Amount, Button, Card, SuccessBurst } from '../../components/ui'
 import { formatKobo } from '../../lib/money'
 
 interface Props {
@@ -42,11 +42,9 @@ export function ResultStep({ status, preview, recipient, onRetry, onDone }: Prop
     return (
       <div className="space-y-4">
         <Card className="space-y-3 text-center">
-          <div aria-hidden className="mx-auto grid size-12 place-items-center rounded-full bg-emerald-50 text-2xl text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
-            ✓
-          </div>
+          <SuccessBurst />
           <h2 className="text-xl font-semibold">Payment sent</h2>
-          <p className="text-3xl font-bold tabular-nums">{formatKobo(preview.total_amount_kobo)}</p>
+          <p className="text-4xl font-extrabold"><Amount kobo={preview.total_amount_kobo} animate /></p>
           <p className="text-sm text-slate-700 dark:text-slate-300 font-medium">To {recipient}</p>
         </Card>
         <Card>

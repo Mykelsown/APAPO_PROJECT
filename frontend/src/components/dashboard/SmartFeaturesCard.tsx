@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Card } from '../ui'
+import { Icon } from '../icons/ApapoIcons'
 
 const FEATURES = [
   {
@@ -7,9 +8,7 @@ const FEATURES = [
     title: 'Split-Pay with Rollback',
     body: 'Combines balances from multiple accounts in one tap. Reverses earlier legs if any step fails.',
     icon: (
-      <svg className="size-4 text-teal-600 dark:text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
-      </svg>
+      <Icon.SplitPay className="size-4 text-teal-600 dark:text-teal-400" />
     ),
   },
   {
@@ -17,9 +16,7 @@ const FEATURES = [
     title: 'Split-Receive & Settlement',
     body: 'Automatically splits incoming money into your chosen savings and bank accounts.',
     icon: (
-      <svg className="size-4 text-emerald-600 dark:text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 4.5-15 15m0 0h11.25m-11.25 0V8.25" />
-      </svg>
+      <Icon.SplitReceive className="size-4 text-emerald-600 dark:text-emerald-400" />
     ),
   },
   {
@@ -27,9 +24,7 @@ const FEATURES = [
     title: 'Open Banking Consent',
     body: 'Safe, bank-approved connections. You can disconnect any bank at any time.',
     icon: (
-      <svg className="size-4 text-sky-600 dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.5M4.5 21V10.5" />
-      </svg>
+      <Icon.Bank className="size-4 text-sky-600 dark:text-sky-400" />
     ),
   },
 ]

@@ -32,11 +32,18 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={t.id}
             role={t.kind === 'error' ? 'alert' : 'status'}
             className={cx(
-              'pointer-events-auto w-full max-w-sm rounded-xl px-4 py-3 text-sm font-semibold text-white dark:ring-1 dark:ring-white/10',
-              t.kind === 'error' ? 'bg-red-700' : t.kind === 'success' ? 'bg-teal-700' : 'bg-slate-800',
+              'animate-toast-in pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-white shadow-[0_18px_40px_-16px_rgb(0_0_0/0.5)] ring-1 ring-white/10',
+              t.kind === 'error' ? 'bg-red-700' : t.kind === 'success' ? 'bg-teal-700' : 'bg-slate-900',
             )}
           >
-            {t.text}
+            <span
+              aria-hidden
+              className={cx(
+                'size-2.5 shrink-0 rounded-full animate-breathe',
+                t.kind === 'error' ? 'bg-red-200' : 'bg-canary-400',
+              )}
+            />
+            <span>{t.text}</span>
           </div>
         ))}
       </div>

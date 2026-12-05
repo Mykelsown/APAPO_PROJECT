@@ -1,15 +1,7 @@
+import { BANK_COLORS } from '../../lib/donut'
 import { formatKobo } from '../../lib/money'
 import type { BankFlowStat } from '../../lib/spendingStats'
 import { cx } from '../ui/cx'
-
-const BANK_ACCENTS: Record<string, { bg: string; bar: string }> = {
-  'Access Bank': { bg: 'bg-[#003865]', bar: '#F37023' },
-  GTBank: { bg: 'bg-[#E05A10]', bar: '#E05A10' },
-  'Zenith Bank': { bg: 'bg-[#D2232A]', bar: '#D2232A' },
-  UBA: { bg: 'bg-[#BA0C12]', bar: '#BA0C12' },
-  'Kuda Bank': { bg: 'bg-[#40196D]', bar: '#40196D' },
-  'First Bank': { bg: 'bg-[#002B49]', bar: '#002B49' },
-}
 
 interface Props {
   bankComparisonStats: BankFlowStat[]
@@ -36,7 +28,7 @@ export function BankFlowChart({ bankComparisonStats, totalInflowKobo, totalOutfl
       {/* Paired Bar Comparison per Bank */}
       <div className="space-y-3">
         {bankComparisonStats.map((b) => {
-          const styling = BANK_ACCENTS[b.bankName] ?? { bg: 'bg-slate-800', bar: '#0f766e' }
+          const styling = { bg: 'bg-slate-900', bar: BANK_COLORS[b.bankName] ?? '#2b6e07' }
           const inflowPct = Math.min(100, Math.round((b.inflowKobo / Math.max(totalInflowKobo, 1)) * 100))
           const outflowPct = Math.min(100, Math.round((b.outflowKobo / Math.max(totalOutflowKobo, 1)) * 100))
 

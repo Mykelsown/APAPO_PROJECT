@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Button, Card, Input } from '../../components/ui'
 import { formatKobo } from '../../lib/money'
+import { Icon } from '../../components/icons/ApapoIcons'
 
 interface Props {
   total: number
@@ -64,7 +65,7 @@ export function PinStep({ total, loading, error, onBack, onConfirm }: Props) {
           <div>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">Security Authorization</h2>
             <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Total to authorize: <span className="font-bold text-slate-900 dark:text-white">{formatKobo(total)}</span>
+              Total to authorize: <span className="font-amount text-sm font-bold text-slate-900 dark:text-white">{formatKobo(total)}</span>
             </p>
           </div>
           <button
@@ -86,9 +87,9 @@ export function PinStep({ total, loading, error, onBack, onConfirm }: Props) {
                   return (
                     <div
                       key={idx}
-                      className={`size-4 rounded-full transition-all duration-200 ${
+                      className={`size-4 rounded-full transition-all duration-300 ease-[var(--ease-spring)] ${
                         filled
-                          ? 'scale-110 bg-teal-700 dark:bg-teal-500 ring-2 ring-teal-500'
+                          ? 'scale-125 bg-canary-400 ring-4 ring-teal-700/80'
                           : 'border-2 border-slate-300 dark:border-slate-700 bg-transparent'
                       }`}
                     />
@@ -110,13 +111,13 @@ export function PinStep({ total, loading, error, onBack, onConfirm }: Props) {
             </div>
 
             {/* Scrambled Number Pad */}
-            <div className="mx-auto max-w-xs grid grid-cols-3 gap-2">
+            <div className="on-dark mx-auto grid max-w-xs grid-cols-3 gap-1.5 rounded-[1.75rem] bg-slate-950 p-3 shadow-[0_24px_40px_-24px_rgb(0_0_0/0.7)]">
               {keypadDigits.slice(0, 9).map((d) => (
                 <button
                   key={d}
                   type="button"
                   onClick={() => handleDigit(d)}
-                  className="h-12 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-lg font-bold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-700 active:scale-95 transition-all"
+                  className="press font-amount h-14 rounded-2xl text-2xl font-semibold text-white hover:bg-white/10 active:bg-canary-400 active:text-slate-950"
                 >
                   {d}
                 </button>
@@ -125,7 +126,7 @@ export function PinStep({ total, loading, error, onBack, onConfirm }: Props) {
               <button
                 type="button"
                 onClick={handleClear}
-                className="h-12 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition-all"
+                className="press flex h-14 items-center justify-center rounded-2xl text-xs font-bold text-white/70 hover:bg-white/10 hover:text-white"
               >
                 Clear
               </button>
@@ -133,7 +134,7 @@ export function PinStep({ total, loading, error, onBack, onConfirm }: Props) {
               <button
                 type="button"
                 onClick={() => handleDigit(keypadDigits[9])}
-                className="h-12 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-lg font-bold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-700 active:scale-95 transition-all"
+                className="press font-amount h-14 rounded-2xl text-2xl font-semibold text-white hover:bg-white/10 active:bg-canary-400 active:text-slate-950"
               >
                 {keypadDigits[9]}
               </button>
@@ -141,10 +142,10 @@ export function PinStep({ total, loading, error, onBack, onConfirm }: Props) {
               <button
                 type="button"
                 onClick={handleBackspace}
-                className="h-12 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition-all"
+                className="press flex h-14 items-center justify-center rounded-2xl text-xs font-bold text-white/70 hover:bg-white/10 hover:text-white"
                 aria-label="Delete last digit"
               >
-                ⌫
+                <Icon.Backspace className="size-6" />
               </button>
             </div>
           </div>
@@ -167,9 +168,7 @@ export function PinStep({ total, loading, error, onBack, onConfirm }: Props) {
       <div className="rounded-2xl border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/60 p-3.5 space-y-1.5">
         <div className="flex items-center justify-between text-xs">
           <div className="flex items-center gap-1.5 font-bold text-amber-900 dark:text-amber-300">
-            <svg className="size-3.5 text-amber-700 dark:text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M8.288 15.038a5.25 5.25 0 0 1 7.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 0 1 1.06 0Z" />
-            </svg>
+            <Icon.Signal className="size-4 text-amber-700 dark:text-amber-400" />
             <span>Unstable Internet or Data Drop?</span>
           </div>
           <button

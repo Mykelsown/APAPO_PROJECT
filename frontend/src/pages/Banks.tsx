@@ -6,19 +6,21 @@ import { Badge, Button, Card, Skeleton, useToast } from '../components/ui'
 import { useBalancePrivacy } from '../context/useBalancePrivacy'
 import { formatKobo } from '../lib/money'
 import { useAsync } from '../lib/useAsync'
+import { Icon } from '../components/icons/ApapoIcons'
 
+// Same colour per bank as the charts and cards (see lib/donut APAPO_SERIES).
 const bankStyles: Record<string, { dot: string; border: string; bg: string }> = {
-  'Access Bank': { dot: 'bg-orange-500', border: 'border-l-orange-500', bg: 'bg-orange-500/5' },
-  GTBank: { dot: 'bg-amber-500', border: 'border-l-amber-500', bg: 'bg-amber-500/5' },
-  'Zenith Bank': { dot: 'bg-rose-500', border: 'border-l-rose-500', bg: 'bg-rose-500/5' },
-  UBA: { dot: 'bg-red-500', border: 'border-l-red-500', bg: 'bg-red-500/5' },
-  'Kuda Bank': { dot: 'bg-purple-500', border: 'border-l-purple-500', bg: 'bg-purple-500/5' },
-  'First Bank': { dot: 'bg-blue-600', border: 'border-l-blue-600', bg: 'bg-blue-500/5' },
-  Opay: { dot: 'bg-emerald-500', border: 'border-l-emerald-500', bg: 'bg-emerald-500/5' },
-  'Apex Bank': { dot: 'bg-teal-600', border: 'border-l-teal-600', bg: 'bg-teal-500/5' },
-  'Delta Trust Bank': { dot: 'bg-indigo-600', border: 'border-l-indigo-600', bg: 'bg-indigo-500/5' },
-  'Savanna Bank': { dot: 'bg-amber-600', border: 'border-l-amber-600', bg: 'bg-amber-500/5' },
-  'Harbor MFB': { dot: 'bg-cyan-600', border: 'border-l-cyan-600', bg: 'bg-cyan-500/5' },
+  'Access Bank': { dot: 'bg-canary-400', border: 'border-l-canary-400', bg: 'bg-canary-400/5' },
+  GTBank: { dot: 'bg-teal-400', border: 'border-l-teal-400', bg: 'bg-teal-400/5' },
+  'Zenith Bank': { dot: 'bg-cyan-500', border: 'border-l-cyan-500', bg: 'bg-cyan-500/5' },
+  UBA: { dot: 'bg-teal-200', border: 'border-l-teal-200', bg: 'bg-teal-200/5' },
+  'Kuda Bank': { dot: 'bg-canary-600', border: 'border-l-canary-600', bg: 'bg-canary-600/5' },
+  'First Bank': { dot: 'bg-teal-700', border: 'border-l-teal-700', bg: 'bg-teal-700/5' },
+  Opay: { dot: 'bg-teal-400', border: 'border-l-teal-400', bg: 'bg-teal-400/5' },
+  'Apex Bank': { dot: 'bg-canary-400', border: 'border-l-canary-400', bg: 'bg-canary-400/5' },
+  'Delta Trust Bank': { dot: 'bg-teal-400', border: 'border-l-teal-400', bg: 'bg-teal-400/5' },
+  'Savanna Bank': { dot: 'bg-cyan-500', border: 'border-l-cyan-500', bg: 'bg-cyan-500/5' },
+  'Harbor MFB': { dot: 'bg-teal-200', border: 'border-l-teal-200', bg: 'bg-teal-200/5' },
 }
 
 export function Banks() {
@@ -251,7 +253,7 @@ export function Banks() {
               return (
                 <Card
                   key={acct.account_id}
-                  className={`flex flex-col justify-between p-5 space-y-4 transition-all border-l-4 ${bStyle.border} dark:bg-slate-900 dark:border-slate-800`}
+                  className={`lift flex flex-col justify-between p-5 space-y-4 border-l-4 ${bStyle.border} dark:bg-slate-900 dark:border-slate-800`}
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -280,9 +282,7 @@ export function Banks() {
 
                   <div className="border-t border-slate-100 dark:border-slate-800 pt-3 flex items-center justify-between">
                     <span className="text-[11px] text-slate-600 dark:text-slate-400 font-medium flex items-center gap-1">
-                      <svg className="size-3 text-emerald-500" viewBox="0 0 20 20" fill="currentColor">
-                        <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clipRule="evenodd" />
-                      </svg>
+                      <Icon.Check className="size-3.5 text-emerald-500" />
                       Consent Active
                     </span>
                     <div className="flex items-center gap-2">

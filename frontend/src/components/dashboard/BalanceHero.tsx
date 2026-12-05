@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom'
 import type { ApiError } from '../../api/errors'
+import type { BankCard } from '../../api/types'
 import { useBalancePrivacy } from '../../context/useBalancePrivacy'
+import { APAPO_SERIES, BANK_COLORS } from '../../lib/donut'
 import { formatKobo } from '../../lib/money'
 import { ErrorState } from '../ErrorState'
-import { cx } from '../ui'
+import { ApapoMark, Icon } from '../icons/ApapoIcons'
+import { Amount, cx } from '../ui'
 
 interface Props {
   totalKobo: number
@@ -12,72 +15,129 @@ interface Props {
   loading: boolean
   error: ApiError | null
   onSync: () => void
+  /** Per bank balances for the Apapo meter. Optional, display only. */
+  bankCards?: BankCard[]
 }
 
-/** The dark banner: combined balance, hide toggle, sync, and the three main actions. */
-export function BalanceHero({ totalKobo, bankCount, anyDown, loading, error, onSync }: Props) {
+/** Same colour per bank as the charts, so a bank is recognisable everywhere. */
+const bankColor = (name: string, i: number) => BANK_COLORS[name] ?? APAPO_SERIES[i % APAPO_SERIES.length]
+
+function compact(kobo: number): string {
+  const n = kobo / 100
+  if (n >= 1_000_000) return `₦${+(n / 1_000_000).toFixed(1)}M`
+  if (n >= 1_000) return `₦${+(n / 1_000).toFixed(1)}k`
+  return `₦${Math.round(n)}`
+}
+
+const ACTIONS = [
+  { to: '/receive', label: 'Split-Receive', hint: 'Divide what comes in', icon: Icon.SplitReceive },
+  { to: '/banks', label: 'Link Bank', hint: 'Add an account', icon: Icon.Bank },
+  { to: '/aggregator', label: 'Insights', hint: 'Where it all goes', icon: Icon.Insights },
+]
+
+/**
+ * The Apapo pot: your total across every bank on dark green, over a faint adire cloth.
+ * The meter under the amount shows how much of the pot sits in each bank.
+ */
+export function BalanceHero({ totalKobo, bankCount, anyDown, loading, error, onSync, bankCards = [] }: Props) {
   const { hideBalance, toggleHideBalance } = useBalancePrivacy()
+  const live = bankCards.filter((c) => !c.unavailable && c.balance_kobo > 0)
+  const liveTotal = live.reduce((s, c) => s + c.balance_kobo, 0)
 
   return (
     <section
       aria-labelledby="total-label"
-      className="relative overflow-hidden rounded-3xl border border-teal-800 bg-[#042f2e] p-6 sm:p-8 text-white"
+      className="on-dark relative isolate overflow-hidden rounded-[2rem] bg-[#0f2a06] p-5 text-white shadow-[0_30px_60px_-30px_rgb(11_40_3/0.9)] sm:p-8"
     >
-      <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="flex size-2 rounded-full bg-emerald-400" />
-            <p id="total-label" className="text-xs font-medium text-white/70">
+      {/* Light, cloth and the ring */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(40rem_26rem_at_0%_0%,#2b6e07_0%,transparent_60%),radial-gradient(30rem_22rem_at_100%_100%,rgb(236_236_69/0.22)_0%,transparent_65%)]" />
+      <div aria-hidden className="adire absolute inset-0 -z-10 opacity-80" />
+      <ApapoMark className="pointer-events-none absolute -top-24 -right-24 -z-10 size-80 opacity-[0.12]" spin />
+
+      <div className="grid gap-7 lg:grid-cols-[1.35fr_1fr] lg:items-end">
+        <div className="min-w-0 space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="relative flex size-2.5">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-canary-400 opacity-70 motion-reduce:animate-none" />
+              <span className="relative inline-flex size-2.5 rounded-full bg-canary-400" />
+            </span>
+            <p id="total-label" className="text-xs font-semibold tracking-wide text-white/75">
               Total Combined Balance
             </p>
-            <span className="rounded-full bg-teal-900 border border-teal-700 px-2.5 py-0.5 text-[10px] font-semibold text-teal-200">
+            <span className="glass-dark rounded-full px-2.5 py-0.5 text-[10px] font-bold text-canary-200">
               {bankCount} Banks Linked
             </span>
           </div>
 
-          <div className="flex items-center gap-4">
-            <p className="text-3xl font-bold tabular-nums sm:text-5xl text-white">
-              {formatKobo(totalKobo, hideBalance)}
+          <div className="flex items-center gap-3">
+            <p className="text-[2.7rem] leading-none font-extrabold sm:text-6xl lg:text-7xl">
+              <Amount kobo={totalKobo} hide={hideBalance} animate fractionClassName="opacity-40" />
             </p>
 
             <button
               type="button"
               onClick={toggleHideBalance}
               aria-label={hideBalance ? 'Show balance' : 'Hide balance'}
-              className="rounded-xl bg-teal-900 border border-teal-700 p-2 text-white hover:bg-teal-800 transition-colors"
+              className="press glass-dark flex size-10 shrink-0 items-center justify-center rounded-2xl text-white hover:bg-white/15"
               title={hideBalance ? 'Show balance' : 'Hide balance'}
             >
-              {hideBalance ? (
-                <svg className="size-4.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
-                </svg>
-              ) : (
-                <svg className="size-4.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                </svg>
-              )}
+              <span key={String(hideBalance)} className="animate-pop">
+                {hideBalance ? <Icon.EyeOff className="size-5" /> : <Icon.Eye className="size-5" />}
+              </span>
             </button>
           </div>
 
+          {/* Apapo meter: the share of the pot in each bank */}
+          {live.length > 0 && (
+            <div className="space-y-2.5">
+              <div
+                className="flex h-3 w-full gap-1 overflow-hidden rounded-full"
+                role="img"
+                aria-label={`Balance split across ${live.length} banks`}
+              >
+                {live.map((c, i) => (
+                  <span
+                    key={c.bank_name}
+                    className="grow-x h-full rounded-full transition-[flex-grow] duration-700"
+                    style={{
+                      flexGrow: c.balance_kobo / liveTotal,
+                      background: bankColor(c.bank_name, i),
+                      animationDelay: `${200 + i * 110}ms`,
+                    }}
+                    title={hideBalance ? c.bank_name : `${c.bank_name}: ${formatKobo(c.balance_kobo)}`}
+                  />
+                ))}
+              </div>
+              <ul className="stagger flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] font-semibold text-white/75">
+                {live.map((c, i) => (
+                  <li key={c.bank_name} className="flex items-center gap-1.5">
+                    <span className="size-2 rounded-full" style={{ background: bankColor(c.bank_name, i) }} />
+                    <span>{c.bank_name.replace(/ (Bank|Trust Bank|MFB)$/, '')}</span>
+                    <span className="font-amount text-white">{hideBalance ? '••••' : compact(c.balance_kobo)}</span>
+                    <span className="text-white/50">{Math.round((c.balance_kobo / liveTotal) * 100)}%</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="flex items-center gap-3 text-xs text-white/70">
             <span>Combined across all your banks</span>
-            <span>·</span>
+            <span aria-hidden>·</span>
             <button
               type="button"
               onClick={onSync}
               disabled={loading}
-              className="font-semibold text-teal-300 hover:text-teal-200 underline-offset-2 hover:underline disabled:text-white/40 flex items-center gap-1"
+              className="flex items-center gap-1.5 font-bold text-canary-300 underline-offset-4 hover:text-canary-200 hover:underline disabled:text-white/40"
             >
-              <svg className={cx('size-3', loading && 'animate-spin')} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
-              </svg>
+              <Icon.Sync className={cx('size-3.5', loading && 'animate-spin motion-reduce:animate-none')} />
               {loading ? 'Syncing...' : 'Sync Now'}
             </button>
           </div>
 
           {anyDown && (
-            <p role="status" className="mt-2.5 rounded-xl bg-amber-500/20 border border-amber-500 p-2.5 text-xs text-amber-200">
+            <p role="status" className="animate-rise flex items-center gap-2 rounded-2xl border border-canary-400/50 bg-canary-400/15 p-3 text-xs text-canary-100">
+              <Icon.Warning className="size-4 shrink-0" />
               One bank account is temporarily unavailable. Its balance is omitted from this total.
             </p>
           )}
@@ -88,47 +148,39 @@ export function BalanceHero({ totalKobo, bankCount, anyDown, loading, error, onS
           )}
         </div>
 
-        {/* Action buttons */}
-        <div className="flex flex-wrap items-center gap-2.5">
+        {/* Action tiles */}
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-3 lg:grid-cols-2">
           <Link
             to="/pay"
-            className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-teal-600 hover:bg-teal-500 px-4 text-xs font-semibold text-white transition-colors sm:flex-none"
+            className="press sheen group col-span-3 flex items-center justify-between gap-3 rounded-3xl bg-canary-400 p-4 text-slate-950 shadow-[0_14px_30px_-14px_rgb(236_236_69/0.7)] hover:bg-canary-300 lg:col-span-2"
           >
-            <span>+ Split-Pay</span>
-            <svg className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
-            </svg>
+            <span className="flex items-center gap-3">
+              <span className="flex size-11 items-center justify-center rounded-2xl bg-slate-950 text-canary-400">
+                <Icon.SplitPay className="size-5" />
+              </span>
+              <span className="text-left">
+                <span className="block font-display text-base font-extrabold">+ Split-Pay</span>
+                <span className="block text-[11px] font-semibold text-slate-800">Pay from many banks at once</span>
+              </span>
+            </span>
+            <Icon.ArrowUpRight className="size-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
 
-          <Link
-            to="/receive"
-            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-teal-700 bg-teal-900/90 px-3.5 text-xs font-medium text-white transition-colors hover:bg-teal-800 sm:flex-none"
-          >
-            <svg className="size-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 4.5-15 15m0 0h11.25m-11.25 0V8.25" />
-            </svg>
-            <span>Split-Receive</span>
-          </Link>
-
-          <Link
-            to="/banks"
-            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-teal-700 bg-teal-900/90 px-3.5 text-xs font-medium text-white transition-colors hover:bg-teal-800 sm:flex-none"
-          >
-            <svg className="size-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.5M4.5 21V10.5" />
-            </svg>
-            <span>Link Bank</span>
-          </Link>
-
-          <Link
-            to="/aggregator"
-            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-teal-700 bg-teal-900/90 px-3.5 text-xs font-medium text-white transition-colors hover:bg-teal-800 sm:flex-none"
-          >
-            <svg className="size-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
-            </svg>
-            <span>Insights</span>
-          </Link>
+          {ACTIONS.map(({ to, label, hint, icon: I }) => (
+            <Link
+              key={to}
+              to={to}
+              className="press glass-dark group flex flex-col items-start gap-3 rounded-3xl p-3.5 text-white hover:bg-white/15 sm:p-4 lg:last:col-span-2 lg:last:flex-row lg:last:items-center"
+            >
+              <span className="flex size-10 items-center justify-center rounded-2xl bg-white text-teal-800 transition-transform duration-300 group-hover:-rotate-6">
+                <I className="size-5" />
+              </span>
+              <span>
+                <span className="block text-xs font-bold sm:text-sm">{label}</span>
+                <span className="hidden text-[11px] text-white/60 sm:block">{hint}</span>
+              </span>
+            </Link>
+          ))}
         </div>
       </div>
     </section>

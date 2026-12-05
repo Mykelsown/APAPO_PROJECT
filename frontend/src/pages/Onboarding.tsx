@@ -4,6 +4,7 @@ import { api, apiMode } from '../api/client'
 import { toApiError } from '../api/errors'
 import { Button, Card, Input, useToast } from '../components/ui'
 import { useAuth } from '../context/useAuth'
+import { ApapoMark, Icon } from '../components/icons/ApapoIcons'
 
 type FlowMode = 'signup' | 'signin'
 type SignupStep = 'phone' | 'otp' | 'bvn' | 'pin'
@@ -158,28 +159,68 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
   const currentStepIndex = stepsList.findIndex((s) => s.key === step)
 
   return (
-    <div className="mx-auto max-w-md space-y-6 py-4 sm:py-8">
-      {/* Brand Header */}
-      <div className="text-center">
-        <div className="inline-flex size-13 items-center justify-center rounded-2xl bg-teal-700 text-white font-bold text-2xl mb-3 transition-colors">
-          A
+    <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
+      {/* Brand side: the Apapo pot on adire cloth */}
+      <aside className="on-dark relative isolate hidden overflow-hidden bg-[#0f2a06] p-12 text-white lg:flex lg:flex-col lg:justify-between">
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(46rem_30rem_at_0%_0%,#2b6e07_0%,transparent_60%),radial-gradient(36rem_26rem_at_100%_100%,rgb(236_236_69/0.25)_0%,transparent_65%)]" />
+        <div aria-hidden className="adire absolute inset-0 -z-10" />
+        <ApapoMark className="pointer-events-none absolute -right-40 -bottom-40 -z-10 size-[34rem] opacity-[0.14]" spin />
+
+        <div className="flex items-center gap-3">
+          <ApapoMark className="size-11" />
+          <span className="font-display text-2xl font-extrabold tracking-[-0.04em]">apapo<span className="text-canary-400">.</span></span>
         </div>
-        <h1 className="text-3xl font-bold text-slate-950 dark:text-white tracking-tight">
-          Apapo<span className="text-teal-700 dark:text-teal-400">.</span>
+
+        <div className="max-w-lg space-y-8">
+          <h2 className="font-display text-5xl leading-[1.02] font-extrabold tracking-[-0.04em] xl:text-6xl">
+            All your banks.
+            <br />
+            <span className="text-canary-400">One total.</span>
+          </h2>
+          <p className="max-w-md text-base font-medium text-white/70">
+            <em className="font-display not-italic text-white">Apapọ̀</em> is Yoruba for the whole, everything together. See every account in one place, pay from several at once, and split what comes in.
+          </p>
+          <ul className="stagger space-y-3">
+            {[
+              { I: Icon.SplitPay, t: 'Split-Pay from many accounts, with automatic rollback' },
+              { I: Icon.SplitReceive, t: 'Split-Receive divides every credit by your rules' },
+              { I: Icon.Shield, t: 'Safe Send warns you before you pay a reported account' },
+            ].map(({ I, t }) => (
+              <li key={t} className="glass-dark flex items-center gap-3 rounded-2xl p-3 text-sm font-semibold">
+                <span className="flex size-10 items-center justify-center rounded-xl bg-canary-400 text-slate-950">
+                  <I className="size-5" />
+                </span>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="text-xs font-medium text-white/50">Built in Ogun State. Banks shown are simulated for the demo.</p>
+      </aside>
+
+      <div className="mx-auto w-full max-w-md space-y-6 px-4 py-8 sm:py-12 lg:self-center">
+      {/* Brand Header */}
+      <div className="text-center lg:text-left">
+        <div className="mb-4 inline-flex size-14 items-center justify-center rounded-2xl bg-slate-950 lg:hidden">
+          <ApapoMark className="size-10" spin />
+        </div>
+        <h1 className="font-display text-4xl font-extrabold tracking-[-0.04em] text-slate-950 dark:text-white">
+          {mode === 'signin' ? 'Welcome back' : 'Join Apapo'}<span className="text-teal-700 dark:text-canary-400">.</span>
         </h1>
-        <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium">
+        <p className="mt-1.5 text-sm font-medium text-slate-600 dark:text-slate-400">
           Orchestrated multi-rail payments across Nigerian banks
         </p>
       </div>
 
       {/* Mode toggle */}
-      <div className="flex rounded-xl bg-slate-200 dark:bg-slate-800 p-1 text-xs sm:text-sm font-semibold">
+      <div className="flex rounded-2xl bg-slate-200/70 dark:bg-slate-800 p-1 text-xs sm:text-sm font-bold">
         <button
           type="button"
           onClick={() => setMode('signup')}
-          className={`flex-1 rounded-lg py-2 transition-colors ${
+          className={`press flex-1 rounded-xl py-2.5 transition-all duration-300 ${
             mode === 'signup'
-              ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white'
+              ? 'bg-slate-950 text-white dark:bg-teal-700 shadow-[0_6px_14px_-8px_rgb(0_0_0/0.6)]'
               : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
@@ -188,9 +229,9 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
         <button
           type="button"
           onClick={() => setMode('signin')}
-          className={`flex-1 rounded-lg py-2 transition-colors ${
+          className={`press flex-1 rounded-xl py-2.5 transition-all duration-300 ${
             mode === 'signin'
-              ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white'
+              ? 'bg-slate-950 text-white dark:bg-teal-700 shadow-[0_6px_14px_-8px_rgb(0_0_0/0.6)]'
               : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
@@ -205,8 +246,12 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
             {stepsList.map((s, idx) => (
               <div key={s.key} className="flex items-center gap-1.5">
                 <span
-                  className={`flex size-6 items-center justify-center rounded-full text-xs font-bold ${
-                    idx <= currentStepIndex ? 'bg-teal-700 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                  className={`flex size-7 items-center justify-center rounded-full text-xs font-bold transition-all duration-500 ease-[var(--ease-spring)] ${
+                    idx < currentStepIndex
+                      ? 'bg-teal-700 text-white'
+                      : idx === currentStepIndex
+                        ? 'scale-110 bg-canary-400 text-slate-950 ring-4 ring-canary-400/30'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
                   }`}
                 >
                   {idx + 1}
@@ -224,7 +269,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
 
           {/* STEP 1: PHONE NUMBER */}
           {step === 'phone' && (
-            <div className="space-y-4">
+            <div className="animate-rise space-y-4">
               <div>
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">Enter your phone number</h2>
                 <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400 font-medium">We will verify your mobile number via SMS OTP.</p>
@@ -253,7 +298,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
 
           {/* STEP 2: OTP VERIFICATION */}
           {step === 'otp' && (
-            <div className="space-y-4">
+            <div className="animate-rise space-y-4">
               <div>
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">Enter verification code</h2>
                 <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400 font-medium">Sent to {phone}</p>
@@ -292,7 +337,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
 
           {/* STEP 3: BVN VERIFICATION */}
           {step === 'bvn' && (
-            <div className="space-y-4">
+            <div className="animate-rise space-y-4">
               <div>
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">Verify your identity</h2>
                 <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400 font-medium">
@@ -325,7 +370,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
 
           {/* STEP 4: SET PIN */}
           {step === 'pin' && (
-            <div className="space-y-4">
+            <div className="animate-rise space-y-4">
               <div>
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">Create your security PIN</h2>
                 <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400 font-medium">
@@ -398,5 +443,6 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
         </Button>
       </div>
     </div>
+      </div>
   )
 }
