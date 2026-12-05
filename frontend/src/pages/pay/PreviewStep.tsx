@@ -3,6 +3,7 @@ import type { PreviewLeg, PreviewResponse } from '../../api/types'
 import { ScamShieldModal } from '../../components/safesend/ScamShieldModal'
 import { Button, Card, RiskBadge } from '../../components/ui'
 import { formatKobo } from '../../lib/money'
+import { APAPO_SERIES, BANK_COLORS } from '../../lib/donut'
 
 interface Props {
   preview: PreviewResponse
@@ -169,13 +170,12 @@ export function PreviewStep({ preview, recipient, onBack, onContinue }: Props) {
                 return (
                   <div
                     key={l.account_id}
-                    style={{ width: `${Math.max(0, Math.min(100, pct))}%` }}
-                    className={[
-                      'bg-teal-600',
-                      'bg-blue-600',
-                      'bg-amber-500',
-                      'bg-purple-600',
-                    ][i % 4]}
+                    style={{
+                      width: `${Math.max(0, Math.min(100, pct))}%`,
+                      // Same colour per bank as the dashboard charts and cards.
+                      background: BANK_COLORS[l.bank_name] ?? APAPO_SERIES[i % APAPO_SERIES.length],
+                    }}
+                    className="grow-x mr-0.5 rounded-full last:mr-0"
                   />
                 )
               })}
