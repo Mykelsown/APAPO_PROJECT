@@ -36,10 +36,7 @@ export function Button({ variant = 'primary', loading, block, className, disable
       )}
     >
       {loading && (
-        <span aria-hidden className="relative flex size-4 items-center justify-center">
-          <span className="absolute inset-0 animate-spin rounded-full border-2 border-current border-t-transparent motion-reduce:animate-none" />
-          <span className="size-1.5 rounded-full bg-canary-400" />
-        </span>
+        <span aria-hidden className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent motion-reduce:animate-none" />
       )}
       {children}
     </button>

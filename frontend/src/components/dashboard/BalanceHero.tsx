@@ -57,10 +57,6 @@ export function BalanceHero({ totalKobo, bankCount, anyDown, loading, error, onS
       <div className="grid gap-7 lg:grid-cols-[1.35fr_1fr] lg:items-end">
         <div className="min-w-0 space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="relative flex size-2.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-canary-400 opacity-70 motion-reduce:animate-none" />
-              <span className="relative inline-flex size-2.5 rounded-full bg-canary-400" />
-            </span>
             <p id="total-label" className="text-xs font-semibold tracking-wide text-white/75">
               Total Combined Balance
             </p>
@@ -111,7 +107,7 @@ export function BalanceHero({ totalKobo, bankCount, anyDown, loading, error, onS
               <ul className="stagger flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] font-semibold text-white/75">
                 {live.map((c, i) => (
                   <li key={c.bank_name} className="flex items-center gap-1.5">
-                    <span className="size-2 rounded-full" style={{ background: bankColor(c.bank_name, i) }} />
+                    <span className="h-1.5 w-3.5 shrink-0 rounded-[3px]" style={{ background: bankColor(c.bank_name, i) }} />
                     <span>{c.bank_name.replace(/ (Bank|Trust Bank|MFB)$/, '')}</span>
                     <span className="font-amount text-white">{hideBalance ? '••••' : compact(c.balance_kobo)}</span>
                     <span className="text-white/50">{Math.round((c.balance_kobo / liveTotal) * 100)}%</span>

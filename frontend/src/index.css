@@ -264,8 +264,8 @@ h3 {
 }
 
 /*
-  Adire texture. Adire is the Yoruba resist dyed cloth from Abeokuta, Ogun State: rows of
-  circles, dots and lines. A faint tile of it sits behind the hero instead of a generic gradient.
+  Textile texture: rows of circles and lines inspired by Nigerian resist dyed cloth.
+  A faint tile of it sits behind the hero instead of a generic gradient.
 */
 .adire {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='white' stroke-opacity='0.09' stroke-width='1.2'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3Ccircle cx='48' cy='48' r='4'/%3E%3Cpath d='M38 10h20M38 16h20M38 22h20M6 42h20M6 48h20M6 54h20'/%3E%3Cg fill='white' fill-opacity='0.12' stroke='none'%3E%3Ccircle cx='16' cy='16' r='1.3'/%3E%3Ccircle cx='48' cy='48' r='1.3'/%3E%3Ccircle cx='32' cy='32' r='1.6'/%3E%3Ccircle cx='0' cy='32' r='1'/%3E%3Ccircle cx='64' cy='32' r='1'/%3E%3C/g%3E%3C/svg%3E");

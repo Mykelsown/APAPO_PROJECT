@@ -403,7 +403,7 @@ export const Icon = {
 
 /**
  * The Apapo mark: four arcs (your banks) closing into one ring around the seed.
- * apapọ̀ in Yoruba means the total, everything together.
+ * Apapo means the total: everything together.
  */
 export function ApapoMark({ className, spin }: { className?: string; spin?: boolean }) {
   return (

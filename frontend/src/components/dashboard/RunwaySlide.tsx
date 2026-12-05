@@ -90,7 +90,7 @@ export function RunwaySlide({ runway }: { runway: Runway }) {
                   )}
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="size-2.5 rounded-full shrink-0" style={{ backgroundColor: seg.color }} />
+                    <span className="h-1.5 w-3.5 shrink-0 rounded-[3px]" style={{ backgroundColor: seg.color }} />
                     <span className="font-semibold text-slate-900 dark:text-slate-100 truncate">{seg.name}</span>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">

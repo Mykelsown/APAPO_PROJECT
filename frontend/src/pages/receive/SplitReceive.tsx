@@ -8,6 +8,7 @@ import { RulesTab } from '../../components/receive/RulesTab'
 import { useRulesForm } from '../../components/receive/useRulesForm'
 import { Skeleton, useToast } from '../../components/ui'
 import { useAsync } from '../../lib/useAsync'
+import { Icon } from '../../components/icons/ApapoIcons'
 
 type Tab = 'rules' | 'runs' | 'ledger'
 
@@ -93,7 +94,7 @@ export function SplitReceive() {
         </div>
         {form.rules?.active && (
           <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-            <span className="size-2 rounded-full bg-emerald-600" />
+            <Icon.Check className="size-3.5" />
             Rules Active
           </span>
         )}

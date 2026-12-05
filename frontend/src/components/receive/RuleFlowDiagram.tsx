@@ -23,7 +23,7 @@ export function RuleFlowDiagram({ receivingAccount, destinations, accounts, tota
       </p>
       <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <div className="flex items-center gap-2">
-          <span className="flex size-2 rounded-full bg-teal-500" />
+          <Icon.SplitReceive className="size-4 text-teal-600 dark:text-teal-300" />
           <h3 className="text-xs font-semibold text-slate-800 dark:text-slate-200">
             Automated Routing Architecture
           </h3>

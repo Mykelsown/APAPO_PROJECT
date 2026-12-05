@@ -25,7 +25,6 @@ export function KpiCards({ stats }: { stats: SpendingStats }) {
       <Card className="lift p-4 space-y-2 !bg-teal-50 ring-teal-200/80 dark:!bg-teal-950/60 dark:ring-teal-900">
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-300"><Icon.Naira className="size-4 text-teal-700 dark:text-teal-300" />Money In</span>
-          <span className="flex size-2 rounded-full bg-emerald-500" />
         </div>
         <p className="font-amount text-xl sm:text-2xl font-extrabold text-emerald-700 dark:text-emerald-400">
           +{formatKobo(totalInflowKobo, hideBalance)}
@@ -37,7 +36,6 @@ export function KpiCards({ stats }: { stats: SpendingStats }) {
       <Card className="lift p-4 space-y-2 !bg-canary-100 ring-canary-300/70 dark:!bg-canary-950/50 dark:ring-canary-900">
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-300"><Icon.Basket className="size-4 text-canary-800 dark:text-canary-300" />Money Out</span>
-          <span className="flex size-2 rounded-full bg-red-500" />
         </div>
         <p className="font-amount text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
           -{formatKobo(totalOutflowKobo, hideBalance)}

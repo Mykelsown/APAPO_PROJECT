@@ -37,7 +37,6 @@ export function SmartFeaturesCard() {
         <h3 className="text-xs font-semibold text-slate-700 dark:text-slate-300">
           Smart Payment Features
         </h3>
-        <span className="size-2 rounded-full bg-emerald-500" />
       </div>
 
       <div className="space-y-3 text-xs">

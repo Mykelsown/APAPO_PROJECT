@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react'
 import { cx } from './cx'
 import { ToastContext, type ToastKind } from './useToast'
+import { Icon } from '../icons/ApapoIcons'
 
 interface ToastItem {
   id: number
@@ -36,13 +37,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               t.kind === 'error' ? 'bg-red-700' : t.kind === 'success' ? 'bg-teal-700' : 'bg-slate-900',
             )}
           >
-            <span
-              aria-hidden
-              className={cx(
-                'size-2.5 shrink-0 rounded-full animate-breathe',
-                t.kind === 'error' ? 'bg-red-200' : 'bg-canary-400',
-              )}
-            />
+            {t.kind === 'error' ? (
+              <Icon.Warning className="size-5 text-red-100" />
+            ) : t.kind === 'success' ? (
+              <Icon.CheckCircle className="size-5 text-canary-300" draw />
+            ) : (
+              <Icon.Spark className="size-5 text-canary-300" />
+            )}
             <span>{t.text}</span>
           </div>
         ))}

@@ -8,6 +8,7 @@ import { useAuth } from '../context/useAuth'
 import { formatKobo, parseNairaToKobo } from '../lib/money'
 import { timeAgo } from '../lib/time'
 import { useAsync } from '../lib/useAsync'
+import { Icon } from '../components/icons/ApapoIcons'
 
 export function Security() {
   const nav = useNavigate()
@@ -436,7 +437,7 @@ export function Security() {
             <div className="space-y-3">
               {auditEntries.slice(0, auditLimit).map((entry, idx) => (
                 <div key={idx} className="flex gap-3 text-xs">
-                  <div className="mt-1 flex size-2 shrink-0 rounded-full bg-teal-600" />
+                  <Icon.Check className="mt-0.5 size-3.5 text-teal-600 dark:text-teal-300" />
                   <div className="flex-1 space-y-0.5">
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-slate-800 dark:text-slate-200">{getActionLabel(entry.action)}</span>

@@ -178,7 +178,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
             <span className="text-canary-400">One total.</span>
           </h2>
           <p className="max-w-md text-base font-medium text-white/70">
-            <em className="font-display not-italic text-white">Apapọ̀</em> is Yoruba for the whole, everything together. See every account in one place, pay from several at once, and split what comes in.
+            <em className="font-display not-italic text-white">Apapo</em> means the whole: everything together. See every account in one place, pay from several at once, and split what comes in.
           </p>
           <ul className="stagger space-y-3">
             {[
@@ -196,7 +196,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
           </ul>
         </div>
 
-        <p className="text-xs font-medium text-white/50">Built in Ogun State. Banks shown are simulated for the demo.</p>
+        <p className="text-xs font-medium text-white/50">Built in Lagos. Banks shown are simulated for the demo.</p>
       </aside>
 
       <div className="mx-auto w-full max-w-md space-y-6 px-4 py-8 sm:py-12 lg:self-center">
