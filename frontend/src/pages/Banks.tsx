@@ -258,7 +258,6 @@ export function Banks() {
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className={`size-2.5 rounded-full ${bStyle.dot}`} />
                         <p className="text-sm font-bold text-slate-900 dark:text-white">{acct.bank_name}</p>
                       </div>
                       <div className="flex items-center gap-1.5">

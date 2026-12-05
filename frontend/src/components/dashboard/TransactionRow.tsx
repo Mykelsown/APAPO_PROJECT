@@ -131,7 +131,7 @@ export function TransactionRow({ row, onOpenShield, onEditCategory, onSelectRow 
               {row.counterparty ?? row.category}
             </p>
             {incoming && !unverified && (
-              <span className="shrink-0 size-1.5 rounded-full bg-emerald-500" title="Settled deposit" />
+              <Icon.CheckCircle className="size-3.5 text-emerald-600 dark:text-emerald-400" title="Settled deposit" />
             )}
           </div>
 
@@ -173,7 +173,7 @@ export function TransactionRow({ row, onOpenShield, onEditCategory, onSelectRow 
           {unverified && (
             <div className="space-y-1 pt-0.5">
               <p className="text-[11px] font-semibold text-amber-800 dark:text-amber-400 flex items-center gap-1.5">
-                <span className="size-1.5 rounded-full bg-amber-500" />
+                <Icon.Warning className="size-3.5" />
                 Unverified Credit. Potential scam or reversal.
               </p>
               {incoming && onOpenShield && (

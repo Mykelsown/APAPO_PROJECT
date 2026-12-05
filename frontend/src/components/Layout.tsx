@@ -132,10 +132,7 @@ export function Layout() {
               to="/demo"
               className="press flex items-center gap-1.5 rounded-2xl bg-canary-400 px-3 py-2 text-xs font-extrabold text-slate-950 hover:bg-canary-300"
             >
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-teal-700 opacity-60 motion-reduce:animate-none" />
-                <span className="relative inline-flex size-2 rounded-full bg-teal-700" />
-              </span>
+              <Icon.Spark className="size-3.5" />
               <span>Demo</span>
             </Link>
 

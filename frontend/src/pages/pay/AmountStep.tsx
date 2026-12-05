@@ -7,6 +7,7 @@ import { Button, Card, Input, cx } from '../../components/ui'
 import { demoPayees } from '../../lib/demoPayees'
 import { parseNairaToKobo } from '../../lib/money'
 import { useAsync } from '../../lib/useAsync'
+import { Icon } from '../../components/icons/ApapoIcons'
 
 interface Props {
   initialAmount?: string
@@ -269,15 +270,13 @@ export function AmountStep({ initialAmount = '', initialRecipient, loading, erro
                           : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600'
                       }`}
                     >
-                      <span
-                        className={`size-2 shrink-0 rounded-full ${
-                          d.tier === 'low'
-                            ? 'bg-emerald-500'
-                            : d.tier === 'high'
-                            ? 'bg-red-500'
-                            : 'bg-amber-500'
-                        }`}
-                      />
+                      {d.tier === 'low' ? (
+                        <Icon.CheckCircle className="size-4 text-emerald-600 dark:text-emerald-400" />
+                      ) : d.tier === 'high' ? (
+                        <Icon.Warning className="size-4 text-red-600 dark:text-red-400" />
+                      ) : (
+                        <Icon.Search className="size-4 text-amber-600 dark:text-amber-400" />
+                      )}
                       <span>{d.label}</span>
                     </button>
                   ))}
@@ -309,7 +308,7 @@ export function AmountStep({ initialAmount = '', initialRecipient, loading, erro
 
             {lookupResult && (
               <div className="flex items-center gap-2 rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 px-3.5 py-2.5 text-xs">
-                <span className="size-2 rounded-full bg-teal-600 dark:text-teal-400" />
+                <Icon.CheckCircle className="size-4 text-teal-600 dark:text-teal-300" />
                 <span className="text-slate-600 dark:text-slate-400">Apapo Recipient:</span>
                 <span className="font-bold text-teal-950 dark:text-teal-200">{lookupResult.display_name}</span>
                 <span className="ml-auto text-[10px] font-bold text-teal-700 dark:text-teal-400">Verified User</span>
@@ -336,7 +335,7 @@ export function AmountStep({ initialAmount = '', initialRecipient, loading, erro
                   onClick={() => pickRecent(r)}
                   className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-semibold hover:border-slate-300 dark:hover:border-slate-600 transition-all cursor-pointer"
                 >
-                  <span className="size-2 shrink-0 rounded-full bg-teal-500" />
+                  <Icon.Transfer className="size-3.5 text-teal-600 dark:text-teal-300" />
                   <span className="text-slate-800 dark:text-slate-200">
                     {r.masked_display_name ?? r.account_name ?? r.apapo_phone ?? r.account_number}
                   </span>
@@ -351,7 +350,7 @@ export function AmountStep({ initialAmount = '', initialRecipient, loading, erro
       {/* Gateway Uptime Indicator */}
       <div className="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 px-4 py-2.5 text-xs">
         <div className="flex items-center gap-2">
-          <span className="size-2 rounded-full bg-emerald-500" />
+          <Icon.CheckCircle className="size-4 text-emerald-600 dark:text-emerald-400" />
           <span className="font-semibold text-slate-700 dark:text-slate-300">NIP Clearing Status</span>
         </div>
         <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">All gateways operational (avg 420ms)</span>

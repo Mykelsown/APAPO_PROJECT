@@ -39,7 +39,7 @@ export function BankFlowChart({ bankComparisonStats, totalInflowKobo, totalOutfl
             >
               <div className="flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="size-3 rounded-full" style={{ backgroundColor: styling.bar }} />
+                  <span className="h-1.5 w-3.5 shrink-0 rounded-[3px]" style={{ backgroundColor: styling.bar }} />
                   <span className="font-bold text-slate-900 dark:text-white text-sm">{b.bankName}</span>
                 </div>
                 <span

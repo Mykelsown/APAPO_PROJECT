@@ -30,7 +30,7 @@ export function RuleSimulator({ form }: { form: Pick<RulesForm, 'accounts' | 're
       <div className="relative z-10 flex items-center justify-between border-b border-teal-800 pb-3">
         <div>
           <h2 className="text-sm font-semibold text-white flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-emerald-400" />
+            <Icon.Spark className="size-4 text-canary-400" />
             Interactive Rule Simulator
           </h2>
           <span className="text-[11px] text-teal-200/70">Live split computation preview</span>
@@ -73,7 +73,7 @@ export function RuleSimulator({ form }: { form: Pick<RulesForm, 'accounts' | 're
         {/* Source Node */}
         <div className="rounded-xl border border-emerald-500 bg-emerald-500/10 p-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-emerald-400" />
+            <Icon.Naira className="size-4 text-emerald-300" />
             <div>
               <p className="text-xs font-semibold text-white">Inflow: {sourceName ?? 'Source Bank'}</p>
               <p className="text-[10px] text-emerald-300">NIP Direct Credit Webhook</p>
@@ -102,7 +102,7 @@ export function RuleSimulator({ form }: { form: Pick<RulesForm, 'accounts' | 're
               <div key={i} className={`rounded-xl border p-2.5 space-y-1.5 transition-all ${BRANCH_TONES[i % 4]}`}>
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-white flex items-center gap-1.5">
-                    <span className="size-1.5 rounded-full bg-current" />
+                    <span className="h-1.5 w-3.5 shrink-0 rounded-[3px] bg-current" />
                     <span>{name}</span>
                   </span>
                   <div className="text-right">
@@ -124,7 +124,7 @@ export function RuleSimulator({ form }: { form: Pick<RulesForm, 'accounts' | 're
           <div className="rounded-xl border border-emerald-500 bg-emerald-500/10 p-2.5 space-y-1.5 text-emerald-300">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-white flex items-center gap-1.5">
-                <span className="size-1.5 rounded-full bg-emerald-400" />
+                <span className="h-1.5 w-3.5 shrink-0 rounded-[3px] bg-emerald-400" />
                 <span>Retained in {sourceName ?? 'Source'}</span>
               </span>
               <div className="text-right">

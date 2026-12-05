@@ -106,7 +106,7 @@ export function BankDistributionSlide({ bankCards, totalKobo }: Props) {
                   )}
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className={cx('size-2.5 rounded-full shrink-0 transition-transform duration-300', isHovered && 'scale-150')} style={{ backgroundColor: b.color }} />
+                    <span className={cx('h-1.5 w-3.5 shrink-0 rounded-[3px] transition-all duration-300', isHovered && 'w-5')} style={{ backgroundColor: b.color }} />
                     <span className="font-semibold text-slate-900 dark:text-slate-100 truncate">{b.name}</span>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">

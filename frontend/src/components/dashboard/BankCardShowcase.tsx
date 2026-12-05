@@ -256,7 +256,7 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
                     Available Balance
                   </span>
                   <span className="text-[10px] font-mono text-canary-300 font-medium flex items-center gap-1.5">
-                    <span className="size-1.5 rounded-full bg-canary-400 animate-breathe" />
+                    <Icon.CheckCircle className="size-3.5" />
                     Verified & Active
                   </span>
                 </div>
@@ -311,7 +311,7 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
               {/* Back Bottom */}
               <div className="px-5 sm:px-6 flex items-center justify-between text-[10px] text-white/70 border-t border-white/10 pt-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="size-1.5 rounded-full bg-canary-400 animate-breathe" />
+                  <Icon.Lock className="size-3.5 text-canary-300" />
                   <span>Open Banking Consent Active</span>
                 </div>
 

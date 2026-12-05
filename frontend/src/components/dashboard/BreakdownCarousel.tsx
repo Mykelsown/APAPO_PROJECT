@@ -12,8 +12,8 @@ interface Props {
 }
 
 const SLIDES = [
-  { label: 'Where Your Money Is', dot: 'bg-canary-400', aria: 'Show Where Your Money Is' },
-  { label: 'How Long Your Money Lasts', dot: 'bg-teal-300', aria: 'Show How Long Your Money Lasts' },
+  { label: 'Where Your Money Is', aria: 'Show Where Your Money Is' },
+  { label: 'How Long Your Money Lasts', aria: 'Show How Long Your Money Lasts' },
 ] as const
 
 const arrowButton =
@@ -45,7 +45,6 @@ export function BreakdownCarousel({ bankCards, totalKobo }: Props) {
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white',
               )}
             >
-              <span className={cx('size-2 rounded-full', s.dot)} />
               <span>{s.label}</span>
             </button>
           ))}
@@ -53,7 +52,7 @@ export function BreakdownCarousel({ bankCards, totalKobo }: Props) {
 
         <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 px-2.5 py-1 text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
-            <span className="size-1.5 rounded-full bg-emerald-500" />
+            <Icon.Check className="size-3" />
             {activeSlide === 0 ? '100% Synced' : `${runway.runwayDays} Days Safe`}
           </span>
 

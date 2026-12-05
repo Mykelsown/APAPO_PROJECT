@@ -4,6 +4,7 @@ import type { PaymentStatus, PreviewResponse } from '../../api/types'
 import { ShareReceiptModal } from '../../components/pay/ShareReceiptModal'
 import { Amount, Button, Card, SuccessBurst } from '../../components/ui'
 import { formatKobo } from '../../lib/money'
+import { Icon } from '../../components/icons/ApapoIcons'
 
 interface Props {
   status: PaymentStatus
@@ -135,7 +136,7 @@ export function ResultStep({ status, preview, recipient, onRetry, onDone }: Prop
           {currentStatus.message || 'We are still putting your funds back into your account.'}
         </p>
         <div className="inline-flex items-center gap-2 rounded-full bg-amber-100 dark:bg-amber-900/40 px-3 py-1 text-xs font-semibold text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700">
-          <span className="size-2 rounded-full bg-amber-500 animate-pulse" />
+          <Icon.Sync className="size-3.5 animate-spin motion-reduce:animate-none" />
           <span>Apapo is retrying reversals in background...</span>
         </div>
         <p className="text-xs text-slate-500 dark:text-slate-400">

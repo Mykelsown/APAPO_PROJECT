@@ -124,7 +124,7 @@ export function HabitsAssistant({ answer }: Props) {
 
         {assistantTyping && (
           <div className="flex items-center gap-2 rounded-2xl bg-slate-100 dark:bg-slate-800 p-3 text-xs text-slate-600 dark:text-slate-300 w-fit">
-            <span className="size-2 rounded-full bg-teal-600" />
+            <Icon.Sync className="size-3.5 animate-spin text-teal-600 motion-reduce:animate-none" />
             <span>Analyzing multi-rail ledger...</span>
           </div>
         )}

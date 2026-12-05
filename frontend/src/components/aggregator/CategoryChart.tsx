@@ -114,7 +114,7 @@ export function CategoryChart({ categoryStats, totalOutflowKobo }: Props) {
               >
                 <div className="flex items-center justify-between text-xs mb-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="size-3 rounded-full shrink-0" style={{ backgroundColor: cat.color }} />
+                    <span className="h-1.5 w-3.5 shrink-0 rounded-[3px]" style={{ backgroundColor: cat.color }} />
                     <span className="font-bold text-slate-900 dark:text-white">{cat.category}</span>
                     <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
                       ({cat.count} payments)
