@@ -1,25 +1,28 @@
 import { useState } from 'react'
-import type { PreviewLeg, PreviewResponse } from '../../api/types'
+import type { Account, PreviewLeg, PreviewResponse, ShieldAlert } from '../../api/types'
+import { FundingMapCard } from '../../components/pay/FundingMapCard'
 import { ScamShieldModal } from '../../components/safesend/ScamShieldModal'
 import { Button, Card, RiskBadge } from '../../components/ui'
 import { formatKobo } from '../../lib/money'
-import { APAPO_SERIES, BANK_COLORS } from '../../lib/donut'
 
 interface Props {
+  accounts: Account[]
   preview: PreviewResponse
+  shieldAlert?: ShieldAlert | null
   recipient: string
   onBack: () => void
+  onShieldResolved?: () => void
   onContinue: (updatedPreview?: PreviewResponse) => void
 }
 
 function calculateNipFee(amountKobo: number): number {
   if (amountKobo <= 0) return 0
-  if (amountKobo <= 500_000) return 1_000 // N10 for <= N5,000
-  if (amountKobo <= 5_000_000) return 2_500 // N25 for <= N50,000
-  return 5_000 // N50 for > N50,000
+  if (amountKobo <= 500_000) return 1_000
+  if (amountKobo <= 5_000_000) return 2_500
+  return 5_000
 }
 
-export function PreviewStep({ preview, recipient, onBack, onContinue }: Props) {
+export function PreviewStep({ accounts, preview, shieldAlert, recipient, onBack, onShieldResolved, onContinue }: Props) {
   const [ackDuplicate, setAckDuplicate] = useState(false)
   const [ackRisk, setAckRisk] = useState(false)
   const [showShield, setShowShield] = useState(false)
@@ -41,32 +44,15 @@ export function PreviewStep({ preview, recipient, onBack, onContinue }: Props) {
       const otherIndex = index === 0 ? 1 : 0
       const clampedNew = Math.max(0, Math.min(targetTotal, newKobo))
       const complementary = Math.max(0, targetTotal - clampedNew)
-
       setLegs((prev) => {
         const next = [...prev]
-        next[index] = {
-          ...next[index],
-          amount_kobo: clampedNew,
-          fee_kobo: calculateNipFee(clampedNew),
-        }
-        next[otherIndex] = {
-          ...next[otherIndex],
-          amount_kobo: complementary,
-          fee_kobo: calculateNipFee(complementary),
-        }
+        next[index] = { ...next[index], amount_kobo: clampedNew, fee_kobo: calculateNipFee(clampedNew) }
+        next[otherIndex] = { ...next[otherIndex], amount_kobo: complementary, fee_kobo: calculateNipFee(complementary) }
         return next
       })
     } else {
       setLegs((prev) =>
-        prev.map((l, i) =>
-          i === index
-            ? {
-                ...l,
-                amount_kobo: newKobo,
-                fee_kobo: calculateNipFee(newKobo),
-              }
-            : l,
-        ),
+        prev.map((l, i) => (i === index ? { ...l, amount_kobo: newKobo, fee_kobo: calculateNipFee(newKobo) } : l)),
       )
     }
   }
@@ -78,249 +64,219 @@ export function PreviewStep({ preview, recipient, onBack, onContinue }: Props) {
 
   function handleProceed() {
     if (blocked) return
-    const updated: PreviewResponse = {
+    onContinue({
       ...preview,
       legs,
       total_amount_kobo: currentTotal,
       total_fee_kobo: currentFee,
-    }
-    onContinue(updated)
+    })
   }
 
   return (
-    <div className="space-y-4">
-      <Card className="space-y-2 dark:bg-slate-900 dark:border-slate-800">
-        <div className="flex items-center justify-between">
-          <p className="text-sm text-slate-600 dark:text-slate-400">To {recipient}</p>
-          <RiskBadge tier={preview.risk_tier} />
-        </div>
-        {preview.reasons && preview.reasons.length > 0 && (
-          <ul className="list-disc space-y-0.5 pl-5 text-sm text-slate-700 dark:text-slate-300">
-            {preview.reasons.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
-          </ul>
-        )}
-        <p className="text-3xl font-bold tabular-nums text-slate-900 dark:text-white">{formatKobo(preview.total_amount_kobo)}</p>
-      </Card>
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div className="lg:col-span-7 space-y-4">
+        <Card className="space-y-4 p-5 sm:p-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-bold text-[var(--color-ink)]">Review split</h2>
+            <RiskBadge tier={preview.risk_tier} />
+          </div>
 
-      {unknown && (
-        <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-xs text-slate-600 dark:text-slate-300">
-          <p className="font-semibold text-slate-800 dark:text-slate-200">Unverified beneficiary</p>
-          <p className="mt-0.5">
-            This account has not established a transaction history on the Apapo network. Ensure you recognize this
-            recipient before paying.
-          </p>
-        </div>
-      )}
-
-      {high && (
-        <div role="alert" className="space-y-2 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/60 p-3.5 text-sm text-red-950 dark:text-red-200">
-          <p className="font-bold text-red-900 dark:text-red-400">High Risk Recipient Detected</p>
-          <p className="text-xs text-red-800 dark:text-red-300">
-            This account has been flagged by multiple users for fraudulent behavior. Apapo strongly advises cancelling
-            this payment.
-          </p>
-          <label className="flex items-start gap-2.5 pt-1 text-xs font-semibold text-red-900 dark:text-red-300 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={ackRisk}
-              onChange={(e) => setAckRisk(e.target.checked)}
-              className="mt-0.5 size-4 rounded-sm border-red-300 dark:border-red-700 text-red-600 focus:ring-red-500"
-            />
-            <span>I understand the confirmed fraud reports and assume personal liability for this transfer.</span>
-          </label>
-        </div>
-      )}
-
-      {/* MULTI-BANK SOURCE ACCOUNTS & WATERFALL */}
-      <Card className="space-y-4 dark:bg-slate-900 dark:border-slate-800">
-        <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
-          <div>
-            <h2 className="text-base font-semibold text-slate-900 dark:text-white">
-              Paid from {legs.length} {legs.length === 1 ? 'account' : 'accounts'}
-            </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-400 font-medium">
-              {isWaterfall ? 'Custom tactile allocation' : 'Automated multi-bank optimization'}
+          {/* Recipient Summary */}
+          <div className="rounded-[11px] bg-[var(--color-surface-muted)] p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[1.1px] text-[var(--color-ink-muted)]">Recipient</p>
+              <p className="text-sm font-bold text-[var(--color-ink)]">{recipient}</p>
+            </div>
+            <p className="font-mono text-xl font-bold tabular-nums text-[var(--color-ink)]">
+              {formatKobo(preview.total_amount_kobo)}
             </p>
           </div>
-          {legs.length > 1 && (
-            <button
-              type="button"
-              onClick={() => setIsWaterfall(!isWaterfall)}
-              className="text-xs font-bold text-teal-700 dark:text-teal-400 hover:underline flex items-center gap-1"
-            >
-              <span>{isWaterfall ? 'Reset to Auto' : 'Adjust Waterfall'}</span>
-            </button>
+
+          {preview.reasons && preview.reasons.length > 0 && (
+            <ul className="list-disc space-y-0.5 pl-5 text-xs text-[var(--color-ink-muted)]">
+              {preview.reasons.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
           )}
-        </div>
 
-        {/* Dynamic Proportion Bar */}
-        {legs.length > 1 && (
-          <div className="space-y-1.5">
-            <div
-              role="img"
-              aria-label={legs
-                .map((l) => `${l.bank_name} ${Math.round((l.amount_kobo / targetTotal) * 100)} percent`)
-                .join(',')}
-              className="flex h-3.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800 p-0.5"
-            >
-              {legs.map((l, i) => {
-                const pct = targetTotal > 0 ? (l.amount_kobo / targetTotal) * 100 : 0
-                return (
-                  <div
-                    key={l.account_id}
-                    style={{
-                      width: `${Math.max(0, Math.min(100, pct))}%`,
-                      // Same colour per bank as the dashboard charts and cards.
-                      background: BANK_COLORS[l.bank_name] ?? APAPO_SERIES[i % APAPO_SERIES.length],
-                    }}
-                    className="grow-x mr-0.5 rounded-full last:mr-0"
-                  />
-                )
-              })}
+          {unknown && (
+            <div className="rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-xs text-[var(--color-peach-ink)]">
+              <p className="font-bold">Unverified beneficiary</p>
+              <p className="mt-0.5">
+                This account has not established a transaction history on the Apapo network. Ensure you recognize this recipient before paying.
+              </p>
             </div>
-            <div className="flex justify-between items-center text-xs">
-              <span className="font-semibold text-slate-700 dark:text-slate-300">Target: {formatKobo(targetTotal)}</span>
-              <span
-                className={`font-semibold ${
-                  isBalanced
-                    ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-amber-600 dark:text-amber-400'
-                }`}
-              >
-                {isBalanced
-                  ? 'Balanced (100%)'
-                  : currentTotal < targetTotal
-                  ? `Short: ${formatKobo(targetTotal - currentTotal)}`
-                  : `Over: ${formatKobo(currentTotal - targetTotal)}`}
-              </span>
-            </div>
-          </div>
-        )}
+          )}
 
-        {/* Account Legs / Interactive Waterfall Sliders */}
-        <div className="space-y-3">
-          {legs.map((l, idx) => (
+          {high && (
             <div
-              key={l.account_id}
-              className="rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 p-3 space-y-2"
+              role="alert"
+              className="space-y-2 rounded-[12px] border border-[#bd6655] bg-[var(--color-peach-surface)] p-3.5 text-sm text-[var(--color-peach-ink)]"
             >
-              <div className="flex items-center justify-between text-sm">
-                <div>
-                  <p className="font-semibold text-slate-900 dark:text-white">{l.bank_name}</p>
-                  <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                    Est. NIP Rail Fee: {formatKobo(l.fee_kobo)}
-                  </p>
-                </div>
-                <div className="text-right">
-                  <p className="font-bold tabular-nums text-slate-900 dark:text-white">{formatKobo(l.amount_kobo)}</p>
-                  {targetTotal > 0 && (
-                    <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-                      {Math.round((l.amount_kobo / targetTotal) * 100)}% of total
-                    </span>
-                  )}
-                </div>
+              <p className="font-bold">High Risk Recipient Detected</p>
+              <p className="text-xs">
+                This account has been flagged by multiple users for fraudulent behavior. Apapo strongly advises cancelling this payment.
+              </p>
+              <label className="flex items-start gap-2.5 pt-1 text-xs font-semibold cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={ackRisk}
+                  onChange={(e) => setAckRisk(e.target.checked)}
+                  className="mt-0.5 size-4 rounded-sm"
+                />
+                <span>I understand the confirmed fraud reports and assume personal liability for this transfer.</span>
+              </label>
+            </div>
+          )}
+
+          {(preview.shield_warning || Boolean(shieldAlert)) && (
+            <div
+              role="alert"
+              className="flex items-center justify-between gap-2 rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-sm text-[var(--color-peach-ink)]"
+            >
+              <div>
+                <p className="font-bold">{shieldAlert?.title ?? 'Wrong-transfer alert'}</p>
+                <p className="text-xs">
+                  {shieldAlert?.message ?? 'Matches a recent unverified deposit. Check before returning funds.'}
+                </p>
               </div>
+              <Button variant="secondary" onClick={() => setShowShield(true)} className="shrink-0 min-h-9 text-xs">
+                Review alert
+              </Button>
+            </div>
+          )}
 
-              {isWaterfall && legs.length > 1 && (
-                <div className="pt-1">
-                  <input
-                    type="range"
-                    min={0}
-                    max={targetTotal}
-                    step={100_000}
-                    value={l.amount_kobo}
-                    onChange={(e) => handleSlider(idx, Number(e.target.value))}
-                    className="w-full accent-teal-700 h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
-                  />
-                </div>
+          {preview.duplicate_warning && (
+            <div
+              role="alert"
+              className="space-y-1.5 rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-sm text-[var(--color-peach-ink)]"
+            >
+              <p className="font-bold">Possible duplicate transfer</p>
+              <p className="text-xs">You sent this exact amount to this recipient within the last 10 minutes.</p>
+              <label className="flex items-start gap-2.5 pt-1 text-xs font-semibold cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={ackDuplicate}
+                  onChange={(e) => setAckDuplicate(e.target.checked)}
+                  className="mt-0.5 size-4 rounded-sm"
+                />
+                <span>This is an intentional second payment, not a duplicate tap.</span>
+              </label>
+            </div>
+          )}
+
+          {/* Funding Breakdown Table */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-[var(--color-ink)]">
+                Paid from {legs.length} {legs.length === 1 ? 'account' : 'accounts'}
+              </h3>
+              {legs.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => (isWaterfall ? handleResetAuto() : setIsWaterfall(true))}
+                  className="text-xs font-bold text-[var(--color-teal)] hover:underline cursor-pointer"
+                >
+                  {isWaterfall ? 'Reset to Auto' : 'Adjust Waterfall'}
+                </button>
               )}
             </div>
-          ))}
-        </div>
 
-        {/* NIP Fee Optimization Notice */}
-        <div className="rounded-xl bg-slate-50 dark:bg-slate-800 p-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium flex items-center justify-between">
-          <span>Tier-1 CBN NIP fees applied per leg</span>
-          {isWaterfall && (
-            <button
-              type="button"
-              onClick={handleResetAuto}
-              className="text-xs font-bold text-teal-700 dark:text-teal-400 hover:underline"
-            >
-              Reset to Auto
-            </button>
-          )}
-        </div>
+            <div className="overflow-hidden rounded-[12px] border border-[var(--color-border-card)]">
+              <div className="grid grid-cols-2 bg-[var(--color-surface-subtle)] px-3.5 py-2 text-[10px] font-bold uppercase tracking-[1px] text-[var(--color-ink-muted)]">
+                <span>Funding bank</span>
+                <span className="text-right">Planned debit</span>
+              </div>
+              <div className="divide-y divide-[var(--color-border-card)]">
+                {legs.map((l, idx) => (
+                  <div key={l.account_id} className="px-3.5 py-3 space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <div>
+                        <p className="font-bold text-[var(--color-ink)]">{l.bank_name}</p>
+                        <p className="text-[11px] text-[var(--color-ink-muted)]">
+                          Fee {formatKobo(l.fee_kobo)} · {targetTotal > 0 ? Math.round((l.amount_kobo / targetTotal) * 100) : 0}%
+                        </p>
+                      </div>
+                      <p className="font-mono text-sm font-bold tabular-nums text-[var(--color-ink)]">
+                        {formatKobo(l.amount_kobo)}
+                      </p>
+                    </div>
+                    {isWaterfall && legs.length > 1 && (
+                      <input
+                        type="range"
+                        min={0}
+                        max={targetTotal}
+                        step={100_000}
+                        value={l.amount_kobo}
+                        onChange={(e) => handleSlider(idx, Number(e.target.value))}
+                        className="w-full accent-[#0f766e] h-2 cursor-pointer"
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
 
-        <dl className="space-y-1 border-t border-slate-100 dark:border-slate-800 pt-3 text-sm">
-          <div className="flex justify-between">
-            <dt className="font-medium text-slate-700 dark:text-slate-300">Principal Amount</dt>
-            <dd className="tabular-nums text-slate-900 dark:text-white font-semibold">{formatKobo(currentTotal)}</dd>
+            {!isBalanced && (
+              <p role="alert" className="text-xs font-semibold text-[var(--color-danger)]">
+                Split legs must equal {formatKobo(targetTotal)} (currently {formatKobo(currentTotal)}).
+              </p>
+            )}
           </div>
-          <div className="flex justify-between">
-            <dt className="font-medium text-slate-700 dark:text-slate-300">Network Fees</dt>
-            <dd className="tabular-nums text-slate-900 dark:text-white font-semibold">{formatKobo(currentFee)}</dd>
-          </div>
-          <div className="flex justify-between font-bold text-slate-900 dark:text-white">
-            <dt>Total Debited</dt>
-            <dd className="tabular-nums">{formatKobo(grand)}</dd>
-          </div>
-        </dl>
-      </Card>
 
-      {preview.shield_warning && (
-        <div role="alert" className="flex items-center justify-between rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 p-3 text-sm text-amber-900 dark:text-amber-200">
-          <div className="min-w-0 pr-2">
-            <p className="font-semibold">Wrong-transfer alert</p>
-            <p className="text-xs text-amber-800 dark:text-amber-300">
-              Matches a recent unverified deposit. Check before returning funds.
-            </p>
-          </div>
-          <Button
-            variant="secondary"
-            onClick={() => setShowShield(true)}
-            className="shrink-0 text-xs font-bold text-amber-900 dark:text-amber-200"
-          >
-            View advice
-          </Button>
-        </div>
-      )}
+          {/* Totals Block */}
+          <dl className="space-y-1.5 rounded-[12px] bg-[var(--color-surface-subtle)] p-4 text-xs">
+            <div className="flex justify-between">
+              <dt className="text-[var(--color-ink-muted)] font-medium">Recipient receives</dt>
+              <dd className="font-mono font-bold text-[var(--color-ink)]">{formatKobo(currentTotal)}</dd>
+            </div>
+            <div className="flex justify-between">
+              <dt className="text-[var(--color-ink-muted)] font-medium">Transfer fee</dt>
+              <dd className="font-mono font-bold text-[var(--color-ink)]">{formatKobo(currentFee)}</dd>
+            </div>
+            <div className="flex justify-between border-t border-[var(--color-border-card)] pt-2 text-sm font-bold text-[var(--color-ink)]">
+              <dt>Total to be debited</dt>
+              <dd className="font-mono">{formatKobo(grand)}</dd>
+            </div>
+          </dl>
 
-      {preview.duplicate_warning && (
-        <div role="alert" className="space-y-1 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 p-3 text-sm text-amber-950 dark:text-amber-200">
-          <p className="font-semibold">Possible duplicate transfer</p>
-          <p className="text-xs text-amber-800 dark:text-amber-300">
-            You sent this exact amount to this recipient within the last 10 minutes.
+          <div className="flex gap-3">
+            <Button variant="secondary" onClick={onBack} className="flex-1">
+              ← Edit details
+            </Button>
+            <Button onClick={handleProceed} disabled={blocked} className="flex-[2]">
+              Confirm with PIN
+            </Button>
+          </div>
+        </Card>
+      </div>
+
+      <div className="lg:col-span-5 space-y-4">
+        <FundingMapCard
+          accounts={accounts}
+          legs={legs}
+          totalAmountKobo={currentTotal}
+          totalFeeKobo={currentFee}
+          mode="review"
+        />
+
+        <div className="rounded-[19px] border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] px-5 py-[18px] space-y-1.5">
+          <h3 className="text-sm font-bold text-[var(--color-ink)]">If a step fails</h3>
+          <p className="text-xs leading-relaxed text-[var(--color-ink-muted)]">
+            Apapo reverses earlier debits. If a reversal is delayed, Apapo holds the funds and retries the reversal.
           </p>
-          <label className="flex items-start gap-2.5 pt-1 text-xs font-semibold text-amber-900 dark:text-amber-200 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={ackDuplicate}
-              onChange={(e) => setAckDuplicate(e.target.checked)}
-              className="mt-0.5 size-4 rounded-sm border-amber-300 text-amber-600 focus:ring-amber-500"
-            />
-            <span>This is an intentional second payment, not a duplicate tap.</span>
-          </label>
         </div>
-      )}
-
-      <div className="flex gap-3">
-        <Button variant="secondary" onClick={onBack} className="flex-1">
-          Back
-        </Button>
-        <Button onClick={handleProceed} disabled={blocked} className="flex-[2]">
-          Confirm with PIN
-        </Button>
       </div>
 
       <ScamShieldModal
         open={showShield}
-        amountKobo={preview.total_amount_kobo}
-        counterparty={recipient}
+        creditId={shieldAlert?.credit_id}
+        amountKobo={shieldAlert?.amount_kobo ?? preview.total_amount_kobo}
+        counterparty={shieldAlert?.sender ?? recipient}
         onClose={() => setShowShield(false)}
         onContinueAnyway={() => setShowShield(false)}
+        onResolved={onShieldResolved}
       />
     </div>
   )

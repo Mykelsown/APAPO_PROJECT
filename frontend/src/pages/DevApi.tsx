@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { api, apiMode, demo } from '../api/client'
+import { api } from '../api/client'
 import { toApiError } from '../api/errors'
 import { session } from '../api/session'
 import { Button, Card, RiskBadge } from '../components/ui'
@@ -8,7 +8,7 @@ import { formatKobo } from '../lib/money'
 
 type Call = [label: string, run: () => Promise<unknown>]
 
-const [LOW, UNKNOWN, HIGH] = demoPayees(apiMode).map((d) => d.recipient)
+const [LOW, UNKNOWN, HIGH] = demoPayees('real').map((d) => d.recipient)
 
 const calls: Call[] = [
   ['auth.sendOtp', () => api.auth.sendOtp('+2348012345678')],
@@ -21,38 +21,22 @@ const calls: Call[] = [
     },
   ],
   ['auth.submitBvn', () => api.auth.submitBvn('22552255225')],
-  ['auth.setPin', () => api.auth.setPin({ pin: '1234', confirm_pin: '1234' })],
+  ['auth.setPin', () => api.auth.setPin({ pin: '4821', confirm_pin: '4821' })],
   ['auth.refresh', () => api.auth.refresh()],
   ['banks.supported', () => api.banks.supported()],
   ['banks.linked', () => api.banks.linked()],
-  ['banks.link', () => api.banks.link({ bank_name: 'GTBank', consent: true })],
+  ['banks.link', () => api.banks.link({ bank_name: 'Apex Bank', consent: true })],
   ['accounts.list', () => api.accounts.list()],
+  ['accounts.listWithStatus', () => api.accounts.listWithStatus()],
   ['dashboard.get', () => api.dashboard.get()],
   ['splitPay.preview (3 legs)', () => api.splitPay.preview({ amount_kobo: 15_000_000, recipient: LOW })],
   ['splitPay.preview (high risk)', () => api.splitPay.preview({ amount_kobo: 100_000, recipient: HIGH })],
-  [
-    'splitPay.execute + status',
-    async () => {
-      const key = crypto.randomUUID()
-      const ex = await api.splitPay.execute({ amount_kobo: 15_000_000, recipient: LOW, pin: '4821' }, key)
-      return api.splitPay.status(ex.payment_id)
-    },
-  ],
+  ['payments.list', () => api.payments.list()],
   ['safeSend.riskCheck', () => api.safeSend.riskCheck({ recipient: UNKNOWN, amount_kobo: 5000 })],
   ['safeSend.shieldCheck', () => api.safeSend.shieldCheck()],
-  ['safeSend.shieldDismiss', () => api.safeSend.shieldDismiss('PAY-0001')],
-  [
-    'safeSend.report',
-    () =>
-      api.safeSend.report({
-        recipient: { bank_code: 'zenith', account_number: '1000000003' },
-        evidence_ref: 'TXN-002',
-      }),
-  ],
   ['splitReceive.getRules', () => api.splitReceive.getRules()],
   ['splitReceive.runs', () => api.splitReceive.runs()],
   ['splitReceive.reconciliation', () => api.splitReceive.reconciliation()],
-  ['splitReceive.simulateCredit', () => api.splitReceive.simulateCredit({ amount_kobo: 10_000_000, sender_name: 'Ada Stores' })],
   ['insights.shifts', () => api.insights.shifts()],
   ['security.audit', () => api.security.audit()],
   ['security.getLimits', () => api.security.getLimits()],
@@ -62,7 +46,6 @@ const calls: Call[] = [
 export function DevApi() {
   const [out, setOut] = useState('')
   const [busy, setBusy] = useState(false)
-  const [fail, setFail] = useState(demo.forceFailure)
 
   async function run([label, fn]: Call) {
     setBusy(true)
@@ -77,36 +60,24 @@ export function DevApi() {
   }
 
   return (
-    <div className="space-y-6 pt-2">
-      <div className="space-y-4 lg:grid lg:grid-cols-12 lg:gap-6 lg:space-y-0 lg:items-start">
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="space-y-4 lg:col-span-7">
-          <Card className="space-y-2 p-4 dark:bg-slate-900 dark:border-slate-800">
-            <h1 className="text-xl font-bold text-slate-900 dark:text-white">API Explorer</h1>
-            <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-medium">Mode: <span className="font-semibold text-slate-900 dark:text-white">{apiMode}</span>. Run verifyOtp first to sign in.</p>
-            <p className="flex items-center gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+          <Card className="space-y-2 p-5">
+            <h1 className="text-xl font-bold text-[var(--color-ink)]">API Explorer</h1>
+            <p className="text-xs sm:text-sm text-[var(--color-ink-muted)]">
+              Wired directly to the Go backend via <span className="font-mono">@apapo/shared</span>. Run <span className="font-mono">auth.verifyOtp</span> first to sign in.
+            </p>
+            <p className="flex items-center gap-2 text-xs font-mono text-[var(--color-ink)]">
               Sample: {formatKobo(12_345_678)} <RiskBadge tier="unknown" />
             </p>
-            {apiMode === 'mock' && (
-              <label className="flex items-center gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 cursor-pointer pt-1">
-                <input
-                  type="checkbox"
-                  checked={fail}
-                  onChange={(e) => {
-                    demo.forceFailure = e.target.checked
-                    setFail(e.target.checked)
-                  }}
-                  className="rounded border-slate-300 dark:border-slate-600 text-teal-600 focus:ring-teal-600"
-                />
-                Force next payment to fail (rollback restitution demo)
-              </label>
-            )}
           </Card>
 
-          <Card className="space-y-3 p-4 dark:bg-slate-900 dark:border-slate-800">
-            <h2 className="text-xs font-semibold text-slate-700 dark:text-slate-300">Endpoint Triggers</h2>
+          <Card className="space-y-3 p-5">
+            <h2 className="text-xs font-semibold text-[var(--color-ink-muted)]">Endpoint Triggers</h2>
             <div className="flex flex-wrap gap-2">
               {calls.map((c) => (
-                <Button key={c[0]} variant="secondary" disabled={busy} onClick={() => run(c)} className="text-xs">
+                <Button key={c[0]} variant="secondary" disabled={busy} onClick={() => run(c)} className="min-h-9 text-xs font-mono">
                   {c[0]}
                 </Button>
               ))}
@@ -114,15 +85,11 @@ export function DevApi() {
           </Card>
         </div>
 
-        <div className="lg:col-span-5 lg:sticky lg:top-20">
-          <div className="rounded-2xl bg-slate-900 p-4 text-xs font-mono text-slate-100">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-2 mb-2">
-              <span className="text-[10px] font-medium text-slate-400">Console Response</span>
-              <button
-                type="button"
-                onClick={() => setOut('')}
-                className="text-[10px] text-slate-400 hover:text-white"
-              >
+        <div className="lg:col-span-5 lg:sticky lg:top-6">
+          <div className="rounded-[19px] border border-[#25554e] bg-[#042f2e] p-4 font-mono text-xs text-[#e0f3eb]">
+            <div className="flex items-center justify-between border-b border-[#25554e] pb-2 mb-2">
+              <span className="text-[10px] font-medium text-[#bdf1db]">Console Response</span>
+              <button type="button" onClick={() => setOut('')} className="text-[10px] text-[#9fc4b8] hover:text-white cursor-pointer">
                 Clear
               </button>
             </div>

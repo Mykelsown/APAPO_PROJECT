@@ -12,8 +12,8 @@ export function Input({ label, error, hint, className, id, ...rest }: Props) {
   const inputId = id ?? auto
   const describedBy = error ? `${inputId}-err` : hint ? `${inputId}-hint` : undefined
   return (
-    <div className="space-y-1">
-      <label htmlFor={inputId} className="block text-[13px] font-bold tracking-wide text-slate-700 dark:text-slate-300">
+    <div className="space-y-1.5">
+      <label htmlFor={inputId} className="block text-[13px] font-semibold text-[var(--color-ink)]">
         {label}
       </label>
       <input
@@ -22,17 +22,19 @@ export function Input({ label, error, hint, className, id, ...rest }: Props) {
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         className={cx(
-          'min-h-12 w-full rounded-2xl bg-white/90 dark:bg-slate-900/80 px-4 text-base text-slate-900 dark:text-white ring-1 transition-[box-shadow,background-color] duration-300 focus:outline-hidden focus:ring-2 focus:bg-white dark:focus:bg-slate-900 placeholder:text-slate-500 dark:placeholder:text-slate-400',
-          error ? 'ring-red-500 focus:ring-red-500' : 'ring-slate-300 dark:ring-slate-700 hover:ring-slate-400 dark:hover:ring-slate-600 focus:ring-teal-600 focus:shadow-[0_0_0_6px_rgb(236_236_69/0.28)] focus:border-transparent',
+          'min-h-11 w-full rounded-[10px] bg-[var(--color-surface)] px-3.5 text-sm text-[var(--color-ink)] border transition-colors placeholder:text-[var(--color-ink-muted)]/70 focus:outline-hidden',
+          error
+            ? 'border-[#bd6655] focus:border-[#bd6655]'
+            : 'border-[var(--color-border-input)] focus:border-[var(--color-teal)]',
           className,
         )}
       />
       {error ? (
-        <p id={`${inputId}-err`} role="alert" className="animate-rise text-sm font-medium text-red-700 dark:text-red-400">
+        <p id={`${inputId}-err`} role="alert" className="text-xs font-medium text-[var(--color-danger)]">
           {error}
         </p>
       ) : hint ? (
-        <p id={`${inputId}-hint`} className="text-sm text-slate-600 dark:text-slate-400 font-medium">
+        <p id={`${inputId}-hint`} className="text-xs text-[var(--color-ink-muted)]">
           {hint}
         </p>
       ) : null}

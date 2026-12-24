@@ -44,11 +44,13 @@ export default function App() {
       />
       <Route element={<Layout />}>
         <Route index element={<Dashboard />} />
+        <Route path="dashboard" element={<Dashboard />} />
         <Route path="pay" element={<SplitPay />} />
         <Route path="receive" element={<SplitReceive />} />
         <Route path="aggregator" element={<Aggregator />} />
         <Route path="banks" element={<Banks />} />
         <Route path="security" element={<Security />} />
+        <Route path="security-privacy" element={<Security />} />
         <Route path="demo" element={<Demo />} />
         <Route path="dev" element={<DevApi />} />
         <Route path="*" element={<Placeholder title="Page not found" phase="F0" />} />

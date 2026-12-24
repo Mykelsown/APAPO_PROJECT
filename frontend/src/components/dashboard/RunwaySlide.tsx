@@ -19,18 +19,16 @@ export function RunwaySlide({ runway }: { runway: Runway }) {
 
   return (
     <div className="w-full shrink-0 px-1">
-      <div className="flex flex-col @lg:flex-row items-center gap-8 py-1">
-        {/* Circular Pie/Donut Chart */}
-        <div className="relative size-44 sm:size-48 shrink-0 flex items-center justify-center">
+      <div className="flex flex-col @lg:flex-row items-center gap-6 py-1">
+        <div className="relative size-44 shrink-0 flex items-center justify-center">
           <svg className="size-full -rotate-90" viewBox="0 0 160 160">
             <circle
               cx="80"
               cy="80"
               r={DONUT_RADIUS}
               fill="transparent"
-              stroke="currentColor"
+              stroke="var(--color-surface-muted)"
               strokeWidth="18"
-              className="text-slate-100 dark:text-slate-800"
             />
             {runwaySegments.map((slice) => {
               const isHovered = hoveredRunway === slice.id || selectedRunway === slice.id
@@ -57,25 +55,24 @@ export function RunwaySlide({ runway }: { runway: Runway }) {
           </svg>
 
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center p-2">
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate max-w-[120px]">
+            <span className="text-xs font-medium text-[var(--color-ink-muted)] truncate max-w-[120px]">
               {activeRunwaySegment?.name ?? 'Runway'}
             </span>
-            <span className="text-base font-bold tabular-nums text-slate-900 dark:text-white">
+            <span className="font-mono text-base font-bold tabular-nums text-[var(--color-ink)]">
               {activeRunwaySegment ? formatKobo(activeRunwaySegment.amountKobo, hideBalance) : `${runway.runwayDays} Days`}
             </span>
-            <span className="text-[11px] font-bold text-teal-700 dark:text-teal-400">
-              {activeRunwaySegment ? `${activeRunwaySegment.percent}% share` : 'Safe Buffer'}
+            <span className="text-[11px] font-bold text-[var(--color-teal)]">
+              {activeRunwaySegment ? `${activeRunwaySegment.percent}% share` : `${runway.runwayDays} days safe`}
             </span>
           </div>
         </div>
 
-        {/* Runway Legend List & Daily Burn */}
         <div className="flex-1 w-full space-y-2">
-          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2 text-xs font-bold text-slate-700 dark:text-slate-300">
+          <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-2 text-xs font-bold text-[var(--color-ink-muted)]">
             <span>Allocation Category</span>
             <span>Amount / Share</span>
           </div>
-          <div className="grid grid-cols-1 @3xl:grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {runwaySegments.map((seg) => {
               const isHovered = hoveredRunway === seg.id || selectedRunway === seg.id
               return (
@@ -85,19 +82,19 @@ export function RunwaySlide({ runway }: { runway: Runway }) {
                   onMouseLeave={() => setHoveredRunway(null)}
                   onClick={() => setSelectedRunway(selectedRunway === seg.id ? null : seg.id)}
                   className={cx(
-                    'flex items-center justify-between gap-2 px-3 py-2 rounded-xl transition-colors cursor-pointer text-xs',
-                    isHovered ? 'bg-slate-100 dark:bg-slate-800' : 'hover:bg-slate-50 dark:hover:bg-slate-800',
+                    'flex items-center justify-between gap-2 px-3 py-2 rounded-[10px] transition-colors cursor-pointer text-xs border border-[var(--color-border-card)]',
+                    isHovered ? 'bg-[var(--color-mint-soft)]' : 'bg-[var(--color-surface-muted)]',
                   )}
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="h-1.5 w-3.5 shrink-0 rounded-[3px]" style={{ backgroundColor: seg.color }} />
-                    <span className="font-semibold text-slate-900 dark:text-slate-100 truncate">{seg.name}</span>
+                    <span className="size-2.5 rounded-full shrink-0" style={{ backgroundColor: seg.color }} />
+                    <span className="font-semibold text-[var(--color-ink)] truncate">{seg.name}</span>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="font-bold tabular-nums text-slate-900 dark:text-slate-100">
+                    <span className="font-mono font-bold tabular-nums text-[var(--color-ink)]">
                       {formatKobo(seg.amountKobo, hideBalance)}
                     </span>
-                    <span className="rounded-md bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-slate-700 dark:text-slate-300">
+                    <span className="rounded bg-[var(--color-surface)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--color-ink-muted)]">
                       {seg.percent}%
                     </span>
                   </div>
@@ -105,9 +102,11 @@ export function RunwaySlide({ runway }: { runway: Runway }) {
               )
             })}
 
-            <div className="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs">
-              <span className="text-slate-600 dark:text-slate-400 font-medium">Average Spend</span>
-              <span className="font-mono font-bold text-slate-900 dark:text-white">~{hideBalance ? '₦ ••••' : formatKobo(runway.dailyBurnKobo)}/day</span>
+            <div className="flex items-center justify-between rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] px-3 py-2 text-xs">
+              <span className="text-[var(--color-ink-muted)] font-medium">Average spend</span>
+              <span className="font-mono font-bold text-[var(--color-ink)]">
+                ~{hideBalance ? '₦ ••••' : formatKobo(runway.dailyBurnKobo)}/day
+              </span>
             </div>
           </div>
         </div>

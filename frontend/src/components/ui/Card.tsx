@@ -6,7 +6,7 @@ export function Card({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
     <div
       {...rest}
       className={cx(
-        'surface animate-rise rounded-[1.75rem] bg-white/90 p-5 ring-1 ring-slate-200/80 transition-colors duration-300 dark:bg-slate-900/80 dark:ring-slate-800 dark:text-slate-100',
+        'rounded-[19px] bg-[var(--color-surface)] border border-[var(--color-border-card)] p-5 text-[var(--color-ink)] shadow-none transition-colors duration-200',
         className,
       )}
     />

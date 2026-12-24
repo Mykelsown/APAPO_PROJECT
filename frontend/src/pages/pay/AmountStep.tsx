@@ -1,15 +1,15 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { api, apiMode } from '../../api/client'
+import { api } from '../../api/client'
 import { toApiError } from '../../api/errors'
-import type { RecentRecipient, Recipient } from '../../api/types'
-import { AmountDisplay, AmountKeypad } from '../../components/pay/AmountKeypad'
+import type { Account, RecentRecipient, Recipient } from '../../api/types'
+import { FundingMapCard } from '../../components/pay/FundingMapCard'
 import { Button, Card, Input, cx } from '../../components/ui'
 import { demoPayees } from '../../lib/demoPayees'
 import { parseNairaToKobo } from '../../lib/money'
 import { useAsync } from '../../lib/useAsync'
-import { Icon } from '../../components/icons/ApapoIcons'
 
 interface Props {
+  accounts: Account[]
   initialAmount?: string
   initialRecipient?: Recipient
   loading: boolean
@@ -17,12 +17,11 @@ interface Props {
   onSubmit: (amountKobo: number, recipient: Recipient, amountText: string) => void
 }
 
-const showDemoPayees = apiMode === 'mock' || import.meta.env.DEV
-const demoRecipients = demoPayees(apiMode)
-
+const showDemoPayees = import.meta.env.DEV
+const demoRecipients = demoPayees('real')
 const presets = ['10,000', '50,000', '100,000', '150,000']
 
-export function AmountStep({ initialAmount = '', initialRecipient, loading, error, onSubmit }: Props) {
+export function AmountStep({ accounts, initialAmount = '', initialRecipient, loading, error, onSubmit }: Props) {
   const [mode, setMode] = useState<'bank' | 'phone'>(initialRecipient?.apapo_phone ? 'phone' : 'bank')
   const [amount, setAmount] = useState(initialAmount)
   const [bankCode, setBankCode] = useState(initialRecipient?.bank_code ?? '')
@@ -35,6 +34,7 @@ export function AmountStep({ initialAmount = '', initialRecipient, loading, erro
   )
   const [lookupLoading, setLookupLoading] = useState(false)
   const [lookupError, setLookupError] = useState<string | undefined>()
+  const [recentHint, setRecentHint] = useState<string | undefined>()
 
   const [touched, setTouched] = useState(false)
   const banks = useAsync(() => api.banks.supported())
@@ -55,10 +55,9 @@ export function AmountStep({ initialAmount = '', initialRecipient, loading, erro
     touched && mode === 'phone' && !phoneOk
       ? 'Enter a valid 11-digit phone number (e.g. 08012345678)'
       : touched && mode === 'phone' && !lookupResult && !lookupLoading
-      ? 'Apapo recipient must be verified'
-      : undefined
+        ? 'Apapo recipient must be verified'
+        : undefined
 
-  // Inline lookup when phone number is valid
   useEffect(() => {
     if (mode !== 'phone') return
     const clean = phone.trim().replace(/\s+/g, '')
@@ -121,6 +120,7 @@ export function AmountStep({ initialAmount = '', initialRecipient, loading, erro
   }
 
   function pick(r: Recipient) {
+    setRecentHint(undefined)
     setMode('bank')
     setBankCode(r.bank_code ?? '')
     setAccountNumber(r.account_number ?? '')
@@ -128,249 +128,280 @@ export function AmountStep({ initialAmount = '', initialRecipient, loading, erro
   }
 
   function pickRecent(r: RecentRecipient) {
+    setTouched(false)
+    setRecentHint(undefined)
+    setLookupError(undefined)
     if (r.recipient_type === 'apapo') {
       setMode('phone')
-      if (r.apapo_phone) setPhone(r.apapo_phone)
-      if (r.masked_display_name) setLookupResult({ display_name: r.masked_display_name })
-    } else if (r.account_number) {
+      if (r.apapo_phone) {
+        setPhone(r.apapo_phone)
+        if (r.masked_display_name) setLookupResult({ display_name: r.masked_display_name })
+      } else {
+        setPhone('')
+        setLookupResult(r.masked_display_name ? { display_name: r.masked_display_name } : null)
+        setRecentHint(
+          r.masked_display_name
+            ? `Re-enter the 11-digit Apapo phone number for ${r.masked_display_name}.`
+            : 'Enter the recipient’s 11-digit Apapo phone number.',
+        )
+      }
+    } else {
       setMode('bank')
-      if (r.bank_code) setBankCode(r.bank_code)
-      setAccountNumber(r.account_number.replace(/\D/g, ''))
+      setBankCode(r.bank_code ?? '')
       setAccountName(r.account_name)
+      const rawAcct = (r.account_number ?? '').trim()
+      if (/^\d{10}$/.test(rawAcct)) {
+        setAccountNumber(rawAcct)
+      } else {
+        setAccountNumber('')
+        const last4 = rawAcct.slice(-4)
+        setRecentHint(
+          /^\d{4}$/.test(last4)
+            ? `Re-enter the 10-digit account number (ending in ${last4}) for ${r.account_name ?? 'this recipient'}.`
+            : 'Re-enter the 10-digit account number for this recipient.',
+        )
+      }
     }
   }
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-5">
-      <Card className="space-y-5 p-6 border border-slate-200 dark:border-slate-800 dark:bg-slate-900">
-        <div>
-          <AmountDisplay kobo={kobo} />
-          <Input
-            label="Transfer Amount (NGN)"
-            inputMode="decimal"
-            autoComplete="off"
-            placeholder="0.00"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-            error={amountError}
-            hint="Apapo orchestrates across all your linked bank balances to fulfill this payment."
-          />
-
-          {/* Quick presets */}
-          <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 text-[11px] font-bold text-slate-700 dark:text-slate-300">Quick:</span>
-            {presets.map((p) => (
-              <button
-                key={p}
-                type="button"
-                onClick={() => setAmount(p)}
-                className={cx(
-                  'press rounded-full px-3 py-1.5 text-xs font-bold ring-1 cursor-pointer',
-                  amount === p
-                    ? 'bg-slate-950 text-canary-400 ring-slate-950 dark:bg-canary-400 dark:text-slate-950 dark:ring-canary-400'
-                    : 'bg-white text-slate-700 ring-slate-200 hover:ring-teal-400 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700',
-                )}
-              >
-                ₦{p}
-              </button>
-            ))}
-          </div>
-
-          {/* Touch keypad: the same amount, typed with big keys */}
-          <AmountKeypad onChange={setAmount} />
-        </div>
-
-        {/* Recipient Mode Tab */}
-        <div className="space-y-3">
-          <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200">Recipient Method</label>
-          <div className="grid grid-cols-2 gap-1 rounded-2xl bg-slate-100 dark:bg-slate-800 p-1">
-            <button
-              type="button"
-              onClick={() => setMode('bank')}
-              className={`press rounded-xl py-2.5 text-xs font-bold transition-all duration-300 cursor-pointer ${
-                mode === 'bank'
-                  ? 'bg-slate-950 text-white dark:bg-teal-700 shadow-[0_6px_14px_-8px_rgb(0_0_0/0.6)]'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              Bank Account
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('phone')}
-              className={`press rounded-xl py-2.5 text-xs font-bold transition-all duration-300 cursor-pointer ${
-                mode === 'phone'
-                  ? 'bg-slate-950 text-white dark:bg-teal-700 shadow-[0_6px_14px_-8px_rgb(0_0_0/0.6)]'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              Apapo Phone (P2P)
-            </button>
-          </div>
-        </div>
-
-        {mode === 'bank' ? (
-          <>
-            <div className="space-y-1">
-              <label htmlFor="recipient-bank" className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
-                Recipient bank
-              </label>
-              <select
-                id="recipient-bank"
-                value={bankCode}
-                onChange={(e) => setBankCode(e.target.value)}
-                aria-invalid={bankError ? true : undefined}
-                className="min-h-11 w-full rounded-xl bg-white dark:bg-slate-900 px-3 text-base text-slate-900 dark:text-white ring-1 ring-slate-300 dark:ring-slate-700 focus:ring-2 focus:ring-teal-600"
-              >
-                <option value="">{banks.loading && !banks.data ? 'Loading banks' : 'Choose a bank'}</option>
-                {bankOptions.map((b) => (
-                  <option key={b.code} value={b.code}>
-                    {b.name}
-                  </option>
-                ))}
-              </select>
-              {bankError && (
-                <p role="alert" className="text-sm text-red-700 dark:text-red-400">
-                  {bankError}
-                </p>
-              )}
-            </div>
-
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      {/* Left Primary Form Column */}
+      <form onSubmit={submit} noValidate className="lg:col-span-7 space-y-4">
+        <Card className="space-y-5 p-5 sm:p-6">
+          <div>
             <Input
-              label="Recipient account number"
+              label="Transfer amount (NGN)"
+              inputMode="decimal"
               autoComplete="off"
-              inputMode="numeric"
-              maxLength={10}
-              placeholder="10 digit account number"
-              value={accountNumber}
-              onChange={(e) => {
-                setAccountNumber(e.target.value.replace(/\D/g, ''))
-                setAccountName(undefined)
-              }}
-              error={accountError}
+              placeholder="0.00"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              error={amountError}
+              className="font-mono bg-[var(--color-surface-muted)]"
+              hint="Apapo orchestrates across your linked bank balances to fulfill this payment."
             />
 
-            {showDemoPayees && (
-              <div className="rounded-2xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 p-4 space-y-2">
-                <div className="flex items-center justify-between">
-                  <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                    Frequent Beneficiaries & Test Payees
-                  </p>
-                  <span className="text-[10px] text-teal-700 dark:text-teal-400 font-semibold">Safe Send Shield Active</span>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {demoRecipients.map((d) => (
-                    <button
-                      key={d.recipient.account_number}
-                      type="button"
-                      onClick={() => pick(d.recipient)}
-                      className={`flex items-center gap-2 rounded-xl border p-2.5 text-xs font-semibold transition-all cursor-pointer ${
-                        accountNumber === d.recipient.account_number
-                          ? 'border-teal-600 bg-teal-50 dark:bg-teal-950/60 text-teal-950 dark:text-teal-200 ring-1 ring-teal-600'
-                          : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600'
-                      }`}
-                    >
-                      {d.tier === 'low' ? (
-                        <Icon.CheckCircle className="size-4 text-emerald-600 dark:text-emerald-400" />
-                      ) : d.tier === 'high' ? (
-                        <Icon.Warning className="size-4 text-red-600 dark:text-red-400" />
-                      ) : (
-                        <Icon.Search className="size-4 text-amber-600 dark:text-amber-400" />
-                      )}
-                      <span>{d.label}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </>
-        ) : (
-          <div className="space-y-3">
-            <Input
-              label="Recipient Apapo Phone Number"
-              autoComplete="off"
-              inputMode="tel"
-              maxLength={14}
-              placeholder="08012345678 or +234..."
-              value={phone}
-              onChange={(e) => {
-                setPhone(e.target.value)
-                setLookupResult(null)
-                setLookupError(undefined)
-              }}
-              error={phoneError}
-              hint="Transfer instantly to any Apapo user. Funds deposit straight into their primary bank account."
-            />
-
-            {lookupLoading && (
-              <p className="text-xs text-slate-500 dark:text-slate-400 animate-pulse">Checking Apapo phone directory...</p>
-            )}
-
-            {lookupResult && (
-              <div className="flex items-center gap-2 rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 px-3.5 py-2.5 text-xs">
-                <Icon.CheckCircle className="size-4 text-teal-600 dark:text-teal-300" />
-                <span className="text-slate-600 dark:text-slate-400">Apapo Recipient:</span>
-                <span className="font-bold text-teal-950 dark:text-teal-200">{lookupResult.display_name}</span>
-                <span className="ml-auto text-[10px] font-bold text-teal-700 dark:text-teal-400">Verified User</span>
-              </div>
-            )}
-
-            {lookupError && (
-              <div role="alert" className="rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800/60 p-3 text-xs text-red-800 dark:text-red-300">
-                {lookupError}
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Recent Recipients */}
-        {recentList.length > 0 && (
-          <div className="rounded-2xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 p-4 space-y-2">
-            <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">Recent Recipients</p>
-            <div className="flex flex-wrap gap-2">
-              {recentList.map((r, i) => (
+            <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-bold text-[var(--color-ink-muted)] mr-1">Quick amounts:</span>
+              {presets.map((p) => (
                 <button
-                  key={`${r.recipient_type}-${r.apapo_phone ?? r.account_number ?? i}`}
+                  key={p}
                   type="button"
-                  onClick={() => pickRecent(r)}
-                  className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-semibold hover:border-slate-300 dark:hover:border-slate-600 transition-all cursor-pointer"
+                  onClick={() => setAmount(p)}
+                  className="rounded-[8px] border border-[var(--color-border-card)] bg-[var(--color-surface-muted)] hover:bg-[var(--color-mint-soft)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--color-ink)] transition-colors cursor-pointer"
                 >
-                  <Icon.Transfer className="size-3.5 text-teal-600 dark:text-teal-300" />
-                  <span className="text-slate-800 dark:text-slate-200">
-                    {r.masked_display_name ?? r.account_name ?? r.apapo_phone ?? r.account_number}
-                  </span>
-                  <span className="text-[10px] text-slate-500 uppercase">{r.recipient_type}</span>
+                  ₦{p}
                 </button>
               ))}
             </div>
           </div>
-        )}
-      </Card>
 
-      {/* Gateway Uptime Indicator */}
-      <div className="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 px-4 py-2.5 text-xs">
-        <div className="flex items-center gap-2">
-          <Icon.CheckCircle className="size-4 text-emerald-600 dark:text-emerald-400" />
-          <span className="font-semibold text-slate-700 dark:text-slate-300">NIP Clearing Status</span>
+          <div className="space-y-2">
+            <span className="block text-[13px] font-semibold text-[var(--color-ink)]">Recipient method</span>
+            <div className="grid grid-cols-2 gap-1 rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-surface-muted)] p-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setMode('bank')
+                  setRecentHint(undefined)
+                }}
+                className={cx(
+                  'rounded-[6px] py-2 text-xs font-bold transition-colors cursor-pointer',
+                  mode === 'bank'
+                    ? 'bg-[#042f2e] text-white'
+                    : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]',
+                )}
+              >
+                Bank account
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMode('phone')
+                  setRecentHint(undefined)
+                }}
+                className={cx(
+                  'rounded-[6px] py-2 text-xs font-bold transition-colors cursor-pointer',
+                  mode === 'phone'
+                    ? 'bg-[#042f2e] text-white'
+                    : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]',
+                )}
+              >
+                Apapo phone (P2P)
+              </button>
+            </div>
+          </div>
+
+          {mode === 'bank' ? (
+            <>
+              <div className="space-y-1.5">
+                <label htmlFor="recipient-bank" className="block text-[13px] font-semibold text-[var(--color-ink)]">
+                  Recipient bank
+                </label>
+                <select
+                  id="recipient-bank"
+                  value={bankCode}
+                  onChange={(e) => setBankCode(e.target.value)}
+                  aria-invalid={bankError ? true : undefined}
+                  className="min-h-11 w-full rounded-[10px] border border-[var(--color-border-input)] bg-[var(--color-surface)] px-3 text-sm text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
+                >
+                  <option value="">{banks.loading && !banks.data ? 'Loading banks' : 'Choose a bank'}</option>
+                  {bankOptions.map((b) => (
+                    <option key={b.code} value={b.code}>
+                      {b.name}
+                    </option>
+                  ))}
+                </select>
+                {bankError && (
+                  <p role="alert" className="text-xs font-medium text-[var(--color-danger)]">
+                    {bankError}
+                  </p>
+                )}
+              </div>
+
+              <Input
+                label="Recipient account number"
+                autoComplete="off"
+                inputMode="numeric"
+                maxLength={10}
+                placeholder="10 digit account number"
+                value={accountNumber}
+                onChange={(e) => {
+                  setAccountNumber(e.target.value.replace(/\D/g, ''))
+                  setAccountName(undefined)
+                  setRecentHint(undefined)
+                }}
+                error={accountError}
+                hint={recentHint}
+                className="font-mono"
+              />
+
+              {showDemoPayees && (
+                <div className="rounded-[12px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-3.5 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-semibold text-[var(--color-ink)]">Sandbox Beneficiaries</p>
+                    <span className="text-[10px] font-bold text-[var(--color-teal)]">Safe Send Shield Active</span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {demoRecipients.map((d) => (
+                      <button
+                        key={d.recipient.account_number}
+                        type="button"
+                        onClick={() => pick(d.recipient)}
+                        className={cx(
+                          'flex items-center gap-2 rounded-[10px] border px-2.5 py-2 text-xs font-semibold transition-colors cursor-pointer',
+                          accountNumber === d.recipient.account_number
+                            ? 'border-[var(--color-teal)] bg-[var(--color-mint-soft)] text-[var(--color-ink)]'
+                            : 'border-[var(--color-border-card)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-teal)]',
+                        )}
+                      >
+                        <span
+                          className={cx(
+                            'size-2 shrink-0 rounded-full',
+                            d.tier === 'low' ? 'bg-[#0f766e]' : d.tier === 'high' ? 'bg-[#9f2d36]' : 'bg-[#d97706]',
+                          )}
+                        />
+                        <span>{d.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="space-y-3">
+              <Input
+                label="Recipient Apapo Phone Number"
+                autoComplete="off"
+                inputMode="tel"
+                maxLength={14}
+                placeholder="08098765432"
+                value={phone}
+                onChange={(e) => {
+                  setPhone(e.target.value)
+                  setLookupResult(null)
+                  setLookupError(undefined)
+                  setRecentHint(undefined)
+                }}
+                error={phoneError}
+                className="font-mono"
+                hint={recentHint ?? 'Transfer instantly to any registered Apapo user.'}
+              />
+
+              {lookupLoading && (
+                <p className="text-xs text-[var(--color-ink-muted)]">Checking Apapo phone directory...</p>
+              )}
+
+              {lookupResult && (
+                <div className="flex items-center gap-2 rounded-[10px] border border-[var(--color-map-inset-border)] bg-[var(--color-mint-soft)] px-3.5 py-2.5 text-xs">
+                  <span className="size-2 rounded-full bg-[var(--color-teal)]" />
+                  <span className="text-[var(--color-ink-muted)]">Apapo Recipient:</span>
+                  <span className="font-bold text-[var(--color-ink)]">{lookupResult.display_name}</span>
+                  <span className="ml-auto text-[10px] font-bold text-[var(--color-teal)]">Verified User</span>
+                </div>
+              )}
+
+              {lookupError && (
+                <div role="alert" className="rounded-[10px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-xs text-[var(--color-peach-ink)]">
+                  {lookupError}
+                </div>
+              )}
+            </div>
+          )}
+
+          {recentList.length > 0 && (
+            <div className="rounded-[12px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-3.5 space-y-2">
+              <p className="text-xs font-semibold text-[var(--color-ink)]">Recent Recipients</p>
+              <div className="flex flex-wrap gap-2">
+                {recentList.map((r, i) => (
+                  <button
+                    key={`${r.recipient_type}-${r.apapo_phone ?? r.account_number ?? i}`}
+                    type="button"
+                    onClick={() => pickRecent(r)}
+                    className="flex items-center gap-2 rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:border-[var(--color-teal)] cursor-pointer"
+                  >
+                    <span className="size-2 shrink-0 rounded-full bg-[var(--color-teal)]" />
+                    <span>{r.masked_display_name ?? r.account_name ?? r.apapo_phone ?? r.account_number}</span>
+                    <span className="text-[10px] text-[var(--color-ink-muted)] uppercase">{r.recipient_type}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {error && (
+            <div role="alert" className="rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-xs text-[var(--color-peach-ink)]">
+              <p className="font-bold">Payment Preview Notice</p>
+              <p className="mt-0.5">{error}</p>
+            </div>
+          )}
+
+          <Button type="submit" block loading={loading}>
+            Calculate Split-Pay plan →
+          </Button>
+        </Card>
+
+        <div className="flex items-center justify-between rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] px-[14px] py-[10px] text-xs">
+          <div className="flex items-center gap-2">
+            <span className="size-2 rounded-full bg-[var(--color-teal)]" />
+            <span className="font-semibold text-[var(--color-ink)]">NIP clearing status</span>
+          </div>
+          <span className="font-semibold text-[var(--color-teal)]">All gateways operational · avg 420ms</span>
         </div>
-        <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">All gateways operational (avg 420ms)</span>
+      </form>
+
+      {/* Right Context Column */}
+      <div className="lg:col-span-5 space-y-4">
+        <FundingMapCard accounts={accounts} mode="preview" />
+
+        <div className="rounded-[19px] border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] px-5 py-[18px] space-y-1.5">
+          <h3 className="text-sm font-bold text-[var(--color-ink)]">If a step fails</h3>
+          <p className="text-xs leading-relaxed text-[var(--color-ink-muted)]">
+            Apapo reverses earlier debits. If a reversal is delayed, Apapo holds the funds and retries the reversal.
+          </p>
+        </div>
       </div>
-
-      {error && (
-        <div role="alert" className="rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800/60 p-4 text-sm text-red-900 dark:text-red-300">
-          <p className="font-bold">Payment Preview Notice</p>
-          <p className="text-xs text-red-800 dark:text-red-400 mt-0.5">{error}</p>
-        </div>
-      )}
-
-      <Button
-        type="submit"
-        block
-        loading={loading}
-        className="h-11 text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white"
-      >
-        Calculate Split-Pay Plan →
-      </Button>
-    </form>
+    </div>
   )
 }

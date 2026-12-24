@@ -1,9 +1,6 @@
 import { useBalancePrivacy } from '../../context/useBalancePrivacy'
 import { formatKobo } from '../../lib/money'
 import type { SpendingStats } from '../../lib/spendingStats'
-import { Icon } from '../icons/ApapoIcons'
-import { Card } from '../ui'
-import { cx } from '../ui/cx'
 
 export function KpiCards({ stats }: { stats: SpendingStats }) {
   const { hideBalance } = useBalancePrivacy()
@@ -20,63 +17,62 @@ export function KpiCards({ stats }: { stats: SpendingStats }) {
   } = stats
 
   return (
-    <div className="stagger grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4">
-      {/* Total Inflow */}
-      <Card className="lift p-4 space-y-2 !bg-teal-50 ring-teal-200/80 dark:!bg-teal-950/60 dark:ring-teal-900">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4">
+      {/* MONEY IN (Dark Pine) */}
+      <div className="rounded-[18px] border border-[#25554e] bg-[#042f2e] p-4 text-white space-y-1.5">
         <div className="flex items-center justify-between">
-          <span className="flex items-center gap-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-300"><Icon.Naira className="size-4 text-teal-700 dark:text-teal-300" />Money In</span>
+          <span className="text-[10px] font-bold uppercase tracking-[1.1px] text-[#bdf1db]">Money in</span>
+          <span className="size-2 rounded-full bg-[#bdf1db]" />
         </div>
-        <p className="font-amount text-xl sm:text-2xl font-extrabold text-emerald-700 dark:text-emerald-400">
+        <p className="font-mono text-lg sm:text-xl font-bold tabular-nums text-white">
           +{formatKobo(totalInflowKobo, hideBalance)}
         </p>
-        <p className="text-[10px] text-slate-600 dark:text-slate-400 font-medium">{incomingCount} deposits received</p>
-      </Card>
+        <p className="text-[11px] text-[#b8d7ce]">{incomingCount} deposits received</p>
+      </div>
 
-      {/* Total Outflow */}
-      <Card className="lift p-4 space-y-2 !bg-canary-100 ring-canary-300/70 dark:!bg-canary-950/50 dark:ring-canary-900">
+      {/* MONEY OUT (Peach Surface) */}
+      <div className="rounded-[18px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-4 text-[var(--color-peach-ink)] space-y-1.5">
         <div className="flex items-center justify-between">
-          <span className="flex items-center gap-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-300"><Icon.Basket className="size-4 text-canary-800 dark:text-canary-300" />Money Out</span>
+          <span className="text-[10px] font-bold uppercase tracking-[1.1px]">Money out</span>
+          <span className="size-2 rounded-full bg-[#bd6655]" />
         </div>
-        <p className="font-amount text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+        <p className="font-mono text-lg sm:text-xl font-bold tabular-nums text-[var(--color-ink)]">
           -{formatKobo(totalOutflowKobo, hideBalance)}
         </p>
-        <p className="text-[10px] text-slate-600 dark:text-slate-400 font-medium">{outgoingCount} payments made</p>
-      </Card>
+        <p className="text-[11px]">{outgoingCount} payments made</p>
+      </div>
 
-      {/* Net Flow & Retention */}
-      <Card className="lift p-4 space-y-2 !bg-cyan-50 ring-cyan-200/80 dark:!bg-cyan-950/60 dark:ring-cyan-900">
-        <div className="flex items-center justify-between">
-          <span className="flex items-center gap-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-300"><Icon.Kolo className="size-4 text-cyan-700 dark:text-cyan-300" />Money Saved</span>
-          <span className="rounded-md bg-teal-50 dark:bg-teal-950 border border-teal-200 dark:border-teal-800 px-1.5 py-0.5 text-[9px] font-bold text-teal-800 dark:text-teal-300">
-            {savingsRate}% saved
+      {/* MONEY SAVED / NET CASH FLOW (Mint Surface) */}
+      <div className="rounded-[18px] border border-[var(--color-map-inset-border)] bg-[var(--color-mint-soft)] p-4 text-[var(--color-ink)] space-y-1.5">
+        <div className="flex items-center justify-between gap-1">
+          <span className="text-[10px] font-bold uppercase tracking-[1.1px] text-[var(--color-teal)]">Money saved</span>
+          <span className="rounded-full bg-[var(--color-surface)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--color-teal)]">
+            {savingsRate}%
           </span>
         </div>
-        <p
-          className={cx(
-            'font-amount text-xl sm:text-2xl font-extrabold',
-            netCashflowKobo >= 0 ? 'text-teal-700 dark:text-teal-400' : 'text-red-600 dark:text-red-400',
-          )}
-        >
+        <p className="font-mono text-lg sm:text-xl font-bold tabular-nums text-[var(--color-ink)]">
           {netCashflowKobo >= 0 ? '+' : ''}
           {formatKobo(netCashflowKobo, hideBalance)}
         </p>
-        <p className="text-[10px] text-slate-600 dark:text-slate-400 font-medium">Left over after spending</p>
-      </Card>
+        <p className="text-[11px] text-[var(--color-ink-muted)]">Net cash flow</p>
+      </div>
 
-      {/* Daily Velocity & Runway */}
-      <Card className="lift on-dark p-4 space-y-2 !bg-slate-950 text-white ring-slate-800 dark:ring-slate-700">
-        <div className="flex items-center justify-between">
-          <span className="flex items-center gap-1.5 text-[11px] font-bold text-white/80"><Icon.Trend className="size-4 text-canary-400" />Daily Spending</span>
-          <span className="text-[10px] font-bold text-white/80">{runwayDays} days left</span>
+      {/* DAILY SPENDING (White Surface) */}
+      <div className="rounded-[18px] border border-[var(--color-border-card)] bg-[var(--color-surface)] p-4 text-[var(--color-ink)] space-y-1.5">
+        <div className="flex items-center justify-between gap-1">
+          <span className="text-[10px] font-bold uppercase tracking-[1.1px] text-[var(--color-ink-muted)]">
+            Daily spending
+          </span>
+          <span className="font-mono text-[10px] font-bold text-[var(--color-teal)]">{runwayDays}d runway</span>
         </div>
-        <p className="font-amount text-xl sm:text-2xl font-extrabold text-white">
+        <p className="font-mono text-lg sm:text-xl font-bold tabular-nums text-[var(--color-ink)]">
           {formatKobo(dailyBurnKobo, hideBalance)}
-          <span className="text-xs font-semibold text-white/50">/day</span>
+          <span className="font-sans text-xs font-medium text-[var(--color-ink-muted)]">/day</span>
         </p>
-        <p className="text-[10px] text-white/60 font-medium">
-          Total across banks: {formatKobo(totalBalanceKobo, hideBalance)}
+        <p className="text-[11px] text-[var(--color-ink-muted)]">
+          Balance: <span className="font-mono">{formatKobo(totalBalanceKobo, hideBalance)}</span>
         </p>
-      </Card>
+      </div>
     </div>
   )
 }
