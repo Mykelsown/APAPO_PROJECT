@@ -4,9 +4,10 @@
 
 # 1. Frontend: built in real mode so it calls the Go API on the same origin.
 FROM node:22-alpine AS web
-WORKDIR /app
+WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
+COPY shared/ /app/shared/
 COPY frontend/ ./
 ENV VITE_API_MODE=real VITE_API_BASE_URL=
 RUN npm run build
@@ -24,7 +25,7 @@ FROM nginxinc/nginx-unprivileged:1.27-alpine
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY deploy/start.sh /usr/local/bin/start.sh
 COPY --from=api /out/api /usr/local/bin/api
-COPY --from=web /app/dist /usr/share/nginx/html
+COPY --from=web /app/frontend/dist /usr/share/nginx/html
 # Demo defaults. Override APP_SECRET and ENCRYPTION_KEY on the host; see DEPLOY.md.
 ENV PROVIDER=mock \
     TRUST_PROXY=true \
