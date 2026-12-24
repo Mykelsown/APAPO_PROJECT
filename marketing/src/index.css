@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-pine: #042f2e;
+  --color-pine-card: #0b3b38;
+  --color-pine-row: #123f3b;
+  --color-pine-border: #2f5b55;
+  --color-mint-band: #ddf4e9;
+  --color-mint-soft: #eaf8f1;
+  --color-mint-bright: #c7f9dc;
+  --color-mint-mobile: #bdf1db;
+  --color-teal-accent: #0f766e;
+  --color-canvas: #f8fafc;
+  --color-cream: #faf9f5;
+  --color-border-light: #d9e5e0;
+  --color-muted: #516560;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-pine);
+    background-color: #ffffff;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+}
