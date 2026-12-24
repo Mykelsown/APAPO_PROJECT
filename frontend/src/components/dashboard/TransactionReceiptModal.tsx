@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import type { FeedRow } from '../../api/types'
 import { formatKobo } from '../../lib/money'
+import { ApapoLogo } from '../ApapoLogo'
 import { Badge, Button, useToast } from '../ui'
-import { Icon } from '../icons/ApapoIcons'
 
 interface Props {
   row: FeedRow | null
@@ -81,20 +81,18 @@ function ReceiptDialog({ row, onClose }: { row: FeedRow; onClose: () => void }) 
       role="dialog"
       aria-modal="true"
       aria-labelledby="receipt-modal-title"
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900 p-4 sm:items-center"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#021d1c]/70 p-4 sm:items-center"
     >
-      <div className="max-h-[90vh] w-full max-w-md space-y-4 overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6">
+      <div className="max-h-[90vh] w-full max-w-md space-y-4 overflow-y-auto rounded-[20px] border border-[var(--color-border-card)] bg-[var(--color-surface)] p-6">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-          <div className="flex items-center gap-2">
-            <span className="flex size-7 items-center justify-center rounded-xl bg-teal-50 dark:bg-teal-950/60 font-bold text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800/60 text-xs">
-              A
-            </span>
+        <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-3">
+          <div className="space-y-0.5">
+            <ApapoLogo tone="auto" size="compact" />
             <div>
-              <h2 id="receipt-modal-title" className="text-sm font-bold text-slate-900 dark:text-white">
+              <h2 id="receipt-modal-title" className="text-sm font-bold text-[var(--color-ink)]">
                 Transaction receipt
               </h2>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-[var(--color-ink-muted)]">
                 Official NIP settlement proof
               </p>
             </div>
@@ -102,25 +100,25 @@ function ReceiptDialog({ row, onClose }: { row: FeedRow; onClose: () => void }) 
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="rounded-lg p-1 text-[var(--color-ink-muted)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)] cursor-pointer"
             aria-label="Close receipt"
           >
-            <Icon.Close className="size-5" />
+            <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
           </button>
         </div>
 
         {/* Amount & Status Hero */}
-        <div className="rounded-2xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 text-center space-y-1.5">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+        <div className="rounded-[14px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-4 text-center space-y-1.5">
+          <p className="text-xs font-medium text-[var(--color-ink-muted)]">
             {isInternal ? 'Internal Transfer Amount' : isIncoming ? 'Total Inflow' : 'Total Outflow'}
           </p>
           <p
-            className={`text-2xl sm:text-3xl font-bold tracking-tight tabular-nums ${
-              isInternal
-                ? 'text-purple-700 dark:text-purple-300'
-                : isIncoming
-                ? 'text-emerald-600 dark:text-emerald-400'
-                : 'text-slate-900 dark:text-white'
+            className={`font-mono text-2xl sm:text-3xl font-bold tracking-tight tabular-nums ${
+              isIncoming
+                ? 'text-[var(--color-teal)]'
+                : 'text-[var(--color-ink)]'
             }`}
           >
             {isIncoming ? '+' : '-'}
@@ -133,7 +131,7 @@ function ReceiptDialog({ row, onClose }: { row: FeedRow; onClose: () => void }) 
               <Badge tone="green">Settled & Confirmed</Badge>
             )}
             {isInternal && (
-              <span className="inline-flex items-center rounded-full bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800/60 px-2.5 py-0.5 text-xs font-semibold text-purple-800 dark:text-purple-300">
+              <span className="inline-flex items-center rounded-full border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--color-teal)]">
                 Internal Reallocation
               </span>
             )}
@@ -142,14 +140,14 @@ function ReceiptDialog({ row, onClose }: { row: FeedRow; onClose: () => void }) 
 
         {/* Breakdown Key-Value Table */}
         <div className="space-y-2.5 text-xs">
-          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
-            <span className="font-medium text-slate-500 dark:text-slate-400">Reference ID</span>
+          <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-2">
+            <span className="font-medium text-[var(--color-ink-muted)]">Reference ID</span>
             <div className="flex items-center gap-1.5">
-              <span className="font-mono font-bold text-slate-900 dark:text-white">{reference}</span>
+              <span className="font-mono font-bold text-[var(--color-ink)]">{reference}</span>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="text-teal-600 hover:text-teal-700 dark:text-teal-400 font-semibold text-[11px]"
+                className="text-[var(--color-teal)] hover:underline font-semibold text-[11px] cursor-pointer"
                 title="Copy reference"
               >
                 {copied ? 'Copied' : 'Copy'}
@@ -157,28 +155,28 @@ function ReceiptDialog({ row, onClose }: { row: FeedRow; onClose: () => void }) 
             </div>
           </div>
 
-          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
-            <span className="font-medium text-slate-500 dark:text-slate-400">Account / Bank</span>
-            <span className="font-bold text-slate-900 dark:text-white">{row.bank_name}</span>
+          <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-2">
+            <span className="font-medium text-[var(--color-ink-muted)]">Account / Bank</span>
+            <span className="font-bold text-[var(--color-ink)]">{row.bank_name}</span>
           </div>
 
-          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
-            <span className="font-medium text-slate-500 dark:text-slate-400">Counterparty</span>
-            <span className="font-semibold text-slate-900 dark:text-white">{row.counterparty ?? 'Self'}</span>
+          <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-2">
+            <span className="font-medium text-[var(--color-ink-muted)]">Counterparty</span>
+            <span className="font-semibold text-[var(--color-ink)]">{row.counterparty ?? 'Self'}</span>
           </div>
 
-          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
-            <span className="font-medium text-slate-500 dark:text-slate-400">Category</span>
-            <span className="font-semibold text-slate-800 dark:text-slate-200">{row.category}</span>
+          <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-2">
+            <span className="font-medium text-[var(--color-ink-muted)]">Category</span>
+            <span className="font-semibold text-[var(--color-ink)]">{row.category}</span>
           </div>
 
-          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
-            <span className="font-medium text-slate-500 dark:text-slate-400">Timestamp</span>
-            <span className="font-medium text-slate-700 dark:text-slate-300">{formattedDate}</span>
+          <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-2">
+            <span className="font-medium text-[var(--color-ink-muted)]">Timestamp</span>
+            <span className="font-medium text-[var(--color-ink-muted)]">{formattedDate}</span>
           </div>
 
           {isInternal && (
-            <p className="rounded-xl bg-purple-50 dark:bg-purple-950 border border-purple-200 dark:border-purple-900 p-2.5 text-[11px] text-purple-900 dark:text-purple-300 leading-relaxed font-medium">
+            <p className="rounded-[12px] border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] p-2.5 text-[11px] text-[var(--color-ink)] leading-relaxed font-medium">
               This is an internal transfer between your own linked accounts. It redistributed funds across your banks with a net ₦0 change to your combined balance pool.
             </p>
           )}
@@ -187,12 +185,16 @@ function ReceiptDialog({ row, onClose }: { row: FeedRow; onClose: () => void }) 
         {/* Action Buttons */}
         <div className="flex gap-2 pt-2">
           <Button variant="secondary" onClick={handleDownloadCSV} className="flex-1 text-xs font-bold">
-            <Icon.Download className="size-4 mr-1.5" />
+            <svg className="size-3.5 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
             Download CSV
           </Button>
 
           <Button variant="secondary" onClick={handleCopy} className="flex-1 text-xs font-bold">
-            <Icon.Copy className="size-4 mr-1.5" />
+            <svg className="size-3.5 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" />
+            </svg>
             {copied ? 'Copied' : 'Share Receipt'}
           </Button>
 

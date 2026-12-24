@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Apapo",
+    "slug": "apapo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "apapo",
+    "userInterfaceStyle": "automatic",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.apapo.mobile"
+    },
+    "android": {
+      "package": "com.apapo.mobile"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

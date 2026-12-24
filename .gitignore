@@ -5,3 +5,8 @@ node_modules/
 dist/
 *.exe
 .impeccable/
+.expo/
+playwright-report/
+test-results/
+*.hbc
+

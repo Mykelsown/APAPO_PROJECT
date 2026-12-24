@@ -6,7 +6,6 @@ export interface AuthContextValue {
   login: (phone: string, pin: string) => Promise<void>
   completeOnboarding: (token: string) => void
   logout: () => Promise<void>
-  demoLogin: () => void
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)

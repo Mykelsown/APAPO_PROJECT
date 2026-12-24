@@ -1,0 +1,16 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@apapo/shared": ["../shared/src/index.ts"],
+      "@apapo/shared/*.ts": ["../shared/src/*.ts"],
+      "@apapo/shared/*": ["../shared/src/*.ts"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
+}

@@ -57,48 +57,48 @@ _Orchestrated securely via Apapo Multi-Bank Infrastructure_`
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/80 p-4 sm:items-center"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#021d1c]/70 p-4 sm:items-center"
     >
-      <div className="max-h-[90vh] w-full max-w-sm space-y-4 overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 dark:border dark:border-slate-800 p-5">
-        <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+      <div className="max-h-[90vh] w-full max-w-sm space-y-4 overflow-y-auto rounded-[20px] border border-[var(--color-border-card)] bg-[var(--color-surface)] p-5">
+        <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-2">
           <div className="flex items-center gap-1.5">
-            <span className="text-sm font-bold text-teal-700 dark:text-teal-400">Apapo</span>
-            <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Transaction receipt</span>
+            <span className="text-sm font-bold text-[var(--color-teal)]">Apapo</span>
+            <span className="text-xs font-semibold text-[var(--color-ink-muted)]">Transaction receipt</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
+            className="text-xs font-semibold text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer"
           >
             Close
           </button>
         </div>
 
         {/* RECEIPT CARD */}
-        <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs text-slate-800 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200">
-          <div className="border-b border-dashed border-slate-300 dark:border-slate-800 pb-2 text-center">
-            <p className="text-sm font-bold text-slate-900 dark:text-white">Official payment proof</p>
-            <p className="text-[11px] font-medium text-slate-600 dark:text-slate-400">Ref: {status.payment_id}</p>
-            <p className="text-[11px] font-medium text-slate-600 dark:text-slate-400">{now}</p>
+        <div className="space-y-3 rounded-[14px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-4 font-mono text-xs text-[var(--color-ink)]">
+          <div className="border-b border-dashed border-[var(--color-border-input)] pb-2 text-center">
+            <p className="text-sm font-bold text-[var(--color-ink)]">Official payment proof</p>
+            <p className="text-[11px] font-medium text-[var(--color-ink-muted)]">Ref: {status.payment_id}</p>
+            <p className="text-[11px] font-medium text-[var(--color-ink-muted)]">{now}</p>
           </div>
 
           <div className="space-y-1">
             <div className="flex justify-between">
-              <span className="text-slate-600 dark:text-slate-400 font-medium">Recipient:</span>
-              <span className="font-semibold text-slate-900 dark:text-white">{recipient}</span>
+              <span className="font-medium text-[var(--color-ink-muted)]">Recipient:</span>
+              <span className="font-semibold text-[var(--color-ink)]">{recipient}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-600 dark:text-slate-400 font-medium">Total Sent:</span>
-              <span className="font-bold text-emerald-700 dark:text-emerald-400">{formatKobo(preview.total_amount_kobo)}</span>
+              <span className="font-medium text-[var(--color-ink-muted)]">Total Sent:</span>
+              <span className="font-bold text-[var(--color-teal)]">{formatKobo(preview.total_amount_kobo)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-600 dark:text-slate-400 font-medium">Service Fees:</span>
-              <span className="font-semibold">{formatKobo(preview.total_fee_kobo)}</span>
+              <span className="font-medium text-[var(--color-ink-muted)]">Service Fees:</span>
+              <span className="font-semibold text-[var(--color-ink)]">{formatKobo(preview.total_fee_kobo)}</span>
             </div>
           </div>
 
-          <div className="border-t border-dashed border-slate-300 dark:border-slate-800 pt-2">
-            <p className="text-[10px] font-semibold text-slate-600 dark:text-slate-400">Source accounts debited</p>
+          <div className="border-t border-dashed border-[var(--color-border-input)] pt-2">
+            <p className="text-[10px] font-semibold text-[var(--color-ink-muted)]">Source accounts debited</p>
             <div className="mt-1 space-y-1">
               {status.legs.map((l) => (
                 <div key={l.account_id} className="flex justify-between text-[11px]">
@@ -109,7 +109,7 @@ _Orchestrated securely via Apapo Multi-Bank Infrastructure_`
             </div>
           </div>
 
-          <div className="border-t border-slate-300 dark:border-slate-800 pt-2 text-center text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+          <div className="border-t border-[var(--color-border-card)] pt-2 text-center text-[11px] font-semibold text-[var(--color-ink-muted)]">
             Status: Confirmed and settled
           </div>
         </div>

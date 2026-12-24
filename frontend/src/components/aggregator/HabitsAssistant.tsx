@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Button, Card } from '../ui'
 import { cx } from '../ui/cx'
-import { Icon } from '../icons/ApapoIcons'
 
 interface ChatMessage {
   id: string
@@ -13,13 +12,8 @@ interface ChatMessage {
 const WELCOME: ChatMessage = {
   id: 'msg-welcome',
   sender: 'assistant',
-  text: 'Hello, I am your Apapo Spending Habits Assistant. I continuously monitor your multi-bank accounts, cash flow, and velocity patterns. Ask me anything about where your money goes or select a prompt below.',
+  text: 'Hello, I am your Apapo Spending Habits Assistant. Ask me anything about where your money goes across linked accounts.',
   timestamp: 'Just now',
-}
-
-const RESET_WELCOME: ChatMessage = {
-  ...WELCOME,
-  text: 'Hello, I am your Apapo Spending Habits Assistant. Ask me anything about where your money goes across accounts.',
 }
 
 const QUICK_PROMPTS = [
@@ -34,7 +28,6 @@ let messageSeq = 0
 const nextId = (prefix: string) => `${prefix}-${++messageSeq}`
 
 interface Props {
-  /** Turns a question into an answer using the user's own numbers. */
   answer: (question: string) => string
 }
 
@@ -42,10 +35,12 @@ export function HabitsAssistant({ answer }: Props) {
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([WELCOME])
   const [userInput, setUserInput] = useState('')
   const [assistantTyping, setAssistantTyping] = useState(false)
-  const chatEndRef = useRef<HTMLDivElement>(null)
+  const threadRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView?.({ behavior: 'smooth' })
+    if ((chatMessages.length > 1 || assistantTyping) && threadRef.current) {
+      threadRef.current.scrollTop = threadRef.current.scrollHeight
+    }
   }, [chatMessages, assistantTyping])
 
   function handleSendMessage(queryText?: string) {
@@ -62,95 +57,79 @@ export function HabitsAssistant({ answer }: Props) {
         { id: nextId('ast'), sender: 'assistant', text: answer(text), timestamp: 'Just now' },
       ])
       setAssistantTyping(false)
-    }, 600)
+    }, 350)
   }
 
   return (
-    <Card className="flex flex-col h-[560px] p-0 overflow-hidden border-slate-200 dark:border-slate-800 dark:bg-slate-900">
-      {/* Chat Header */}
-      <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 p-4 text-slate-900 dark:text-white">
-        <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-xl bg-teal-50 dark:bg-teal-950 border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-400 font-bold">
-            <Icon.Chat className="size-4" />
-          </span>
-          <div>
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Spending Habits Assistant</h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Multi-bank financial chat intelligence</p>
-          </div>
+    <Card className="flex flex-col h-[560px] p-0 overflow-hidden">
+      <div className="flex items-center justify-between border-b border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-4">
+        <div>
+          <p className="text-[10px] font-bold uppercase tracking-[1.1px] text-[var(--color-teal)]">APAPO ASSISTANT</p>
+          <h3 className="text-sm font-bold text-[var(--color-ink)]">Spending Habits Assistant</h3>
         </div>
         <button
           type="button"
-          onClick={() => setChatMessages([RESET_WELCOME])}
-          className="text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors"
-          title="Restart chat"
+          onClick={() => setChatMessages([WELCOME])}
+          className="text-xs font-semibold text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer"
         >
           Reset
         </button>
       </div>
 
-      {/* Quick Prompt Chips */}
-      <div className="flex gap-1.5 overflow-x-auto no-scrollbar p-2 bg-slate-100/70 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex gap-1.5 overflow-x-auto no-scrollbar p-2.5 bg-[var(--color-surface-muted)] border-b border-[var(--color-border-card)]">
         {QUICK_PROMPTS.map((chip) => (
           <button
             key={chip}
             type="button"
             onClick={() => handleSendMessage(chip)}
-            className="shrink-0 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+            className="shrink-0 rounded-[8px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--color-ink)] hover:bg-[var(--color-mint-soft)] cursor-pointer"
           >
             {chip}
           </button>
         ))}
       </div>
 
-      {/* Chat Thread */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-3 text-xs">
+      <div ref={threadRef} className="flex-1 overflow-y-auto p-4 space-y-3 text-xs">
         {chatMessages.map((msg) => (
           <div key={msg.id} className={cx('flex flex-col', msg.sender === 'user' ? 'items-end' : 'items-start')}>
             <div
               className={cx(
-                'max-w-[85%] rounded-2xl p-3 leading-relaxed',
+                'max-w-[88%] rounded-[14px] p-3 leading-relaxed',
                 msg.sender === 'user'
-                  ? 'bg-teal-700 text-white rounded-br-xs'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-bl-xs border border-slate-200 dark:border-slate-700',
+                  ? 'bg-[#042f2e] text-white'
+                  : 'border border-[var(--color-map-inset-border)] bg-[var(--color-mint-soft)] text-[var(--color-ink)]',
               )}
             >
               {msg.text}
             </div>
-            <span className="mt-1 px-1 text-[9px] text-slate-500 dark:text-slate-400 font-medium">
+            <span className="mt-1 px-1 text-[10px] text-[var(--color-ink-muted)]">
               {msg.sender === 'user' ? 'You' : 'Apapo Assistant'} · {msg.timestamp}
             </span>
           </div>
         ))}
 
         {assistantTyping && (
-          <div className="flex items-center gap-2 rounded-2xl bg-slate-100 dark:bg-slate-800 p-3 text-xs text-slate-600 dark:text-slate-300 w-fit">
-            <Icon.Sync className="size-3.5 animate-spin text-teal-600 motion-reduce:animate-none" />
-            <span>Analyzing multi-rail ledger...</span>
+          <div className="w-fit rounded-[12px] bg-[var(--color-surface-muted)] p-2.5 text-xs text-[var(--color-ink-muted)]">
+            Analyzing multi-bank ledger...
           </div>
         )}
-        <div ref={chatEndRef} />
       </div>
 
-      {/* Chat Input Bar */}
       <form
         onSubmit={(e) => {
           e.preventDefault()
           handleSendMessage()
         }}
-        className="flex items-center gap-2 border-t border-slate-200 dark:border-slate-800 p-2.5 bg-white dark:bg-slate-900"
+        className="flex items-center gap-2 border-t border-[var(--color-border-card)] p-2.5 bg-[var(--color-surface)]"
       >
         <input
           type="text"
           value={userInput}
           onChange={(e) => setUserInput(e.target.value)}
-          placeholder="Ask about spending habits, merchants, or velocity..."
-          className="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-500 focus:outline-hidden focus:ring-2 focus:ring-teal-600"
+          placeholder="Ask about spending habits..."
+          className="flex-1 rounded-[10px] border border-[var(--color-border-input)] bg-[var(--color-surface-muted)] px-3 py-2 text-xs text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] focus:border-[var(--color-teal)] focus:outline-hidden"
         />
-        <Button
-          type="submit"
-          disabled={!userInput.trim() || assistantTyping}
-          className="h-8 px-3.5 text-xs font-bold bg-teal-700 hover:bg-teal-800 text-white shrink-0"
-        >
+        <Button type="submit" disabled={!userInput.trim() || assistantTyping} className="min-h-9 px-3.5 text-xs shrink-0">
           Send
         </Button>
       </form>

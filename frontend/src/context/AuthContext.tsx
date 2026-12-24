@@ -1,26 +1,19 @@
-import { useState, type ReactNode } from 'react'
-import { api, apiMode } from '../api/client'
+import { useEffect, useState, type ReactNode } from 'react'
+import { api } from '../api/client'
 import { session } from '../api/session'
 import { AuthContext } from './useAuth'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [token, setToken] = useState<string | null>(() => {
-    const existing = session.get()
-    if (existing) return existing
-    if (
-      typeof window !== 'undefined' &&
-      (window.location.pathname.includes('login') ||
-        window.location.pathname.includes('signin') ||
-        window.location.pathname.includes('onboarding'))
-    ) {
-      return null
+  const [token, setToken] = useState<string | null>(() => session.get())
+
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      session.clear()
+      setToken(null)
     }
-    if (apiMode === 'mock') {
-      session.set('mock-token')
-      return 'mock-token'
-    }
-    return null
-  })
+    window.addEventListener('apapo:unauthorized', handleUnauthorized)
+    return () => window.removeEventListener('apapo:unauthorized', handleUnauthorized)
+  }, [])
 
   async function login(phone: string, pin: string) {
     const res = await api.auth.login({ phone, pin })
@@ -42,11 +35,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  function demoLogin() {
-    session.set('mock-token')
-    setToken('mock-token')
-  }
-
   return (
     <AuthContext.Provider
       value={{
@@ -55,7 +43,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         login,
         completeOnboarding,
         logout,
-        demoLogin,
       }}
     >
       {children}

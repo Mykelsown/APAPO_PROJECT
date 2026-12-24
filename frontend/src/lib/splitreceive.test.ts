@@ -1,11 +1,19 @@
-import { beforeAll, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { api } from '../api/client'
 import { session } from '../api/session'
+import { installMockBackendFetch } from '../test/mockFetch'
 
-describe('Split-Receive & Settlement Ledger', () => {
-  beforeAll(() => {
-    session.set('mock-token')
+describe('Split-Receive & Settlement Ledger (wire client)', () => {
+  beforeEach(() => {
+    session.set('test-token')
+    installMockBackendFetch()
   })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    session.clear()
+  })
+
   it('retrieves active Split-Receive rules', async () => {
     const res = await api.splitReceive.getRules()
     expect(res.rules).not.toBeNull()
@@ -18,13 +26,13 @@ describe('Split-Receive & Settlement Ledger', () => {
   it('rejects rules where total percentage exceeds 100%', async () => {
     await expect(
       api.splitReceive.setRules({
-        receiving_account_id: 'ACCT-001',
+        receiving_account_id: 'acc_apex_1',
         destinations: [
-          { account_id: 'ACCT-002', percent: 60 },
-          { account_id: 'ACCT-003', percent: 50 }, // Total = 110%
+          { account_id: 'acc_delta_1', percent: 60 },
+          { account_id: 'acc_harbor_1', percent: 50 },
         ],
         standing_consent: true,
-        pin: '1234',
+        pin: '4821',
       }),
     ).rejects.toThrow()
   })
@@ -44,7 +52,7 @@ describe('Split-Receive & Settlement Ledger', () => {
   })
 
   it('simulates an incoming credit and automatically executes active split rules', async () => {
-    const amountKobo = 10_000_000 // ₦100,000
+    const amountKobo = 10_000_000
     const sim = await api.splitReceive.simulateCredit({
       amount_kobo: amountKobo,
       sender_name: 'Test Customer',
@@ -57,7 +65,7 @@ describe('Split-Receive & Settlement Ledger', () => {
   })
 
   it('safely ignores unverified credits during scan', async () => {
-    const amountKobo = 8_000_000 // ₦80,000
+    const amountKobo = 8_000_000
     const sim = await api.splitReceive.simulateCredit({
       amount_kobo: amountKobo,
       sender_name: 'Suspicious Sender',

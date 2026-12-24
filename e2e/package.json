@@ -1,0 +1,22 @@
+{
+  "name": "apapo-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent opaque-box E2E test suite (Tiers 1-4) for Apapo Marketing, Workspace Web, Go Backend, and Mobile",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:api": "vitest run",
+    "test:ui": "playwright test",
+    "test:ui:marketing": "playwright test --project=marketing",
+    "test:ui:workspace": "playwright test --project=workspace",
+    "test:ui:mobile": "playwright test --project=mobile",
+    "test": "npm run typecheck && npm run test:api"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.0",
+    "@types/node": "^24.19.2",
+    "typescript": "~7.0.2",
+    "vitest": "^5.1.0"
+  }
+}

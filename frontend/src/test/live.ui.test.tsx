@@ -20,7 +20,6 @@ describe.skipIf(!LIVE)('live backend: the demo screens', () => {
   let renderApp: typeof import('./renderApp').renderApp
 
   beforeAll(async () => {
-    vi.stubEnv('VITE_API_MODE', 'real')
     vi.stubEnv('VITE_API_BASE_URL', URL)
     vi.resetModules()
     // Imported only now, so the app picks the real client.

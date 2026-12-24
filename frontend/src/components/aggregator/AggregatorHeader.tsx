@@ -1,6 +1,5 @@
-import { cx } from '../ui/cx'
 import type { TimeRange } from '../../lib/spendingStats'
-import { Icon } from '../icons/ApapoIcons'
+import { cx } from '../ui/cx'
 
 interface Props {
   timeRange: TimeRange
@@ -10,53 +9,53 @@ interface Props {
 
 export function AggregatorHeader({ timeRange, onChange, onExportCSV }: Props) {
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200 dark:border-slate-800 pb-5">
+    <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <div className="flex items-center gap-2.5">
-          <span className="flex size-7 items-center justify-center rounded-lg bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800/60 text-teal-700 dark:text-teal-400">
-            <Icon.Insights className="size-4" />
-          </span>
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-            Spending & Liquidity Analytics
-          </h1>
-        </div>
-        <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium">
-          Multi-bank outflow distribution and liquidity burn rate
+        <h1 className="text-[34px] sm:text-[42px] font-bold leading-tight tracking-[-1.68px] text-[var(--color-ink)]">
+          Analytics
+        </h1>
+        <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
+          Cash flow, spending categories, and multi-bank trends across your linked accounts.
         </p>
       </div>
 
       <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex items-center gap-2">
+          <span className="hidden xl:inline text-[10px] font-bold uppercase tracking-[1.1px] text-[var(--color-teal)]">
+            REPORTING WINDOW
+          </span>
+          <div className="flex items-center rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-surface-muted)] p-1 text-xs font-semibold">
+            {(['7d', '30d', 'all'] as const).map((r) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => onChange(r)}
+                className={cx(
+                  'rounded-[6px] px-3 py-1.5 transition-colors cursor-pointer',
+                  timeRange === r
+                    ? 'bg-[#042f2e] text-white'
+                    : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]',
+                )}
+              >
+                {r === '7d' ? 'Last 7 days' : r === '30d' ? 'Last 30 days' : 'All time'}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {onExportCSV && (
           <button
             type="button"
             onClick={onExportCSV}
-            title="Download unified bank statement as CSV"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer"
           >
-            <Icon.Download className="size-4 text-teal-600 dark:text-teal-400" />
-            <span>Export Statement</span>
+            <svg className="size-3.5 text-[var(--color-teal)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span>Export statement</span>
           </button>
         )}
-
-        {/* Time Horizon Pills */}
-        <div className="flex items-center rounded-xl bg-slate-200 dark:bg-slate-800 p-1 text-xs font-bold self-start sm:self-auto">
-          {(['7d', '30d', 'all'] as const).map((r) => (
-            <button
-              key={r}
-              type="button"
-              onClick={() => onChange(r)}
-              className={cx(
-                'rounded-lg px-3 py-1.5 transition-colors cursor-pointer',
-                timeRange === r
-                  ? 'bg-teal-700 text-white'
-                  : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white',
-              )}
-            >
-              {r === '7d' ? 'Last 7 Days' : r === '30d' ? 'Last 30 Days' : 'All Time'}
-            </button>
-          ))}
-        </div>
       </div>
-    </div>
+    </header>
   )
 }

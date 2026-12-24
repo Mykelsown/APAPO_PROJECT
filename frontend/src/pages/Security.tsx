@@ -3,19 +3,19 @@ import { Link, useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
 import { toApiError } from '../api/errors'
 import type { AuditEntry, Limits, Session } from '../api/types'
+import { ErrorState } from '../components/ErrorState'
 import { Badge, Button, Card, Input, Skeleton, useToast } from '../components/ui'
 import { useAuth } from '../context/useAuth'
 import { formatKobo, parseNairaToKobo } from '../lib/money'
 import { timeAgo } from '../lib/time'
 import { useAsync } from '../lib/useAsync'
-import { Icon } from '../components/icons/ApapoIcons'
 
 export function Security() {
   const nav = useNavigate()
   const toast = useToast()
   const { logout } = useAuth()
 
-  const { data, loading, reload } = useAsync(async () => {
+  const { data, error, loading, reload } = useAsync(async () => {
     const [limitsRes, sessionsRes, auditRes, meRes] = await Promise.all([
       api.security.getLimits(),
       api.security.sessions(),
@@ -30,31 +30,35 @@ export function Security() {
     }
   })
 
-  // Profile edit state
   const [editingProfile, setEditingProfile] = useState(false)
   const [displayName, setDisplayName] = useState('')
   const [savingProfile, setSavingProfile] = useState(false)
 
-  // Limit edit state
   const [editingLimits, setEditingLimits] = useState(false)
   const [dailyNaira, setDailyNaira] = useState('500,000')
   const [savingLimits, setSavingLimits] = useState(false)
   const [limitPin, setLimitPin] = useState('')
 
-  // Logout all modal
   const [showLogoutAll, setShowLogoutAll] = useState(false)
   const [loggingOutAll, setLoggingOutAll] = useState(false)
-
-  // Audit filter
   const [auditLimit, setAuditLimit] = useState(5)
 
   if (loading && !data) {
     return (
       <div className="space-y-4 pt-2" aria-busy="true" aria-label="Loading security settings">
-        <Skeleton className="h-8 w-40" />
-        <Skeleton className="h-32 w-full" />
-        <Skeleton className="h-32 w-full" />
-        <Skeleton className="h-48 w-full" />
+        <Skeleton className="h-12 w-56 rounded-[14px]" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <Skeleton className="lg:col-span-7 h-72 rounded-[19px]" />
+          <Skeleton className="lg:col-span-5 h-72 rounded-[19px]" />
+        </div>
+      </div>
+    )
+  }
+
+  if (!data && error) {
+    return (
+      <div className="mt-4">
+        <ErrorState error={error} onRetry={reload} />
       </div>
     )
   }
@@ -62,6 +66,9 @@ export function Security() {
   const limits: Limits = data?.limits ?? { daily_limit_kobo: 50_000_000 }
   const sessions: Session[] = data?.sessions ?? []
   const auditEntries: AuditEntry[] = data?.audit ?? []
+  const dailyLimit = Math.max(1, limits.daily_limit_kobo)
+  const spentToday = limits.spent_today_kobo ?? 0
+  const usedPct = Math.min(100, Math.round((spentToday / dailyLimit) * 100))
 
   async function handleSaveProfile() {
     if (!displayName.trim()) {
@@ -114,7 +121,7 @@ export function Security() {
       await api.security.logoutAll()
       toast.show('All active sessions terminated.', 'info')
       setShowLogoutAll(false)
-      nav('/onboarding', { replace: true })
+      nav('/signin', { replace: true })
     } catch (e) {
       toast.show(toApiError(e).message, 'error')
     } finally {
@@ -125,7 +132,7 @@ export function Security() {
   async function handleSignOutCurrent() {
     await logout()
     toast.show('Signed out.', 'info')
-    nav('/onboarding', { replace: true })
+    nav('/signin', { replace: true })
   }
 
   function getActionLabel(action: string) {
@@ -133,8 +140,10 @@ export function Security() {
       case 'consent_granted':
         return 'Open banking consent granted'
       case 'account_linked':
+      case 'bank.linked':
         return 'Bank account connected'
       case 'account_revoked':
+      case 'bank.revoked':
         return 'Bank account access revoked'
       case 'payment_completed':
         return 'Split-Pay payment completed'
@@ -144,10 +153,6 @@ export function Security() {
       case 'split_receive_rules_updated':
       case 'splitreceive.rules_set':
         return 'Split-Receive rules updated'
-      case 'bank.linked':
-        return 'Bank account connected'
-      case 'bank.revoked':
-        return 'Bank account access revoked'
       case 'payment.created':
         return 'Split-Pay payment started'
       case 'payment.state':
@@ -167,26 +172,30 @@ export function Security() {
       case 'splitreceive.consent_revoked':
         return 'Split-Receive consent revoked'
       default:
-        return action.replace(/[._]/g, '')
+        return action.replace(/[._]/g, ' ')
     }
   }
 
   return (
-    <div className="space-y-6 pt-2">
-      <div>
-        <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Security & Privacy</h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium">Spending limits, active sessions, and immutable audit trail</p>
-      </div>
+    <div className="space-y-6">
+      <header>
+        <h1 className="text-[34px] sm:text-[42px] font-bold leading-tight tracking-[-1.68px] text-[var(--color-ink)]">
+          Security &amp; Privacy
+        </h1>
+        <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
+          Identity settings, daily transfer limits, active sessions, and immutable audit trail.
+        </p>
+      </header>
 
-      <div className="space-y-6 lg:grid lg:grid-cols-12 lg:gap-8 lg:space-y-0 lg:items-start">
-        {/* Left Column: Profile, Limits & Consent */}
-        <div className="space-y-6 lg:col-span-6">
-          {/* USER PROFILE */}
-          <Card className="space-y-3 dark:bg-slate-900 dark:border-slate-800">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        {/* Left Column */}
+        <div className="space-y-5 lg:col-span-7">
+          {/* Profile & Identity */}
+          <Card className="space-y-4 p-5">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-sm font-bold text-slate-900 dark:text-white">Profile & Identity</h2>
-                <p className="text-xs text-slate-600 dark:text-slate-400 font-medium">Your Apapo handle and recipient verification</p>
+                <h2 className="text-base font-bold text-[var(--color-ink)]">Profile &amp; identity</h2>
+                <p className="text-xs text-[var(--color-ink-muted)]">Your Apapo handle and recipient verification</p>
               </div>
               {!editingProfile && (
                 <button
@@ -195,7 +204,7 @@ export function Security() {
                     setDisplayName(data?.me?.display_name ?? data?.me?.user.display_name ?? '')
                     setEditingProfile(true)
                   }}
-                  className="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-xs font-semibold text-teal-700 dark:text-teal-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                  className="rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--color-teal)] hover:bg-[var(--color-mint-soft)] cursor-pointer"
                 >
                   Edit profile
                 </button>
@@ -203,83 +212,59 @@ export function Security() {
             </div>
 
             {!editingProfile ? (
-              <div className="space-y-2 pt-1">
-                <div className="rounded-xl bg-slate-50 dark:bg-slate-800 p-3.5 border border-slate-100 dark:border-slate-700 flex items-center justify-between">
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between rounded-[12px] bg-[var(--color-surface-muted)] p-3.5">
                   <div>
-                    <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Display Name</p>
-                    <p className="text-sm font-bold text-slate-900 dark:text-white">
+                    <p className="text-[11px] font-semibold text-[var(--color-ink-muted)]">Display name</p>
+                    <p className="text-sm font-bold text-[var(--color-ink)]">
                       {data?.me?.display_name ?? data?.me?.user.display_name ?? 'Not set'}
                     </p>
                   </div>
-                  <Badge tone="purple">P2P Name</Badge>
+                  <Badge tone="purple">P2P Handle</Badge>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="rounded-xl bg-slate-50 dark:bg-slate-800 p-3 border border-slate-100 dark:border-slate-700">
-                    <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Apapo Phone</p>
-                    <p className="text-xs font-mono font-bold text-slate-900 dark:text-white mt-0.5">
-                      {data?.me?.user.phone ?? '08012345678'}
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div className="rounded-[12px] bg-[var(--color-surface-muted)] p-3.5">
+                    <p className="text-[11px] font-semibold text-[var(--color-ink-muted)]">Apapo phone</p>
+                    <p className="mt-0.5 font-mono text-xs font-bold text-[var(--color-ink)]">
+                      {data?.me?.user.phone ?? '—'}
                     </p>
                   </div>
-                  <div className="rounded-xl bg-slate-50 dark:bg-slate-800 p-3 border border-slate-100 dark:border-slate-700 flex flex-col justify-between">
-                    <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">BVN Status</p>
-                    <div className="w-fit mt-0.5">
-                      <Badge tone="green">
-                        {data?.me?.user.bvn_verified ? 'Verified BVN' : 'BVN Linked'}
-                      </Badge>
+                  <div className="rounded-[12px] bg-[var(--color-surface-muted)] p-3.5 flex flex-col justify-between">
+                    <p className="text-[11px] font-semibold text-[var(--color-ink-muted)]">BVN status</p>
+                    <div className="w-fit mt-1">
+                      <Badge tone="green">{data?.me?.user.bvn_verified ? 'Verified BVN' : 'Pending'}</Badge>
                     </div>
                   </div>
                 </div>
-
-                {data?.me?.receiving_account && (
-                  <div className="rounded-xl bg-slate-50 dark:bg-slate-800 p-3 border border-slate-100 dark:border-slate-700 flex items-center justify-between text-xs">
-                    <div>
-                      <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Primary Receiving Account</p>
-                      <p className="font-bold text-slate-900 dark:text-white">
-                        {data.me.receiving_account.bank_name} ({data.me.receiving_account.masked_number})
-                      </p>
-                    </div>
-                    <Link to="/banks" className="text-xs font-bold text-teal-700 dark:text-teal-400 hover:underline">
-                      Manage →
-                    </Link>
-                  </div>
-                )}
               </div>
             ) : (
-              <div className="space-y-3 rounded-xl border border-brand-200 dark:border-brand-900 bg-brand-50/20 dark:bg-slate-800 p-3.5">
+              <div className="space-y-3 rounded-[12px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-4">
                 <Input
-                  label="Display Name"
+                  label="Display name"
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="e.g. Bola A."
                   hint="Visible to other Apapo users when they send money to your phone number."
                 />
-                <div className="flex gap-2 pt-1">
-                  <Button
-                    variant="secondary"
-                    onClick={() => setEditingProfile(false)}
-                    className="flex-1"
-                  >
+                <div className="flex gap-2">
+                  <Button variant="secondary" onClick={() => setEditingProfile(false)} className="flex-1">
                     Cancel
                   </Button>
-                  <Button
-                    onClick={handleSaveProfile}
-                    loading={savingProfile}
-                    className="flex-1"
-                  >
-                    Save Changes
+                  <Button onClick={handleSaveProfile} loading={savingProfile} className="flex-1">
+                    Save changes
                   </Button>
                 </div>
               </div>
             )}
           </Card>
 
-          {/* TRANSFER LIMITS */}
-          <Card className="space-y-3 dark:bg-slate-900 dark:border-slate-800">
+          {/* Transfer Limits (Peach Card) */}
+          <div className="rounded-[19px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-5 text-[var(--color-peach-ink)] space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-sm font-bold text-slate-900 dark:text-white">Transfer Limits</h2>
-                <p className="text-xs text-slate-600 dark:text-slate-400 font-medium">Your daily transfer limit</p>
+                <h2 className="text-base font-bold text-[var(--color-ink)]">Transfer limits</h2>
+                <p className="text-xs">Your daily outbound Split-Pay cap</p>
               </div>
               {!editingLimits && (
                 <button
@@ -288,7 +273,7 @@ export function Security() {
                     setDailyNaira((limits.daily_limit_kobo / 100).toLocaleString())
                     setEditingLimits(true)
                   }}
-                  className="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-xs font-semibold text-teal-700 dark:text-teal-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                  className="rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-mint-soft)] cursor-pointer"
                 >
                   Edit limits
                 </button>
@@ -296,31 +281,35 @@ export function Security() {
             </div>
 
             {!editingLimits ? (
-              <div className="grid grid-cols-2 gap-3 pt-1">
-                <div className="rounded-xl bg-slate-50 dark:bg-slate-800 p-3.5 border border-slate-100 dark:border-slate-700">
-                  <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Daily Limit</p>
-                  <p className="mt-0.5 text-lg font-bold tabular-nums text-slate-900 dark:text-white">
-                    {formatKobo(limits.daily_limit_kobo)}
-                  </p>
-                  <p className="mt-1 text-[11px] font-medium text-slate-600 dark:text-slate-400">Resets at midnight Lagos time</p>
+              <div className="space-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="rounded-[12px] bg-[var(--color-surface)] p-3.5 text-[var(--color-ink)]">
+                    <p className="text-[11px] font-semibold text-[var(--color-ink-muted)]">Daily limit</p>
+                    <p className="mt-1 font-mono text-base sm:text-lg font-bold tabular-nums">{formatKobo(limits.daily_limit_kobo)}</p>
+                    <p className="mt-1 text-[11px] text-[var(--color-ink-muted)]">Resets at midnight Lagos time</p>
+                  </div>
+                  <div className="rounded-[12px] bg-[var(--color-surface)] p-3.5 text-[var(--color-ink)]">
+                    <p className="text-[11px] font-semibold text-[var(--color-ink-muted)]">Left today</p>
+                    <p className="mt-1 font-mono text-base sm:text-lg font-bold tabular-nums">
+                      {formatKobo(limits.remaining_kobo ?? limits.daily_limit_kobo)}
+                    </p>
+                    <p className="mt-1 font-mono text-[11px] text-[var(--color-ink-muted)]">
+                      {formatKobo(spentToday)} spent today
+                    </p>
+                  </div>
                 </div>
-                <div className="rounded-xl bg-slate-50 dark:bg-slate-800 p-3.5 border border-slate-100 dark:border-slate-700">
-                  <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Left today</p>
-                  <p className="mt-0.5 text-lg font-bold tabular-nums text-slate-900 dark:text-white">
-                    {formatKobo(limits.remaining_kobo ?? limits.daily_limit_kobo)}
-                  </p>
-                  <p className="mt-1 text-[11px] font-medium text-slate-600 dark:text-slate-400">
-                    {formatKobo(limits.spent_today_kobo ?? 0)} spent today
-                  </p>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--color-surface)]">
+                  <div style={{ width: `${usedPct}%` }} className="h-full rounded-full bg-[#042f2e] dark:bg-[#bdf1db]" />
                 </div>
               </div>
             ) : (
-              <div className="space-y-3 rounded-xl border border-brand-200 dark:border-brand-900 bg-brand-50/20 dark:bg-slate-800 p-3.5">
+              <div className="space-y-3 rounded-[12px] bg-[var(--color-surface)] p-4 text-[var(--color-ink)]">
                 <Input
                   label="Daily Limit (₦)"
                   value={dailyNaira}
                   onChange={(e) => setDailyNaira(e.target.value)}
                   placeholder="e.g. 500,000"
+                  className="font-mono"
                 />
                 <Input
                   label="Confirm with PIN"
@@ -330,8 +319,9 @@ export function Security() {
                   value={limitPin}
                   onChange={(e) => setLimitPin(e.target.value.replace(/\D/g, ''))}
                   placeholder="Security PIN"
+                  className="font-mono"
                 />
-                <div className="flex gap-2 pt-1">
+                <div className="flex gap-2">
                   <Button
                     variant="secondary"
                     onClick={() => {
@@ -343,151 +333,160 @@ export function Security() {
                     Cancel
                   </Button>
                   <Button onClick={handleSaveLimits} loading={savingLimits} className="flex-1">
-                    Save Limits
+                    Save limits
                   </Button>
                 </div>
               </div>
             )}
-          </Card>
+          </div>
 
-          {/* LINKED BANKS SHORTCUT */}
-          <Card className="flex items-center justify-between p-4 dark:bg-slate-900 dark:border-slate-800">
+          {/* Open Banking Consent */}
+          <Card className="flex items-center justify-between p-5">
             <div>
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white">Open Banking Consent</h2>
-              <p className="text-xs text-slate-600 dark:text-slate-400 font-medium">Review permissions and revoke connected banks</p>
+              <h2 className="text-base font-bold text-[var(--color-ink)]">Open Banking consent</h2>
+              <p className="text-xs text-[var(--color-ink-muted)]">Review permissions and revoke connected banks</p>
             </div>
             <Link
               to="/banks"
-              className="rounded-xl bg-slate-100 dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              className="rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] px-3.5 py-2 text-xs font-semibold text-[var(--color-ink)] hover:border-[var(--color-teal)]"
             >
               Manage
             </Link>
           </Card>
 
-          {/* PRIVACY & SECURITY POLICY NOTE */}
-          <Card className="space-y-2 border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-4 text-xs text-slate-600 dark:text-slate-400">
-            <h3 className="font-bold text-slate-800 dark:text-slate-200">Bank-Grade Cryptographic Security</h3>
-            <p>
-              Apapo never stores your online banking passwords or debit card PINs. All authorizations use Open Banking
-              Nigeria tokenized OAuth consent with zero persistence of sensitive secrets.
-            </p>
-          </Card>
-
-          {/* SIGN OUT BUTTON */}
-          <div className="pt-1">
-            <Button variant="secondary" onClick={handleSignOutCurrent} block className="text-xs font-semibold text-red-600 dark:text-red-400 ring-red-200 dark:ring-red-900 hover:bg-red-50 dark:hover:bg-red-950">
+          {/* This Device */}
+          <Card className="flex items-center justify-between gap-3 p-5">
+            <div>
+              <h2 className="text-base font-bold text-[var(--color-ink)]">This device</h2>
+              <p className="text-xs text-[var(--color-ink-muted)]">End your current Apapo workspace session</p>
+            </div>
+            <button
+              type="button"
+              onClick={handleSignOutCurrent}
+              className="shrink-0 rounded-[10px] border border-[var(--color-danger-border)] bg-[var(--color-danger-surface)] px-4 py-2 text-xs font-semibold text-[var(--color-danger)] hover:brightness-95 cursor-pointer"
+            >
               Sign out of this device
-            </Button>
-          </div>
+            </button>
+          </Card>
         </div>
 
-        {/* Right Column: Sessions & Audit Trail */}
-        <div className="space-y-6 lg:col-span-6">
-          {/* ACTIVE SESSIONS */}
-          <Card className="space-y-3 dark:bg-slate-900 dark:border-slate-800">
-            <div className="flex items-center justify-between">
+        {/* Right Column */}
+        <div className="space-y-5 lg:col-span-5">
+          {/* Active Sessions */}
+          <Card className="space-y-3 p-5">
+            <div className="flex items-center justify-between gap-2">
               <div>
-                <h2 className="text-sm font-bold text-slate-900 dark:text-white">Active Sessions</h2>
-                <p className="text-xs text-slate-600 dark:text-slate-400 font-medium">Devices signed into your Apapo account</p>
+                <h2 className="text-base font-bold text-[var(--color-ink)]">Active sessions</h2>
+                <p className="text-xs text-[var(--color-ink-muted)]">Devices signed into your account</p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowLogoutAll(true)}
-                className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950 transition-colors"
+                className="rounded-[9px] border border-[var(--color-danger-border)] bg-[var(--color-danger-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-danger)] hover:brightness-95 cursor-pointer"
               >
                 Log out everywhere
               </button>
             </div>
 
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
-              {sessions.map((s) => (
-                <div key={s.id} className="flex items-center justify-between py-2.5 text-xs">
-                  <div>
-                    <p className="font-semibold text-slate-800 dark:text-slate-200">{s.device ?? 'Signed-in session'}</p>
-                    <p className="font-medium text-slate-600 dark:text-slate-400">
-                      {s.created_at
-                        ? timeAgo(s.created_at)
-                        : s.expires_at
-                          ? `Expires ${new Date(s.expires_at).toLocaleDateString()}`
-                          : ''}
-                    </p>
+            {sessions.length === 0 ? (
+              <div className="rounded-[12px] bg-[var(--color-surface-muted)] p-4 text-center text-xs text-[var(--color-ink-muted)]">
+                No devices listed in this view
+              </div>
+            ) : (
+              <div className="divide-y divide-[var(--color-border-card)]">
+                {sessions.map((s) => (
+                  <div key={s.id} className="flex items-center justify-between py-2.5 text-xs">
+                    <div>
+                      <p className="font-semibold text-[var(--color-ink)]">{s.device ?? 'Signed-in session'}</p>
+                      <p className="text-[var(--color-ink-muted)]">
+                        {s.created_at
+                          ? timeAgo(s.created_at)
+                          : s.expires_at
+                            ? `Expires ${new Date(s.expires_at).toLocaleDateString()}`
+                            : ''}
+                      </p>
+                    </div>
+                    {s.current ? <Badge tone="green">Current device</Badge> : <Badge tone="blue">Authorized</Badge>}
                   </div>
-                  {s.current ? (
-                    <Badge tone="green">Current Device</Badge>
-                  ) : (
-                    <Badge tone="blue">Authorized</Badge>
-                  )}
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </Card>
 
-          {/* AUDIT LOG TIMELINE */}
-          <Card className="space-y-3 dark:bg-slate-900 dark:border-slate-800">
+          {/* Audit Trail (Mint Card) */}
+          <div className="rounded-[19px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-sm font-bold text-slate-900 dark:text-white">Audit Trail</h2>
-                <p className="text-xs text-slate-600 dark:text-slate-400 font-medium">Immutable record of security and transfer actions</p>
+                <h2 className="text-base font-bold text-[var(--color-ink)]">Audit trail</h2>
+                <p className="text-xs text-[var(--color-ink-muted)]">Immutable record of security and transfer actions</p>
               </div>
-              <span className="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+              <span className="rounded-full bg-[var(--color-surface)] px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--color-ink)]">
                 {auditEntries.length} events
               </span>
             </div>
 
-            <div className="space-y-3">
-              {auditEntries.slice(0, auditLimit).map((entry, idx) => (
-                <div key={idx} className="flex gap-3 text-xs">
-                  <Icon.Check className="mt-0.5 size-3.5 text-teal-600 dark:text-teal-300" />
-                  <div className="flex-1 space-y-0.5">
-                    <div className="flex items-center justify-between">
-                      <span className="font-semibold text-slate-800 dark:text-slate-200">{getActionLabel(entry.action)}</span>
-                      <span className="text-[11px] font-medium text-slate-600 dark:text-slate-400">{timeAgo(entry.timestamp)}</span>
+            {auditEntries.length === 0 ? (
+              <div className="rounded-[12px] bg-[var(--color-surface)] p-4 text-center text-xs text-[var(--color-ink-muted)]">
+                No events recorded yet
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                {auditEntries.slice(0, auditLimit).map((entry, idx) => (
+                  <div key={idx} className="flex gap-3 rounded-[12px] bg-[var(--color-surface)] p-3 text-xs">
+                    <span className="mt-1.5 size-2 shrink-0 rounded-full bg-[var(--color-teal)]" />
+                    <div className="flex-1 space-y-0.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-bold text-[var(--color-ink)]">{getActionLabel(entry.action)}</span>
+                        <span className="text-[11px] text-[var(--color-ink-muted)] shrink-0">{timeAgo(entry.timestamp)}</span>
+                      </div>
+                      <p className="font-mono text-[11px] text-[var(--color-ink-muted)]">Resource: {entry.resource}</p>
+                      {entry.details && <p className="text-[11px] text-[var(--color-ink-muted)]">{entry.details}</p>}
                     </div>
-                    <p className="text-[11px] font-medium text-slate-600 dark:text-slate-300">Resource: {entry.resource}</p>
-                    {entry.details && <p className="text-[11px] text-slate-600 dark:text-slate-300">{entry.details}</p>}
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
 
             {auditEntries.length > auditLimit && (
-              <Button
-                variant="ghost"
-                block
-                onClick={() => setAuditLimit((n) => n + 10)}
-                className="h-8 text-xs font-semibold text-teal-700 dark:text-teal-400 hover:text-teal-900"
-              >
+              <Button variant="ghost" block onClick={() => setAuditLimit((n) => n + 10)} className="min-h-9 text-xs">
                 Show older events
               </Button>
             )}
-          </Card>
+          </div>
+
+          {/* Bank Access & Credentials (Dark Pine Card) */}
+          <div className="rounded-[19px] border border-[#25554e] bg-[#042f2e] p-5 text-white space-y-2">
+            <div className="flex items-center gap-2">
+              <svg className="size-4 text-[#bdf1db]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 3.5 5 6.5v5.3c0 4.6 3 8.5 7 9.7 4-1.2 7-5.1 7-9.7V6.5l-7-3Z" />
+              </svg>
+              <h3 className="text-sm font-bold">Bank access and credentials</h3>
+            </div>
+            <p className="text-xs leading-relaxed text-[#b8d7ce]">
+              Apapo never stores your online banking passwords or debit card PINs. All authorizations use Open Banking Nigeria tokenized OAuth consent with zero persistence of sensitive secrets.
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* LOG OUT EVERYWHERE MODAL */}
+      {/* Log out everywhere modal */}
       {showLogoutAll && (
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/80 p-4 sm:items-center"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-4 sm:items-center"
         >
-          <div className="max-h-[90vh] w-full max-w-sm space-y-4 overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 p-5 border border-slate-200 dark:border-slate-800">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">Sign out of all devices?</h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400">
-              This will invalidate every active session token. You will need to sign in again with your phone number and
-              security PIN.
+          <div className="w-full max-w-sm space-y-4 rounded-[20px] border border-[var(--color-border-card)] bg-[var(--color-surface)] p-5">
+            <h3 className="text-base font-bold text-[var(--color-ink)]">Sign out of all devices?</h3>
+            <p className="text-xs leading-relaxed text-[var(--color-ink-muted)]">
+              This will invalidate every active session token. You will need to sign in again with your phone number and security PIN.
             </p>
             <div className="flex gap-2">
               <Button variant="secondary" onClick={() => setShowLogoutAll(false)} className="flex-1">
                 Cancel
               </Button>
-              <Button
-                variant="danger"
-                loading={loggingOutAll}
-                onClick={handleLogoutAll}
-                className="flex-1"
-              >
-                Sign Out All
+              <Button variant="danger" loading={loggingOutAll} onClick={handleLogoutAll} className="flex-1">
+                Sign out all
               </Button>
             </div>
           </div>
