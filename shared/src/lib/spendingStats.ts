@@ -92,6 +92,13 @@ const DAY_MS = 24 * 60 * 60 * 1000
 const isIncoming = (r: FeedRow) => r.direction === 'incoming' || (r.direction !== 'outgoing' && r.amount_kobo > 0)
 const SUBSCRIPTION_HINTS = ['netflix', 'spotify', 'ikedc', 'airtime', 'vtu', 'cowry', 'cloud', 'gym']
 
+/** Filters a transaction feed to the requested time window using the same cutoff Analytics and Dashboard share. */
+export function filterFeedByTimeRange(feed: FeedRow[], timeRange: TimeRange, nowMs: number): FeedRow[] {
+  if (timeRange === 'all') return feed
+  const cutoff = nowMs - (timeRange === '7d' ? 7 : 30) * DAY_MS
+  return feed.filter((r) => !r.created_at || new Date(r.created_at).getTime() >= cutoff)
+}
+
 /** All the numbers behind the spending charts. `nowMs` is passed in so the result is a pure function of its inputs. */
 export function computeSpending(
   feed: FeedRow[],
@@ -99,15 +106,7 @@ export function computeSpending(
   totalBalanceKobo: number,
   nowMs: number,
 ): SpendingStats {
-  // Filter feed based on timeRange
-  const filteredFeed =
-    timeRange === 'all'
-      ? feed
-      : feed.filter((r) => {
-          if (!r.created_at) return true
-          const cutoff = nowMs - (timeRange === '7d' ? 7 : 30) * DAY_MS
-          return new Date(r.created_at).getTime() >= cutoff
-        })
+  const filteredFeed = filterFeedByTimeRange(feed, timeRange, nowMs)
 
   // Aggregate outflows and inflows
   let totalInflowKobo = 0

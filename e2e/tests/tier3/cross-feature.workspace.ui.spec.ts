@@ -3,7 +3,7 @@ import {
   assertNoHorizontalOverflow,
   attachConsoleAndPageErrorGuard,
 } from '../../src/helpers/assertions';
-import { DEMO_USER_1 } from '../../src/helpers/fixtures';
+import { onboardFreshUser } from '../../src/helpers/fixtures';
 
 test.describe('Tier 3 UI — Workspace Cross-Feature Flows', () => {
   test('executes Split-Pay flow across Review, PIN Confirm, and Receipt states and verifies Dashboard sync', async ({
@@ -17,8 +17,10 @@ test.describe('Tier 3 UI — Workspace Cross-Feature Flows', () => {
     if (await pinModeBtn.count()) {
       await pinModeBtn.first().click();
     }
-    await page.getByLabel(/mobile number|phone/i).first().fill(DEMO_USER_1.localPhone);
-    await page.getByLabel(/pin/i).first().fill(DEMO_USER_1.pin);
+    const user = await onboardFreshUser({ linkBanks: ['apex', 'delta', 'savanna', 'harbor'], pin: '4821' });
+    const localPhone = user.phone.replace(/^\+234/, '0');
+    await page.getByLabel(/mobile number|phone/i).first().fill(localPhone);
+    await page.getByLabel(/pin/i).first().fill(user.pin);
     await page.getByRole('button', { name: /sign in/i }).last().click();
 
     await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible({ timeout: 15_000 });
@@ -64,7 +66,7 @@ test.describe('Tier 3 UI — Workspace Cross-Feature Flows', () => {
     await page.getByRole('button', { name: /use keyboard/i }).click();
     const pinInput = page.getByLabel(/security pin/i).first();
     await expect(pinInput).toBeVisible();
-    await pinInput.fill(DEMO_USER_1.pin);
+    await pinInput.fill(user.pin);
 
     const payNowBtn = page.getByRole('button', { name: /pay now/i }).first();
     await expect(payNowBtn).toBeEnabled();

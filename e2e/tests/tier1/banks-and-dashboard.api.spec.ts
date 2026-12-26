@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  DEMO_USER_1,
   SUPPORTED_BANK_CODES,
   UNSUPPORTED_BANK_CODES,
-  loginUser,
   onboardFreshUser,
 } from '../../src/helpers/fixtures';
 import {
@@ -14,7 +12,7 @@ import {
 
 describe('Tier 1 API — Linked Banks, Accounts, Dashboard, Categories & Insights', () => {
   it('returns supported bank catalog (4 supported + 3 coming soon) and 90-day consent metadata', async () => {
-    const client = await loginUser(DEMO_USER_1.phone, DEMO_USER_1.pin);
+    const { client } = await onboardFreshUser();
     const res = await client.get<{
       banks: Array<{ code: string; name: string; supported: boolean }>;
       consent: { scopes: Array<{ id: string; label: string }>; duration_days: number; required: string[] };
@@ -96,7 +94,7 @@ describe('Tier 1 API — Linked Banks, Accounts, Dashboard, Categories & Insight
   });
 
   it('aggregates dashboard balances & feed, supports filtering/pagination, category overrides, and spending shifts', async () => {
-    const client = await loginUser(DEMO_USER_1.phone, DEMO_USER_1.pin);
+    const { client } = await onboardFreshUser({ linkBanks: ['apex', 'delta', 'savanna', 'harbor'] });
 
     const dashRes = await client.get<{
       total_balance_kobo: number;

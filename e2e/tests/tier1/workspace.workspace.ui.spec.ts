@@ -5,7 +5,7 @@ import {
   assertNoMockBypassVisible,
   attachConsoleAndPageErrorGuard,
 } from '../../src/helpers/assertions';
-import { DEMO_USER_1 } from '../../src/helpers/fixtures';
+import { onboardFreshUser } from '../../src/helpers/fixtures';
 
 test.describe('Tier 1 UI — Workspace Web (Auth, Shell, Light/Dark Mode & 7 Sections)', () => {
   test('renders Auth split-screen without mock bypass, signs in via real backend, and exercises all 6 workspace sections + dark mode persistence', async ({
@@ -25,10 +25,12 @@ test.describe('Tier 1 UI — Workspace Web (Auth, Shell, Light/Dark Mode & 7 Sec
       await pinModeBtn.first().click();
     }
 
+    const user = await onboardFreshUser({ linkBanks: ['apex', 'delta', 'savanna', 'harbor'], pin: '4821' });
+    const localPhone = user.phone.replace(/^\+234/, '0');
     const phoneInput = page.getByLabel(/mobile number|phone/i).first();
-    await phoneInput.fill(DEMO_USER_1.localPhone);
+    await phoneInput.fill(localPhone);
     const pinInput = page.getByLabel(/pin/i).first();
-    await pinInput.fill(DEMO_USER_1.pin);
+    await pinInput.fill(user.pin);
     await page.getByRole('button', { name: /sign in/i }).last().click();
 
     // Workspace shell loads with floating pill navbar (6 tabs)
@@ -120,8 +122,8 @@ test.describe('Tier 1 UI — Workspace Web (Auth, Shell, Light/Dark Mode & 7 Sec
 
     await expect(page.getByRole('heading', { name: /spending habits assistant/i })).toBeVisible();
     await page.getByRole('button', { name: /what is my highest expense/i }).click();
-    await expect(page.getByText(/you · just now/i).first()).toBeVisible();
-    await expect(page.getByText(/apapo assistant · just now/i).nth(1)).toBeVisible({
+    await expect(page.getByText('You', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('Apapo Assistant', { exact: true }).nth(1)).toBeVisible({
       timeout: 10_000,
     });
     await assertNoHorizontalOverflow(page);

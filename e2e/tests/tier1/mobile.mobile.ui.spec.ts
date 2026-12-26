@@ -4,7 +4,7 @@ import {
   assertNoHorizontalOverflow,
   attachConsoleAndPageErrorGuard,
 } from '../../src/helpers/assertions';
-import { DEMO_USER_1 } from '../../src/helpers/fixtures';
+import { onboardFreshUser } from '../../src/helpers/fixtures';
 
 test.describe('Tier 1 UI — Mobile App Expo Web (390×844, Bottom 4-Tab Icon Bar & Profile)', () => {
   test('renders mobile auth, signs in, verifies bottom 4-tab icon bar + Profile pill, and traverses all tabs', async ({
@@ -25,8 +25,10 @@ test.describe('Tier 1 UI — Mobile App Expo Web (390×844, Bottom 4-Tab Icon Ba
       await signInNav.first().click();
     }
 
-    await page.getByLabel(/mobile number|phone/i).first().fill(DEMO_USER_1.localPhone);
-    await page.getByLabel(/pin/i).first().fill(DEMO_USER_1.pin);
+    const user = await onboardFreshUser({ linkBanks: ['apex', 'delta', 'savanna', 'harbor'], pin: '4821' });
+    const localPhone = user.phone.replace(/^\+234/, '0');
+    await page.getByLabel(/mobile number|phone/i).first().fill(localPhone);
+    await page.getByLabel(/pin/i).first().fill(user.pin);
     await page.getByRole('button', { name: /sign in/i }).last().click();
 
     // Workspace header (apapo + Profile pill) & bottom 4-tab icon bar

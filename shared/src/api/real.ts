@@ -263,7 +263,7 @@ export function createRealApi(config: ApiClientConfig): Api {
   async function request<R>(method: string, path: string, opts: Opts = {}): Promise<R> {
     const sentToken = storage.get()
     let res = await send(method, path, opts)
-    if (res.status === 401 && !opts.noRefresh && storage.getRefresh()) {
+    if (res.status === 401 && !opts.noRefresh) {
       const body = (await res.clone().json().catch(() => null)) as WireError | null
       if (body?.error?.code === 'invalid_token') {
         const currentToken = storage.get()

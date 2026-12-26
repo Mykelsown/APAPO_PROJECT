@@ -14,13 +14,19 @@ import { ScamShieldModal } from '../components/safesend/ScamShieldModal'
 import { Skeleton } from '../components/ui'
 import { useBalancePrivacy } from '../context/useBalancePrivacy'
 import { formatKobo } from '../lib/money'
+import { filterFeedByTimeRange } from '../lib/spendingStats'
 import { useAsync } from '../lib/useAsync'
 
 export function Dashboard() {
   const { hideBalance } = useBalancePrivacy()
+  const [nowMs] = useState(() => Date.now())
   const { data, error, loading, reload } = useAsync(async () => {
-    const [dash, accts] = await Promise.all([api.dashboard.get(), api.accounts.list()])
-    return { dash, accounts: accts.accounts }
+    const [dash, accts, shifts] = await Promise.all([
+      api.dashboard.get(),
+      api.accounts.list(),
+      api.insights.shifts().catch(() => ({ shifts: [] })),
+    ])
+    return { dash, accounts: accts.accounts, shifts: shifts.shifts }
   })
   const { pull, ready } = usePullToRefresh(reload)
 
@@ -30,10 +36,13 @@ export function Dashboard() {
   const [editingCategoryRow, setEditingCategoryRow] = useState<FeedRow | null>(null)
 
   const feed = data?.dash.transaction_feed
+  const recent30dFeed = useMemo(
+    () => filterFeedByTimeRange(feed ?? [], '30d', nowMs),
+    [feed, nowMs],
+  )
   const filteredTransactions = useMemo(() => {
-    const rows = feed ?? []
     const q = search.trim().toLowerCase()
-    return rows.filter((t) => {
+    return recent30dFeed.filter((t) => {
       if (selectedBank !== 'all' && t.bank_name !== selectedBank) return false
       if (!q) return true
       return (
@@ -42,7 +51,7 @@ export function Dashboard() {
         t.bank_name.toLowerCase().includes(q)
       )
     })
-  }, [feed, selectedBank, search])
+  }, [recent30dFeed, selectedBank, search])
 
   if (!data && loading) return <DashboardSkeleton />
   if (!data && error) {
@@ -54,7 +63,8 @@ export function Dashboard() {
   }
   if (!data) return null
 
-  const { dash, accounts } = data
+  const { dash, accounts, shifts } = data
+  const topShift = shifts[0]
   const bankCount = dash.bank_cards.length
   const downBanks = dash.bank_cards.filter((c) => c.unavailable)
   const anyDown = downBanks.length > 0
@@ -230,9 +240,10 @@ export function Dashboard() {
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <MoneyMovementCard transactions={filteredTransactions} />
+            <MoneyMovementCard transactions={filteredTransactions} nowMs={nowMs} />
             <RecentActivityCard
               transactions={filteredTransactions}
+              nowMs={nowMs}
               onOpenShield={setShieldRow}
               onEditCategory={setEditingCategoryRow}
             />
@@ -297,9 +308,26 @@ export function Dashboard() {
           <BankCardShowcase cards={dash.bank_cards} accounts={accounts} />
         </div>
         <div className="lg:col-span-7">
-          <QuickActionsCard feed={dash.transaction_feed} activeBankCount={activeCount} />
+          <QuickActionsCard feed={recent30dFeed} activeBankCount={activeCount} />
         </div>
       </div>
+
+      {/* Why did my money move? (one-line summary linking to Analytics) */}
+      {topShift && (
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-[16px] border border-[var(--color-map-inset-border)] bg-[var(--color-mint-soft)] px-4 py-3">
+          <p className="type-support text-[var(--color-ink)]">
+            <span className="font-semibold">Why did my money move?</span>{' '}
+            {topShift.summary ||
+              `${topShift.category} spending is ${topShift.percent_change >= 0 ? 'up' : 'down'} ${Math.abs(topShift.percent_change)}% this month.`}
+          </p>
+          <Link
+            to="/aggregator"
+            className="type-support shrink-0 font-semibold text-[var(--color-teal)] hover:underline"
+          >
+            View on Analytics →
+          </Link>
+        </div>
+      )}
 
       {/* Row 3: Activity Filters + Money Movement + Recent Activity */}
       <div className="space-y-4">
@@ -329,15 +357,24 @@ export function Dashboard() {
             />
           </div>
 
-          <span className="type-support w-fit rounded-full bg-[var(--color-mint-soft)] px-3 py-1 text-[var(--color-teal)] font-semibold">
-            {filteredTransactions.length} transactions
-          </span>
+          <div className="flex items-center gap-2.5">
+            <Link
+              to="/aggregator"
+              className="type-support rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] px-3 py-1 font-semibold text-[var(--color-teal)] hover:border-[var(--color-teal)]"
+            >
+              Export CSV
+            </Link>
+            <span className="type-support w-fit rounded-full bg-[var(--color-mint-soft)] px-3 py-1 text-[var(--color-teal)] font-semibold">
+              {filteredTransactions.length} transactions
+            </span>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
-          <MoneyMovementCard transactions={filteredTransactions} />
+          <MoneyMovementCard transactions={filteredTransactions} nowMs={nowMs} />
           <RecentActivityCard
             transactions={filteredTransactions}
+            nowMs={nowMs}
             onOpenShield={setShieldRow}
             onEditCategory={setEditingCategoryRow}
           />
