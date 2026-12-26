@@ -4,6 +4,9 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { session } from '../api/session'
 import { ToastProvider } from '../components/ui'
+import { MoneyMovementCard } from '../components/dashboard/MoneyMovementCard'
+import { RecentActivityCard } from '../components/dashboard/RecentActivityCard'
+import { BalancePrivacyProvider } from '../context/BalancePrivacyContext'
 import { ResultStep } from '../pages/pay/ResultStep'
 import { installMockBackendFetch } from './mockFetch'
 import { renderApp, SLOW } from './renderApp'
@@ -54,6 +57,74 @@ describe('Dashboard', () => {
     await user.click(screen.getByRole('button', { name: /show balance/i }))
     expect(screen.queryByText(/₦ ••••••••/)).not.toBeInTheDocument()
   }, 30_000)
+
+  it('excludes transactions older than 30 days, paginates after 12 rows, and filters own transfers', async () => {
+    const user = userEvent.setup()
+    const now = new Date('2026-12-26T12:00:00Z').getTime()
+    const daysAgoIso = (d: number) => new Date(now - d * 86_400_000).toISOString()
+
+    const rows = [
+      ...Array.from({ length: 19 }, (_, i) => ({
+        id: `tx_${i}`,
+        bank_name: 'Apex Bank',
+        amount_kobo: 100_000,
+        direction: 'incoming' as const,
+        category: 'Income',
+        verification: 'confirmed' as const,
+        counterparty: `Sender ${i + 1}`,
+        created_at: daysAgoIso(1 + (i % 10)),
+      })),
+      {
+        id: 'tx_internal',
+        bank_name: 'Apex Bank',
+        amount_kobo: -50_000,
+        direction: 'outgoing' as const,
+        category: 'Transfer',
+        verification: 'confirmed' as const,
+        counterparty: 'Split-Receive to Delta Trust Bank',
+        created_at: daysAgoIso(2),
+        is_internal: true,
+      },
+      {
+        id: 'tx_old',
+        bank_name: 'Apex Bank',
+        amount_kobo: 500_000,
+        direction: 'incoming' as const,
+        category: 'Salary',
+        verification: 'confirmed' as const,
+        counterparty: 'Old Payroll',
+        created_at: daysAgoIso(45),
+      },
+    ]
+
+    render(
+      <BalancePrivacyProvider>
+        <MoneyMovementCard transactions={rows} nowMs={now} />
+        <RecentActivityCard
+          transactions={rows}
+          nowMs={now}
+          onOpenShield={() => {}}
+          onEditCategory={() => {}}
+        />
+      </BalancePrivacyProvider>,
+    )
+
+    // 45-day-old ₦5,000 inflow must be excluded (19 * ₦1,000 = ₦19,000.00 in, ₦500.00 out)
+    expect(screen.getByText('+₦19,000.00')).toBeInTheDocument()
+    expect(screen.getByText('-₦500.00')).toBeInTheDocument()
+    expect(screen.queryByText('Old Payroll')).not.toBeInTheDocument()
+
+    // Initial page capped at 12 of 20 recent rows
+    expect(screen.getByText('Showing 12 of 20')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Show more' }))
+    expect(screen.getByText('Showing 20 of 20')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Show more' })).not.toBeInTheDocument()
+
+    // Own transfers filter isolates internal move
+    await user.click(screen.getByRole('button', { name: 'Own transfers' }))
+    expect(screen.getByText('Showing 1 of 1')).toBeInTheDocument()
+    expect(screen.getByText('Split-Receive to Delta Trust Bank')).toBeInTheDocument()
+  })
 })
 
 describe('Analytics (spending charts)', () => {

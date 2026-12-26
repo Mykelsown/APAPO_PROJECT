@@ -396,11 +396,6 @@ export function AmountStep({ accounts, initialAmount = '', initialRecipient, loa
             Calculate Split-Pay plan →
           </Button>
         </Card>
-
-        <div className="type-support flex items-center justify-between rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] px-[14px] py-[10px]">
-          <span className="text-[var(--color-ink)] font-semibold">NIP clearing status</span>
-          <span className="text-[var(--color-teal)] font-semibold">All gateways operational · avg 420ms</span>
-        </div>
       </form>
 
       {/* Right Context Column */}
