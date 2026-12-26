@@ -7,7 +7,9 @@ import {
   DEMO_NUMBERS,
   DONUT_RADIUS,
   FALLBACK_BANK_COLORS,
+  FONT_FAMILIES,
   REASON_TEXT,
+  TYPE_ROLES,
   answerHabitQuestion,
   buildDonutSegments,
   categoryLabel,
@@ -50,5 +52,17 @@ describe('@apapo/shared barrel exports', () => {
     expect(typeof demoPayees).toBe('function')
     expect(typeof describeRecipient).toBe('function')
     expect(typeof timeAgo).toBe('function')
+    expect(FONT_FAMILIES.display).toBe('Bricolage Grotesque')
+    expect(FONT_FAMILIES.sans).toBe('Plus Jakarta Sans')
+    expect(Object.keys(TYPE_ROLES)).toEqual([
+      'pageTitle',
+      'sectionTitle',
+      'mainFigure',
+      'text',
+      'support',
+    ])
+    for (const role of Object.values(TYPE_ROLES)) {
+      expect(role.size).toBeGreaterThanOrEqual(13)
+    }
   })
 })
