@@ -216,7 +216,9 @@ export function SplitReceive() {
         </div>
         {form.rules?.active && (
           <span className="type-support inline-flex w-fit items-center gap-1.5 rounded-full border border-[var(--color-map-inset-border)] bg-[var(--color-mint-soft)] px-3 py-1 text-[var(--color-teal)] font-semibold">
-            <span className="size-2 rounded-full bg-[var(--color-teal)]" />
+            <svg className="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+            </svg>
             Rule active
           </span>
         )}

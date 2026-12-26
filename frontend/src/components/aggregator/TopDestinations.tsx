@@ -27,8 +27,9 @@ export function TopDestinations({ merchantStats }: { merchantStats: MerchantStat
                 </span>
                 <div>
                   <p className="text-[var(--color-ink)] font-semibold">{m.merchant}</p>
+                  <p className="type-support text-[var(--color-ink-muted)]">{m.category}</p>
                   <p className="type-support text-[var(--color-ink-muted)]">
-                    {m.category} · {m.count} {m.count === 1 ? 'charge' : 'charges'}
+                    {m.count} {m.count === 1 ? 'charge' : 'charges'}
                   </p>
                 </div>
               </div>

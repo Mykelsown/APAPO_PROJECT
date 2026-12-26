@@ -3,7 +3,7 @@ import { api } from '../../api/client'
 import { toApiError } from '../../api/errors'
 import type { Account, RecentRecipient, Recipient } from '../../api/types'
 import { FundingMapCard } from '../../components/pay/FundingMapCard'
-import { Button, Card, Input, cx } from '../../components/ui'
+import { Button, Card, Input, RiskBadge, cx } from '../../components/ui'
 import { demoPayees } from '../../lib/demoPayees'
 import { parseNairaToKobo } from '../../lib/money'
 import { useAsync } from '../../lib/useAsync'
@@ -296,13 +296,8 @@ export function AmountStep({ accounts, initialAmount = '', initialRecipient, loa
                             : 'border-[var(--color-border-card)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-teal)]',
                         )}
                       >
-                        <span
-                          className={cx(
-                            'size-2 shrink-0 rounded-full',
-                            d.tier === 'low' ? 'bg-[#0f766e]' : d.tier === 'high' ? 'bg-[#9f2d36]' : 'bg-[#d97706]',
-                          )}
-                        />
                         <span>{d.label}</span>
+                        <RiskBadge tier={d.tier} />
                       </button>
                     ))}
                   </div>
@@ -335,10 +330,14 @@ export function AmountStep({ accounts, initialAmount = '', initialRecipient, loa
 
               {lookupResult && (
                 <div className="type-support flex items-center gap-2 rounded-[10px] border border-[var(--color-map-inset-border)] bg-[var(--color-mint-soft)] px-3.5 py-2.5">
-                  <span className="size-2 rounded-full bg-[var(--color-teal)]" />
                   <span className="text-[var(--color-ink-muted)]">Apapo Recipient:</span>
                   <span className="text-[var(--color-ink)] font-semibold">{lookupResult.display_name}</span>
-                  <span className="type-support ml-auto text-[var(--color-teal)]">Verified User</span>
+                  <span className="type-support ml-auto inline-flex items-center gap-1 text-[var(--color-teal)] font-medium">
+                    <svg className="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                    </svg>
+                    Verified User
+                  </span>
                 </div>
               )}
 
@@ -354,18 +353,34 @@ export function AmountStep({ accounts, initialAmount = '', initialRecipient, loa
             <div className="rounded-[12px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-3.5 space-y-2">
               <p className="type-support text-[var(--color-ink)] font-semibold">Recent Recipients</p>
               <div className="flex flex-wrap gap-2">
-                {recentList.map((r, i) => (
-                  <button
-                    key={`${r.recipient_type}-${r.apapo_phone ?? r.account_number ?? i}`}
-                    type="button"
-                    onClick={() => pickRecent(r)}
-                    className="type-support flex items-center gap-2 rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-2.5 py-1.5 text-[var(--color-ink)] hover:border-[var(--color-teal)] cursor-pointer font-semibold"
-                  >
-                    <span className="size-2 shrink-0 rounded-full bg-[var(--color-teal)]" />
-                    <span>{r.masked_display_name ?? r.account_name ?? r.apapo_phone ?? r.account_number}</span>
-                    <span className="type-support text-[var(--color-ink-muted)]">{r.recipient_type}</span>
-                  </button>
-                ))}
+                {recentList.map((r, i) => {
+                  const name = r.masked_display_name ?? r.account_name ?? r.apapo_phone ?? r.account_number ?? '?'
+                  const initials = name
+                    .replace(/[^a-zA-Z0-9\s]/g, '')
+                    .trim()
+                    .split(/\s+/)
+                    .slice(0, 2)
+                    .map((w) => w[0])
+                    .join('')
+                    .toUpperCase() || '?'
+                  return (
+                    <button
+                      key={`${r.recipient_type}-${r.apapo_phone ?? r.account_number ?? i}`}
+                      type="button"
+                      onClick={() => pickRecent(r)}
+                      className="type-support flex items-center gap-2 rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-2.5 py-1.5 text-[var(--color-ink)] hover:border-[var(--color-teal)] cursor-pointer font-semibold"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-mint-soft)] text-[var(--color-teal)] font-semibold"
+                      >
+                        {initials}
+                      </span>
+                      <span>{name}</span>
+                      <span className="type-support text-[var(--color-ink-muted)] font-normal">{r.recipient_type}</span>
+                    </button>
+                  )
+                })}
               </div>
             </div>
           )}
@@ -383,10 +398,7 @@ export function AmountStep({ accounts, initialAmount = '', initialRecipient, loa
         </Card>
 
         <div className="type-support flex items-center justify-between rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] px-[14px] py-[10px]">
-          <div className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-[var(--color-teal)]" />
-            <span className="text-[var(--color-ink)] font-semibold">NIP clearing status</span>
-          </div>
+          <span className="text-[var(--color-ink)] font-semibold">NIP clearing status</span>
           <span className="text-[var(--color-teal)] font-semibold">All gateways operational · avg 420ms</span>
         </div>
       </form>

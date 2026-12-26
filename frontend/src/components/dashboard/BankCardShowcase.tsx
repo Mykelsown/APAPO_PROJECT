@@ -178,7 +178,15 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
                 <div className="flex items-baseline justify-between">
                   <span className="type-support text-[#b8d7ce]">Available Balance</span>
                   <span className="type-support inline-flex items-center gap-1 text-[#c7f9dc] font-medium">
-                    <span className={cx('size-1.5 rounded-full', currentCard.unavailable ? 'bg-[#f2b7a3]' : 'bg-[#c7f9dc]')} />
+                    {currentCard.unavailable ? (
+                      <svg className="size-3.5 shrink-0 text-[#f2b7a3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9.303 3.376c.866 1.5-.217 3.374-1.948 3.374H4.645c-1.73 0-2.813-1.874-1.948-3.374L10.05 3.378c.866-1.5 3.032-1.5 3.898 0l7.355 12.748ZM12 15.75h.007v.008H12v-.008Z" />
+                      </svg>
+                    ) : (
+                      <svg className="size-3.5 shrink-0 text-[#c7f9dc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                      </svg>
+                    )}
                     {currentCard.unavailable ? 'Temporarily offline' : 'Verified & Active'}
                   </span>
                 </div>

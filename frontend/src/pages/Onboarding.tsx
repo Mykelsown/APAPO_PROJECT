@@ -989,8 +989,9 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                     </p>
                   </div>
 
-                  <div className="type-support rounded-[12px] border border-[var(--color-map-inset-border)] bg-[var(--color-map-inset-bg)] p-3.5 text-[var(--color-ink)] font-semibold">
-                    Identity verified · PIN set
+                  <div className="type-support space-y-0.5 rounded-[12px] border border-[var(--color-map-inset-border)] bg-[var(--color-map-inset-bg)] p-3.5 text-[var(--color-ink)] font-semibold">
+                    <p>Identity verified</p>
+                    <p>PIN set</p>
                   </div>
 
                   <Button onClick={() => nav('/banks?link=1', { replace: true })} block>

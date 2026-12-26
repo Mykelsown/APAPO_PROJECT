@@ -209,10 +209,10 @@ export function Aggregator() {
                     >
                       <div className="min-w-0">
                         <p className="truncate text-[var(--color-ink)] font-semibold">{row.counterparty || row.category}</p>
-                        <p className="type-support text-[var(--color-ink-muted)]">
-                          {row.bank_name}
-                          {row.created_at ? ` · ${timeAgo(row.created_at)}` : ''}
-                        </p>
+                        <p className="type-support text-[var(--color-ink-muted)]">{row.bank_name}</p>
+                        {row.created_at && (
+                          <p className="type-support text-[var(--color-ink-muted)]">{timeAgo(row.created_at)}</p>
+                        )}
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         <button

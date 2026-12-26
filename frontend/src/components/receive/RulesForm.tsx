@@ -73,7 +73,10 @@ export function RulesForm({ form, isEditing, onCancelEdit }: Props) {
         >
           <div>
             <p className="type-support text-[var(--color-ink-muted)] font-semibold">
-              Receiving bank account · {accounts.length} linked
+              Receiving bank account
+            </p>
+            <p className="type-support text-[var(--color-ink-muted)]">
+              {accounts.length} linked
             </p>
             <p className="type-support mt-0.5 text-[var(--color-ink)]">
               {selectedAccount ? `${selectedAccount.bank_name}` : 'Choose a receiving account'}{' '}
