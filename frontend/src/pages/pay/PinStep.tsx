@@ -38,33 +38,33 @@ export function PinStep({ total, recipient, amountKobo, feeKobo, loading, error,
       <Card className="space-y-5 p-5 sm:p-6">
         <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-3">
           <div>
-            <h2 className="text-lg font-bold text-[var(--color-ink)]">Confirm with your PIN</h2>
-            <p className="text-xs text-[var(--color-ink-muted)]">
-              Recipient: <span className="font-semibold text-[var(--color-ink)]">{recipient}</span>
+            <h2 className="type-section-title text-[var(--color-ink)]">Confirm with your PIN</h2>
+            <p className="type-support text-[var(--color-ink-muted)]">
+              Recipient: <span className="text-[var(--color-ink)] font-semibold">{recipient}</span>
             </p>
           </div>
           <button
             type="button"
             onClick={() => setUseKeypad((v) => !v)}
-            className="rounded-[8px] border border-[var(--color-border-card)] bg-[var(--color-surface-muted)] px-3 py-1.5 text-xs font-semibold text-[var(--color-teal)] hover:bg-[var(--color-mint-soft)] cursor-pointer"
+            className="type-support rounded-[8px] border border-[var(--color-border-card)] bg-[var(--color-surface-muted)] px-3 py-1.5 text-[var(--color-teal)] hover:bg-[var(--color-mint-soft)] cursor-pointer font-semibold"
           >
             {useKeypad ? 'Use Keyboard' : 'Use Keypad'}
           </button>
         </div>
 
         {/* Totals Recap */}
-        <dl className="grid grid-cols-3 gap-2 rounded-[12px] bg-[var(--color-surface-subtle)] p-3.5 text-xs">
+        <dl className="type-support grid grid-cols-3 gap-2 rounded-[12px] bg-[var(--color-surface-subtle)] p-3.5">
           <div>
             <dt className="text-[var(--color-ink-muted)]">Amount</dt>
-            <dd className="mt-0.5 font-mono font-bold text-[var(--color-ink)]">{formatKobo(amountKobo)}</dd>
+            <dd className="mt-0.5 text-[var(--color-ink)] font-semibold tabular-nums">{formatKobo(amountKobo)}</dd>
           </div>
           <div>
             <dt className="text-[var(--color-ink-muted)]">Fees</dt>
-            <dd className="mt-0.5 font-mono font-bold text-[var(--color-ink)]">{formatKobo(feeKobo)}</dd>
+            <dd className="mt-0.5 text-[var(--color-ink)] font-semibold tabular-nums">{formatKobo(feeKobo)}</dd>
           </div>
           <div>
             <dt className="text-[var(--color-ink-muted)]">Total debit</dt>
-            <dd className="mt-0.5 font-mono font-bold text-[var(--color-teal)]">{formatKobo(total)}</dd>
+            <dd className="mt-0.5 text-[var(--color-teal)] font-semibold tabular-nums">{formatKobo(total)}</dd>
           </div>
         </dl>
 
@@ -73,14 +73,14 @@ export function PinStep({ total, recipient, amountKobo, feeKobo, loading, error,
           {useKeypad ? (
             <>
               <div className="flex flex-col items-center space-y-2">
-                <span className="text-xs font-semibold text-[var(--color-ink)]">Security PIN</span>
+                <span className="type-support text-[var(--color-ink)] font-semibold">Security PIN</span>
                 <div className="flex items-center gap-2.5">
                   {[0, 1, 2, 3].map((idx) => {
                     const filled = pin.length > idx
                     return (
                       <div
                         key={idx}
-                        className={`flex h-[50px] w-[49px] items-center justify-center rounded-[10px] border font-mono text-lg font-bold ${
+                        className={`type-section-title flex h-[50px] w-[49px] items-center justify-center rounded-[10px] border font-mono ${
                           filled
                             ? 'border-2 border-[var(--color-teal)] bg-[var(--color-surface)] text-[var(--color-ink)]'
                             : 'border-[var(--color-border-input)] bg-[var(--color-surface)] text-[var(--color-ink-muted)]'
@@ -91,12 +91,12 @@ export function PinStep({ total, recipient, amountKobo, feeKobo, loading, error,
                     )
                   })}
                 </div>
-                <div className="flex items-center gap-2 text-[11px] text-[var(--color-ink-muted)]">
+                <div className="type-support flex items-center gap-2 text-[var(--color-ink-muted)]">
                   <span>Anti-shoulder surfing keypad</span>
                   <button
                     type="button"
                     onClick={() => setKeypadDigits(shuffleDigits())}
-                    className="font-bold text-[var(--color-teal)] hover:underline cursor-pointer"
+                    className="text-[var(--color-teal)] hover:underline cursor-pointer font-semibold"
                   >
                     (Shuffle)
                   </button>
@@ -109,7 +109,7 @@ export function PinStep({ total, recipient, amountKobo, feeKobo, loading, error,
                     key={d}
                     type="button"
                     onClick={() => handleDigit(d)}
-                    className="h-12 rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface)] font-mono text-lg font-bold text-[var(--color-ink)] hover:bg-[var(--color-mint-soft)] cursor-pointer"
+                    className="type-text h-12 rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:bg-[var(--color-mint-soft)] cursor-pointer"
                   >
                     {d}
                   </button>
@@ -117,14 +117,14 @@ export function PinStep({ total, recipient, amountKobo, feeKobo, loading, error,
                 <button
                   type="button"
                   onClick={() => setPin('')}
-                  className="h-12 rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface)] text-xs font-bold text-[var(--color-ink-muted)] hover:bg-[var(--color-mint-soft)] cursor-pointer"
+                  className="type-support h-12 rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface)] text-[var(--color-ink-muted)] hover:bg-[var(--color-mint-soft)] cursor-pointer"
                 >
                   Clear
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDigit(keypadDigits[9])}
-                  className="h-12 rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface)] font-mono text-lg font-bold text-[var(--color-ink)] hover:bg-[var(--color-mint-soft)] cursor-pointer"
+                  className="type-text h-12 rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:bg-[var(--color-mint-soft)] cursor-pointer"
                 >
                   {keypadDigits[9]}
                 </button>
@@ -132,7 +132,7 @@ export function PinStep({ total, recipient, amountKobo, feeKobo, loading, error,
                   type="button"
                   onClick={() => setPin((p) => p.slice(0, -1))}
                   aria-label="Delete last digit"
-                  className="h-12 rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface)] text-xs font-bold text-[var(--color-ink-muted)] hover:bg-[var(--color-mint-soft)] cursor-pointer"
+                  className="type-support h-12 rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface)] text-[var(--color-ink-muted)] hover:bg-[var(--color-mint-soft)] cursor-pointer"
                 >
                   ⌫
                 </button>
@@ -148,7 +148,7 @@ export function PinStep({ total, recipient, amountKobo, feeKobo, loading, error,
               value={pin}
               onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
               autoFocus
-              className="font-mono"
+              className=""
               hint="Enter your 4 to 6 digit Apapo authorization PIN."
             />
           )}
@@ -157,7 +157,7 @@ export function PinStep({ total, recipient, amountKobo, feeKobo, loading, error,
         {error && (
           <p
             role="alert"
-            className="rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-xs font-semibold text-[var(--color-peach-ink)]"
+            className="type-support rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-[var(--color-peach-ink)] font-semibold"
           >
             {error}
           </p>

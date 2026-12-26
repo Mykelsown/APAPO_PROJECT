@@ -51,10 +51,10 @@ export function RuleFlowDiagram({ receivingAccount, destinations, accounts, tota
 
       <div className="flex items-center justify-between border-b border-[#25554e] pb-3">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[1.2px] text-[#bdf1db]">ROUTING MAP</p>
-          <h3 className="text-base font-bold text-white">Automated deposit split</h3>
+          <p className="type-support text-[#bdf1db]">Routing map</p>
+          <h3 className="type-text text-white">Automated deposit split</h3>
         </div>
-        <span className="rounded-full bg-[#164944] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#bdf1db]">
+        <span className="type-support rounded-full bg-[#164944] px-2.5 py-0.5 text-[#bdf1db] font-semibold">
           {targets.length} {targets.length === 1 ? 'path' : 'paths'}
         </span>
       </div>
@@ -62,10 +62,10 @@ export function RuleFlowDiagram({ receivingAccount, destinations, accounts, tota
       <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-0">
         {/* Source Deposit Node */}
         <div className="sm:w-[140px] shrink-0 rounded-[12px] border border-[#2d6158] bg-[#104541] p-3">
-          <p className="text-[10px] font-bold uppercase tracking-[1px] text-[#bdf1db]">Example deposit</p>
-          <p className="mt-1 text-xs font-bold text-white truncate">{receivingBankName}</p>
-          <p className="font-mono text-[11px] text-[#9fc4b8]">{receivingMasked}</p>
-          <span className="mt-2 inline-block rounded bg-[#2c5d54] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#c3e1d6]">
+          <p className="type-support text-[#bdf1db]">Example deposit</p>
+          <p className="type-support mt-1 text-white truncate font-semibold">{receivingBankName}</p>
+          <p className="type-support text-[#9fc4b8]">{receivingMasked}</p>
+          <span className="type-support mt-2 inline-block rounded bg-[#2c5d54] px-1.5 py-0.5 text-[#c3e1d6] font-semibold">
             100%
           </span>
         </div>
@@ -105,16 +105,16 @@ export function RuleFlowDiagram({ receivingAccount, destinations, accounts, tota
           {targets.map((t, i) => (
             <div
               key={`${t.label}-${i}`}
-              className="flex h-[38px] items-center justify-between gap-2 rounded-[10px] border border-[#2d6158] bg-[#104541] px-3 text-xs"
+              className="type-support flex h-[38px] items-center justify-between gap-2 rounded-[10px] border border-[#2d6158] bg-[#104541] px-3"
             >
               <div className="flex items-center gap-2 min-w-0">
                 <span
                   className="size-2 shrink-0 rounded-full"
                   style={{ backgroundColor: BRANCH_COLORS[i % BRANCH_COLORS.length] }}
                 />
-                <span className="truncate font-semibold text-[#e0f3eb]">{t.label}</span>
+                <span className="truncate text-[#e0f3eb] font-semibold">{t.label}</span>
               </div>
-              <span className="shrink-0 font-mono font-bold text-[#bdf1db]">{t.pct}</span>
+              <span className="shrink-0 text-[#bdf1db] font-semibold">{t.pct}</span>
             </div>
           ))}
         </div>

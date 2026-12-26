@@ -160,7 +160,7 @@ export function Layout() {
       {/* Main Workspace Frame */}
       <div className="relative z-10 mx-auto flex min-h-dvh sm:min-h-[calc(100dvh-2rem)] lg:min-h-[calc(100dvh-3rem)] max-w-[1392px] flex-col sm:rounded-[22px] border-x sm:border border-[var(--color-border-card)] bg-[var(--color-canvas)]">
         {!isOnline && (
-          <div role="status" className="bg-[#fae8df] px-4 py-1.5 text-center text-xs font-semibold text-[#743b2e] sm:rounded-t-[21px]">
+          <div role="status" className="type-support bg-[#fae8df] px-4 py-1.5 text-center text-[#743b2e] sm:rounded-t-[21px] font-semibold">
             Network offline. Apapo will automatically reconnect when your network is restored.
           </div>
         )}
@@ -169,7 +169,7 @@ export function Layout() {
         <header className="flex items-center justify-between gap-2 px-4 py-3.5 sm:px-[26px] sm:py-[18px]">
           {/* Left: Brand Lockup */}
           <Link to="/" className="shrink-0 focus-visible:rounded-lg">
-            <ApapoLogo tone="auto" size="nav" subtitle="OPEN BANKING WORKSPACE" />
+            <ApapoLogo tone="auto" size="nav" subtitle="Open banking workspace" />
           </Link>
 
           {/* Center: Floating Dark-Green Pill Navbar */}
@@ -185,10 +185,10 @@ export function Layout() {
                   to={item.to}
                   aria-current={active ? 'page' : undefined}
                   className={cx(
-                    'flex items-center gap-[6px] whitespace-nowrap rounded-[22px] px-[11px] py-[8px] text-[13px] leading-[17px] transition-colors',
+                    'type-support flex items-center gap-[6px] whitespace-nowrap rounded-[22px] px-[11px] py-[8px] transition-colors',
                     active
                       ? 'bg-[#bdf1db] text-[#042f2e] font-semibold'
-                      : 'text-[#e0f3eb] font-medium hover:bg-[#0d4340]',
+                      : 'text-[#e0f3eb] hover:bg-[#0d4340] font-medium',
                   )}
                 >
                   <span className={active ? 'text-[#042f2e]' : 'text-[#bdf1db]'}>{item.icon(active)}</span>
@@ -226,7 +226,7 @@ export function Layout() {
                 onClick={() => setProfileOpen((p) => !p)}
                 aria-expanded={profileOpen}
                 aria-haspopup="menu"
-                className="flex items-center gap-2 rounded-[24px] border border-[var(--color-border-card)] bg-[var(--color-surface)] pl-[6px] pr-[10px] py-[4px] text-[13px] font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer"
+                className="type-support flex items-center gap-2 rounded-[24px] border border-[var(--color-border-card)] bg-[var(--color-surface)] pl-[6px] pr-[10px] py-[4px] text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer font-semibold"
               >
                 <span className="flex size-7 items-center justify-center rounded-[20px] bg-[var(--color-mint-soft)] text-[var(--color-teal)]">
                   <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -248,7 +248,7 @@ export function Layout() {
                     role="menuitem"
                     to="/security"
                     onClick={() => setProfileOpen(false)}
-                    className="flex items-center justify-between rounded-[10px] px-3 py-2 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)]"
+                    className="type-support flex items-center justify-between rounded-[10px] px-3 py-2 text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] font-semibold"
                   >
                     <span>Security & Privacy</span>
                   </Link>
@@ -256,7 +256,7 @@ export function Layout() {
                     role="menuitem"
                     to="/banks"
                     onClick={() => setProfileOpen(false)}
-                    className="flex items-center justify-between rounded-[10px] px-3 py-2 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)]"
+                    className="type-support flex items-center justify-between rounded-[10px] px-3 py-2 text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] font-semibold"
                   >
                     <span>Linked Accounts</span>
                   </Link>
@@ -264,7 +264,7 @@ export function Layout() {
                     role="menuitem"
                     to="/demo"
                     onClick={() => setProfileOpen(false)}
-                    className="flex items-center justify-between rounded-[10px] px-3 py-2 text-xs font-semibold text-[var(--color-ink-muted)] hover:bg-[var(--color-surface-subtle)]"
+                    className="type-support flex items-center justify-between rounded-[10px] px-3 py-2 text-[var(--color-ink-muted)] hover:bg-[var(--color-surface-subtle)] font-semibold"
                   >
                     <span>Sandbox Toolkit</span>
                   </Link>
@@ -278,7 +278,7 @@ export function Layout() {
                         await logout()
                         nav('/signin')
                       }}
-                      className="flex w-full items-center rounded-[10px] px-3 py-2 text-left text-xs font-semibold text-[var(--color-danger)] hover:bg-[var(--color-danger-surface)] cursor-pointer"
+                      className="type-support flex w-full items-center rounded-[10px] px-3 py-2 text-left text-[var(--color-danger)] hover:bg-[var(--color-danger-surface)] cursor-pointer font-semibold"
                     >
                       Sign out
                     </button>
@@ -287,7 +287,7 @@ export function Layout() {
                       role="menuitem"
                       to="/signin"
                       onClick={() => setProfileOpen(false)}
-                      className="flex items-center rounded-[10px] px-3 py-2 text-xs font-semibold text-[var(--color-teal)] hover:bg-[var(--color-surface-subtle)]"
+                      className="type-support flex items-center rounded-[10px] px-3 py-2 text-[var(--color-teal)] hover:bg-[var(--color-surface-subtle)] font-semibold"
                     >
                       Sign in
                     </Link>
@@ -303,14 +303,14 @@ export function Layout() {
                   await logout()
                   nav('/signin')
                 }}
-                className="hidden sm:inline-flex items-center rounded-[20px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer"
+                className="type-support hidden sm:inline-flex items-center rounded-[20px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-3 py-1.5 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer font-semibold"
               >
                 Sign out
               </button>
             ) : (
               <Link
                 to="/signin"
-                className="hidden sm:inline-flex items-center rounded-[20px] bg-[var(--color-btn-primary-bg)] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[var(--color-btn-primary-hover)] transition-colors"
+                className="type-support hidden sm:inline-flex items-center rounded-[20px] bg-[var(--color-btn-primary-bg)] px-3.5 py-1.5 text-white hover:bg-[var(--color-btn-primary-hover)] transition-colors font-semibold"
               >
                 Sign in
               </Link>
@@ -342,7 +342,7 @@ export function Layout() {
                 to={item.to}
                 aria-current={active ? 'page' : undefined}
                 className={cx(
-                  'flex flex-col items-center justify-center gap-0.5 rounded-[14px] py-1.5 text-[10px] font-semibold transition-colors',
+                  'type-support flex flex-col items-center justify-center gap-0.5 rounded-[14px] py-1.5 font-medium transition-colors',
                   active ? 'bg-[#bdf1db] text-[#042f2e]' : 'text-[#e0f3eb] hover:bg-[#0d4340]',
                 )}
               >

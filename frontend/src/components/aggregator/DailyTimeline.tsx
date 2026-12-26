@@ -10,9 +10,9 @@ interface Props {
 export function DailyTimeline({ dailySeries, dailyBurnKobo }: Props) {
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between text-xs">
-        <span className="font-bold text-[var(--color-ink)]">Daily spending (Last 14 days)</span>
-        <div className="flex items-center gap-3 text-[11px] font-semibold text-[var(--color-ink-muted)]">
+      <div className="type-support flex items-center justify-between">
+        <span className="text-[var(--color-ink)] font-semibold">Daily spending (Last 14 days)</span>
+        <div className="type-support flex items-center gap-3 text-[var(--color-ink-muted)] font-semibold">
           <span className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-sm bg-[#167061]" /> Weekday
           </span>
@@ -29,11 +29,11 @@ export function DailyTimeline({ dailySeries, dailyBurnKobo }: Props) {
             const hasSpend = item.amountKobo > 0
             return (
               <div key={idx} className="group relative flex flex-1 flex-col items-center h-full justify-end">
-                <div className="pointer-events-none absolute -top-12 z-20 hidden whitespace-nowrap rounded-[8px] border border-[#25554e] bg-[#042f2e] px-2.5 py-1.5 text-[10px] font-bold text-white group-hover:block">
+                <div className="type-support pointer-events-none absolute -top-12 z-20 hidden whitespace-nowrap rounded-[8px] border border-[#25554e] bg-[#042f2e] px-2.5 py-1.5 text-white group-hover:block">
                   <p>
                     {item.label} {item.isWeekend ? '(Weekend)' : ''}
                   </p>
-                  <p className="font-mono text-[#bdf1db]">{formatKobo(item.amountKobo)}</p>
+                  <p className="text-[#bdf1db] tabular-nums">{formatKobo(item.amountKobo)}</p>
                 </div>
 
                 <div
@@ -52,19 +52,19 @@ export function DailyTimeline({ dailySeries, dailyBurnKobo }: Props) {
           })}
         </div>
 
-        <div className="flex justify-between border-t border-[var(--color-border-card)] pt-2 text-[10px] font-bold text-[var(--color-ink-muted)]">
+        <div className="type-support flex justify-between border-t border-[var(--color-border-card)] pt-2 text-[var(--color-ink-muted)]">
           <span>{dailySeries.series[0]?.label}</span>
           <span>{dailySeries.series[Math.floor(dailySeries.series.length / 2)]?.label}</span>
           <span>Today</span>
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between text-xs text-[var(--color-ink-muted)] gap-2 pt-1">
+      <div className="type-support flex flex-col sm:flex-row sm:items-center sm:justify-between text-[var(--color-ink-muted)] gap-2 pt-1">
         <span>
-          Peak day outflow: <strong className="font-mono text-[var(--color-ink)]">{formatKobo(dailySeries.maxKobo)}</strong>
+          Peak day outflow: <strong className="text-[var(--color-ink)] tabular-nums">{formatKobo(dailySeries.maxKobo)}</strong>
         </span>
         <span>
-          Average daily velocity: <strong className="font-mono text-[var(--color-ink)]">{formatKobo(dailyBurnKobo)}</strong> / day
+          Average daily velocity: <strong className="text-[var(--color-ink)] tabular-nums">{formatKobo(dailyBurnKobo)}</strong> / day
         </span>
       </div>
     </div>

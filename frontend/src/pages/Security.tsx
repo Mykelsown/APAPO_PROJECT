@@ -179,10 +179,10 @@ export function Security() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-[34px] sm:text-[42px] font-bold leading-tight tracking-[-1.68px] text-[var(--color-ink)]">
+        <h1 className="type-page-title leading-tight text-[var(--color-ink)]">
           Security &amp; Privacy
         </h1>
-        <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
+        <p className="type-support mt-1 text-[var(--color-ink-muted)]">
           Identity settings, daily transfer limits, active sessions, and immutable audit trail.
         </p>
       </header>
@@ -194,8 +194,8 @@ export function Security() {
           <Card className="space-y-4 p-5">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-[var(--color-ink)]">Profile &amp; identity</h2>
-                <p className="text-xs text-[var(--color-ink-muted)]">Your Apapo handle and recipient verification</p>
+                <h2 className="type-section-title text-[var(--color-ink)]">Profile &amp; identity</h2>
+                <p className="type-support text-[var(--color-ink-muted)]">Your Apapo handle and recipient verification</p>
               </div>
               {!editingProfile && (
                 <button
@@ -204,7 +204,7 @@ export function Security() {
                     setDisplayName(data?.me?.display_name ?? data?.me?.user.display_name ?? '')
                     setEditingProfile(true)
                   }}
-                  className="rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--color-teal)] hover:bg-[var(--color-mint-soft)] cursor-pointer"
+                  className="type-support rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] px-3 py-1.5 text-[var(--color-teal)] hover:bg-[var(--color-mint-soft)] cursor-pointer font-semibold"
                 >
                   Edit profile
                 </button>
@@ -215,8 +215,8 @@ export function Security() {
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between rounded-[12px] bg-[var(--color-surface-muted)] p-3.5">
                   <div>
-                    <p className="text-[11px] font-semibold text-[var(--color-ink-muted)]">Display name</p>
-                    <p className="text-sm font-bold text-[var(--color-ink)]">
+                    <p className="type-support text-[var(--color-ink-muted)] font-semibold">Display name</p>
+                    <p className="type-support text-[var(--color-ink)]">
                       {data?.me?.display_name ?? data?.me?.user.display_name ?? 'Not set'}
                     </p>
                   </div>
@@ -225,13 +225,13 @@ export function Security() {
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <div className="rounded-[12px] bg-[var(--color-surface-muted)] p-3.5">
-                    <p className="text-[11px] font-semibold text-[var(--color-ink-muted)]">Apapo phone</p>
-                    <p className="mt-0.5 font-mono text-xs font-bold text-[var(--color-ink)]">
+                    <p className="type-support text-[var(--color-ink-muted)] font-semibold">Apapo phone</p>
+                    <p className="type-support mt-0.5 text-[var(--color-ink)]">
                       {data?.me?.user.phone ?? '—'}
                     </p>
                   </div>
                   <div className="rounded-[12px] bg-[var(--color-surface-muted)] p-3.5 flex flex-col justify-between">
-                    <p className="text-[11px] font-semibold text-[var(--color-ink-muted)]">BVN status</p>
+                    <p className="type-support text-[var(--color-ink-muted)] font-semibold">BVN status</p>
                     <div className="w-fit mt-1">
                       <Badge tone="green">{data?.me?.user.bvn_verified ? 'Verified BVN' : 'Pending'}</Badge>
                     </div>
@@ -263,8 +263,8 @@ export function Security() {
           <div className="rounded-[19px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-5 text-[var(--color-peach-ink)] space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-[var(--color-ink)]">Transfer limits</h2>
-                <p className="text-xs">Your daily outbound Split-Pay cap</p>
+                <h2 className="type-section-title text-[var(--color-ink)]">Transfer limits</h2>
+                <p className="type-support">Your daily outbound Split-Pay cap</p>
               </div>
               {!editingLimits && (
                 <button
@@ -273,7 +273,7 @@ export function Security() {
                     setDailyNaira((limits.daily_limit_kobo / 100).toLocaleString())
                     setEditingLimits(true)
                   }}
-                  className="rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-mint-soft)] cursor-pointer"
+                  className="type-support rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-3 py-1.5 text-[var(--color-ink)] hover:bg-[var(--color-mint-soft)] cursor-pointer font-semibold"
                 >
                   Edit limits
                 </button>
@@ -284,16 +284,16 @@ export function Security() {
               <div className="space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="rounded-[12px] bg-[var(--color-surface)] p-3.5 text-[var(--color-ink)]">
-                    <p className="text-[11px] font-semibold text-[var(--color-ink-muted)]">Daily limit</p>
-                    <p className="mt-1 font-mono text-base sm:text-lg font-bold tabular-nums">{formatKobo(limits.daily_limit_kobo)}</p>
-                    <p className="mt-1 text-[11px] text-[var(--color-ink-muted)]">Resets at midnight Lagos time</p>
+                    <p className="type-support text-[var(--color-ink-muted)] font-semibold">Daily limit</p>
+                    <p className="type-text mt-1 tabular-nums">{formatKobo(limits.daily_limit_kobo)}</p>
+                    <p className="type-support mt-1 text-[var(--color-ink-muted)]">Resets at midnight Lagos time</p>
                   </div>
                   <div className="rounded-[12px] bg-[var(--color-surface)] p-3.5 text-[var(--color-ink)]">
-                    <p className="text-[11px] font-semibold text-[var(--color-ink-muted)]">Left today</p>
-                    <p className="mt-1 font-mono text-base sm:text-lg font-bold tabular-nums">
+                    <p className="type-support text-[var(--color-ink-muted)] font-semibold">Left today</p>
+                    <p className="type-text mt-1 tabular-nums">
                       {formatKobo(limits.remaining_kobo ?? limits.daily_limit_kobo)}
                     </p>
-                    <p className="mt-1 font-mono text-[11px] text-[var(--color-ink-muted)]">
+                    <p className="type-support mt-1 text-[var(--color-ink-muted)]">
                       {formatKobo(spentToday)} spent today
                     </p>
                   </div>
@@ -309,7 +309,7 @@ export function Security() {
                   value={dailyNaira}
                   onChange={(e) => setDailyNaira(e.target.value)}
                   placeholder="e.g. 500,000"
-                  className="font-mono"
+                  className=""
                 />
                 <Input
                   label="Confirm with PIN"
@@ -319,7 +319,7 @@ export function Security() {
                   value={limitPin}
                   onChange={(e) => setLimitPin(e.target.value.replace(/\D/g, ''))}
                   placeholder="Security PIN"
-                  className="font-mono"
+                  className=""
                 />
                 <div className="flex gap-2">
                   <Button
@@ -343,12 +343,12 @@ export function Security() {
           {/* Open Banking Consent */}
           <Card className="flex items-center justify-between p-5">
             <div>
-              <h2 className="text-base font-bold text-[var(--color-ink)]">Open Banking consent</h2>
-              <p className="text-xs text-[var(--color-ink-muted)]">Review permissions and revoke connected banks</p>
+              <h2 className="type-section-title text-[var(--color-ink)]">Open Banking consent</h2>
+              <p className="type-support text-[var(--color-ink-muted)]">Review permissions and revoke connected banks</p>
             </div>
             <Link
               to="/banks"
-              className="rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] px-3.5 py-2 text-xs font-semibold text-[var(--color-ink)] hover:border-[var(--color-teal)]"
+              className="type-support rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] px-3.5 py-2 text-[var(--color-ink)] hover:border-[var(--color-teal)] font-semibold"
             >
               Manage
             </Link>
@@ -357,13 +357,13 @@ export function Security() {
           {/* This Device */}
           <Card className="flex items-center justify-between gap-3 p-5">
             <div>
-              <h2 className="text-base font-bold text-[var(--color-ink)]">This device</h2>
-              <p className="text-xs text-[var(--color-ink-muted)]">End your current Apapo workspace session</p>
+              <h2 className="type-section-title text-[var(--color-ink)]">This device</h2>
+              <p className="type-support text-[var(--color-ink-muted)]">End your current Apapo workspace session</p>
             </div>
             <button
               type="button"
               onClick={handleSignOutCurrent}
-              className="shrink-0 rounded-[10px] border border-[var(--color-danger-border)] bg-[var(--color-danger-surface)] px-4 py-2 text-xs font-semibold text-[var(--color-danger)] hover:brightness-95 cursor-pointer"
+              className="type-support shrink-0 rounded-[10px] border border-[var(--color-danger-border)] bg-[var(--color-danger-surface)] px-4 py-2 text-[var(--color-danger)] hover:brightness-95 cursor-pointer font-semibold"
             >
               Sign out of this device
             </button>
@@ -376,28 +376,28 @@ export function Security() {
           <Card className="space-y-3 p-5">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-bold text-[var(--color-ink)]">Active sessions</h2>
-                <p className="text-xs text-[var(--color-ink-muted)]">Devices signed into your account</p>
+                <h2 className="type-section-title text-[var(--color-ink)]">Active sessions</h2>
+                <p className="type-support text-[var(--color-ink-muted)]">Devices signed into your account</p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowLogoutAll(true)}
-                className="rounded-[9px] border border-[var(--color-danger-border)] bg-[var(--color-danger-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-danger)] hover:brightness-95 cursor-pointer"
+                className="type-support rounded-[9px] border border-[var(--color-danger-border)] bg-[var(--color-danger-surface)] px-2.5 py-1.5 text-[var(--color-danger)] hover:brightness-95 cursor-pointer font-semibold"
               >
                 Log out everywhere
               </button>
             </div>
 
             {sessions.length === 0 ? (
-              <div className="rounded-[12px] bg-[var(--color-surface-muted)] p-4 text-center text-xs text-[var(--color-ink-muted)]">
+              <div className="type-support rounded-[12px] bg-[var(--color-surface-muted)] p-4 text-center text-[var(--color-ink-muted)]">
                 No devices listed in this view
               </div>
             ) : (
               <div className="divide-y divide-[var(--color-border-card)]">
                 {sessions.map((s) => (
-                  <div key={s.id} className="flex items-center justify-between py-2.5 text-xs">
+                  <div key={s.id} className="type-support flex items-center justify-between py-2.5">
                     <div>
-                      <p className="font-semibold text-[var(--color-ink)]">{s.device ?? 'Signed-in session'}</p>
+                      <p className="text-[var(--color-ink)] font-semibold">{s.device ?? 'Signed-in session'}</p>
                       <p className="text-[var(--color-ink-muted)]">
                         {s.created_at
                           ? timeAgo(s.created_at)
@@ -417,30 +417,30 @@ export function Security() {
           <div className="rounded-[19px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-[var(--color-ink)]">Audit trail</h2>
-                <p className="text-xs text-[var(--color-ink-muted)]">Immutable record of security and transfer actions</p>
+                <h2 className="type-section-title text-[var(--color-ink)]">Audit trail</h2>
+                <p className="type-support text-[var(--color-ink-muted)]">Immutable record of security and transfer actions</p>
               </div>
-              <span className="rounded-full bg-[var(--color-surface)] px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--color-ink)]">
+              <span className="type-support rounded-full bg-[var(--color-surface)] px-2.5 py-0.5 text-[var(--color-ink)] font-semibold">
                 {auditEntries.length} events
               </span>
             </div>
 
             {auditEntries.length === 0 ? (
-              <div className="rounded-[12px] bg-[var(--color-surface)] p-4 text-center text-xs text-[var(--color-ink-muted)]">
+              <div className="type-support rounded-[12px] bg-[var(--color-surface)] p-4 text-center text-[var(--color-ink-muted)]">
                 No events recorded yet
               </div>
             ) : (
               <div className="space-y-2.5">
                 {auditEntries.slice(0, auditLimit).map((entry, idx) => (
-                  <div key={idx} className="flex gap-3 rounded-[12px] bg-[var(--color-surface)] p-3 text-xs">
+                  <div key={idx} className="type-support flex gap-3 rounded-[12px] bg-[var(--color-surface)] p-3">
                     <span className="mt-1.5 size-2 shrink-0 rounded-full bg-[var(--color-teal)]" />
                     <div className="flex-1 space-y-0.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-[var(--color-ink)]">{getActionLabel(entry.action)}</span>
-                        <span className="text-[11px] text-[var(--color-ink-muted)] shrink-0">{timeAgo(entry.timestamp)}</span>
+                        <span className="text-[var(--color-ink)] font-semibold">{getActionLabel(entry.action)}</span>
+                        <span className="type-support text-[var(--color-ink-muted)] shrink-0">{timeAgo(entry.timestamp)}</span>
                       </div>
-                      <p className="font-mono text-[11px] text-[var(--color-ink-muted)]">Resource: {entry.resource}</p>
-                      {entry.details && <p className="text-[11px] text-[var(--color-ink-muted)]">{entry.details}</p>}
+                      <p className="type-support text-[var(--color-ink-muted)]">Resource: {entry.resource}</p>
+                      {entry.details && <p className="type-support text-[var(--color-ink-muted)]">{entry.details}</p>}
                     </div>
                   </div>
                 ))}
@@ -448,7 +448,7 @@ export function Security() {
             )}
 
             {auditEntries.length > auditLimit && (
-              <Button variant="ghost" block onClick={() => setAuditLimit((n) => n + 10)} className="min-h-9 text-xs">
+              <Button variant="ghost" block onClick={() => setAuditLimit((n) => n + 10)} className="type-support min-h-9">
                 Show older events
               </Button>
             )}
@@ -460,9 +460,9 @@ export function Security() {
               <svg className="size-4 text-[#bdf1db]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 3.5 5 6.5v5.3c0 4.6 3 8.5 7 9.7 4-1.2 7-5.1 7-9.7V6.5l-7-3Z" />
               </svg>
-              <h3 className="text-sm font-bold">Bank access and credentials</h3>
+              <h3 className="type-support">Bank access and credentials</h3>
             </div>
-            <p className="text-xs leading-relaxed text-[#b8d7ce]">
+            <p className="type-support leading-relaxed text-[#b8d7ce]">
               Apapo never stores your online banking passwords or debit card PINs. All authorizations use Open Banking Nigeria tokenized OAuth consent with zero persistence of sensitive secrets.
             </p>
           </div>
@@ -477,8 +477,8 @@ export function Security() {
           className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-4 sm:items-center"
         >
           <div className="w-full max-w-sm space-y-4 rounded-[20px] border border-[var(--color-border-card)] bg-[var(--color-surface)] p-5">
-            <h3 className="text-base font-bold text-[var(--color-ink)]">Sign out of all devices?</h3>
-            <p className="text-xs leading-relaxed text-[var(--color-ink-muted)]">
+            <h3 className="type-text text-[var(--color-ink)]">Sign out of all devices?</h3>
+            <p className="type-support leading-relaxed text-[var(--color-ink-muted)]">
               This will invalidate every active session token. You will need to sign in again with your phone number and security PIN.
             </p>
             <div className="flex gap-2">

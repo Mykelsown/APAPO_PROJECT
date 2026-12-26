@@ -21,13 +21,13 @@ export function ChartsCard({ stats }: { stats: SpendingStats }) {
     <Card className="p-5 sm:p-6 space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[var(--color-border-card)] pb-4">
         <div>
-          <h2 className="text-lg font-bold text-[var(--color-ink)]">Visual spending charts</h2>
-          <p className="text-xs text-[var(--color-ink-muted)]">
+          <h2 className="type-section-title text-[var(--color-ink)]">Visual spending charts</h2>
+          <p className="type-support text-[var(--color-ink-muted)]">
             Interactive charts showing where your money goes and daily velocity
           </p>
         </div>
 
-        <div className="flex flex-wrap rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-surface-muted)] p-1 text-xs font-semibold gap-1 self-start sm:self-auto">
+        <div className="type-support flex flex-wrap rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-surface-muted)] p-1 gap-1 self-start sm:self-auto font-semibold">
           {TABS.map((tab) => (
             <button
               key={tab.id}

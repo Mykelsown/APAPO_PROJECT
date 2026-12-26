@@ -111,10 +111,10 @@ export function Aggregator() {
     return (
       <div className="space-y-6">
         <header>
-          <h1 className="text-[34px] sm:text-[42px] font-bold leading-tight tracking-[-1.68px] text-[var(--color-ink)]">
+          <h1 className="type-page-title leading-tight text-[var(--color-ink)]">
             Analytics
           </h1>
-          <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
+          <p className="type-support mt-1 text-[var(--color-ink-muted)]">
             Cash flow, spending categories, and multi-bank trends across your linked accounts.
           </p>
         </header>
@@ -122,11 +122,11 @@ export function Aggregator() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div className="lg:col-span-7 rounded-[20px] border border-[#25554e] bg-[#042f2e] p-7 text-white flex flex-col justify-between min-h-[280px]">
             <div className="space-y-3">
-              <span className="inline-flex rounded-[18px] bg-[#174943] px-3 py-1 text-[10px] font-bold uppercase tracking-[1.2px] text-[#bdf1db]">
+              <span className="type-support inline-flex rounded-[18px] bg-[#174943] px-3 py-1 text-[#bdf1db]">
                 ANALYTICS
               </span>
-              <h2 className="text-3xl font-bold leading-tight">No spending data yet</h2>
-              <p className="max-w-md text-sm text-[#b8d7ce]">
+              <h2 className="type-main-figure leading-tight">No spending data yet</h2>
+              <p className="type-support max-w-md text-[#b8d7ce]">
                 Link a bank account to unlock multi-bank cash flow, category breakdowns, and spending insights.
               </p>
             </div>
@@ -140,7 +140,7 @@ export function Aggregator() {
           </div>
 
           <div className="lg:col-span-5 rounded-[20px] border border-[var(--color-border-card)] bg-[var(--color-surface)] p-6 space-y-4">
-            <h2 className="text-lg font-bold text-[var(--color-ink)]">What appears with activity</h2>
+            <h2 className="type-section-title text-[var(--color-ink)]">What appears with activity</h2>
             <div className="space-y-2.5">
               {[
                 ['01', 'Cash flow KPIs', 'Money in, money out, net saved, and daily burn'],
@@ -148,10 +148,10 @@ export function Aggregator() {
                 ['03', 'Habits Assistant', 'Ask questions about your own transaction ledger'],
               ].map(([num, title, desc]) => (
                 <div key={num} className="flex items-start gap-3 rounded-[12px] bg-[var(--color-surface-subtle)] p-3.5">
-                  <span className="font-mono text-xs font-bold text-[var(--color-teal)]">{num}</span>
+                  <span className="type-support text-[var(--color-teal)]">{num}</span>
                   <div>
-                    <p className="text-sm font-bold text-[var(--color-ink)]">{title}</p>
-                    <p className="text-xs text-[var(--color-ink-muted)]">{desc}</p>
+                    <p className="type-support text-[var(--color-ink)]">{title}</p>
+                    <p className="type-support text-[var(--color-ink-muted)]">{desc}</p>
                   </div>
                 </div>
               ))}
@@ -161,10 +161,10 @@ export function Aggregator() {
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-[18px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-5">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[1.2px] text-[var(--color-teal)]">REPORTING STATUS</p>
-            <p className="mt-1 text-base font-bold text-[var(--color-ink)]">No transactions to analyze</p>
+            <p className="type-support text-[var(--color-teal)]">Reporting status</p>
+            <p className="type-text mt-1 text-[var(--color-ink)]">No transactions to analyze</p>
           </div>
-          <span className="w-fit rounded-full border border-[var(--color-border-card)] bg-[var(--color-surface)] px-3 py-1 font-mono text-xs font-semibold text-[var(--color-ink-muted)]">
+          <span className="type-support w-fit rounded-full border border-[var(--color-border-card)] bg-[var(--color-surface)] px-3 py-1 text-[var(--color-ink-muted)] font-semibold">
             0 transactions
           </span>
         </div>
@@ -175,7 +175,7 @@ export function Aggregator() {
   return (
     <div className="space-y-6">
       <AggregatorHeader timeRange={timeRange} onChange={setTimeRange} onExportCSV={handleExportStatementCSV} />
-      <KpiCards stats={stats} />
+      <KpiCards stats={stats} timeRange={timeRange} />
       <ChartsCard stats={stats} />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -188,16 +188,16 @@ export function Aggregator() {
           <Card className="p-5 space-y-3">
             <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-2.5">
               <div>
-                <h3 className="text-base font-bold text-[var(--color-ink)]">Transaction ledger</h3>
-                <p className="text-xs text-[var(--color-ink-muted)]">Tap a category badge to override merchant rules</p>
+                <h3 className="type-text text-[var(--color-ink)]">Transaction ledger</h3>
+                <p className="type-support text-[var(--color-ink-muted)]">Tap a category badge to override merchant rules</p>
               </div>
-              <span className="font-mono text-xs font-semibold text-[var(--color-ink-muted)]">
+              <span className="type-support text-[var(--color-ink-muted)] font-semibold">
                 {(feed ?? []).length} entries
               </span>
             </div>
 
             {(feed ?? []).length === 0 ? (
-              <p className="text-xs text-[var(--color-ink-muted)]">No transactions recorded yet.</p>
+              <p className="type-support text-[var(--color-ink-muted)]">No transactions recorded yet.</p>
             ) : (
               <div className="space-y-2 max-h-[300px] overflow-y-auto pr-1">
                 {(feed ?? []).slice(0, 15).map((row, idx) => {
@@ -205,11 +205,11 @@ export function Aggregator() {
                   return (
                     <div
                       key={row.id ?? idx}
-                      className="flex items-center justify-between gap-3 rounded-[10px] bg-[var(--color-surface-subtle)] px-3.5 py-2.5 text-xs"
+                      className="type-support flex items-center justify-between gap-3 rounded-[10px] bg-[var(--color-surface-subtle)] px-3.5 py-2.5"
                     >
                       <div className="min-w-0">
-                        <p className="truncate font-bold text-[var(--color-ink)]">{row.counterparty || row.category}</p>
-                        <p className="text-[11px] text-[var(--color-ink-muted)]">
+                        <p className="truncate text-[var(--color-ink)] font-semibold">{row.counterparty || row.category}</p>
+                        <p className="type-support text-[var(--color-ink-muted)]">
                           {row.bank_name}
                           {row.created_at ? ` · ${timeAgo(row.created_at)}` : ''}
                         </p>
@@ -218,12 +218,12 @@ export function Aggregator() {
                         <button
                           type="button"
                           onClick={() => setEditingRow(row)}
-                          className="rounded-full border border-[var(--color-border-card)] bg-[var(--color-surface)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--color-teal)] hover:border-[var(--color-teal)] cursor-pointer"
+                          className="type-support rounded-full border border-[var(--color-border-card)] bg-[var(--color-surface)] px-2.5 py-0.5 text-[var(--color-teal)] hover:border-[var(--color-teal)] cursor-pointer font-semibold"
                         >
                           {row.category}
                         </button>
                         <span
-                          className={`font-mono font-bold tabular-nums ${
+                          className={`type-support tabular-nums font-semibold ${
                             isIn ? 'text-[var(--color-teal)]' : 'text-[var(--color-ink)]'
                           }`}
                         >
@@ -239,10 +239,10 @@ export function Aggregator() {
           </Card>
 
           {stats.highestExpense && (
-            <div className="rounded-[18px] border border-[var(--color-map-inset-border)] bg-[var(--color-mint-soft)] p-4 text-xs text-[var(--color-ink)]">
-              <p className="text-[10px] font-bold uppercase tracking-[1.1px] text-[var(--color-teal)]">TOP OUTFLOW INSIGHT</p>
+            <div className="type-support rounded-[18px] border border-[var(--color-map-inset-border)] bg-[var(--color-mint-soft)] p-4 text-[var(--color-ink)]">
+              <p className="type-support text-[var(--color-teal)]">Top outflow insight</p>
               <p className="mt-1 font-semibold">
-                Highest single expense: <span className="font-mono font-bold">{formatKobo(stats.highestExpense.amountKobo, hideBalance)}</span> to{' '}
+                Highest single expense: <span className="font-semibold tabular-nums">{formatKobo(stats.highestExpense.amountKobo, hideBalance)}</span> to{' '}
                 {stats.highestExpense.counterparty} via {stats.highestExpense.bankName}.
               </p>
             </div>

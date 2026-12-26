@@ -32,10 +32,10 @@ export function RecentActivityCard({ transactions, onOpenShield, onEditCategory 
     >
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h2 className="text-[17px] font-bold text-white">Recent activity</h2>
-          <p className="text-xs text-[#b8d7ce]">Tap any row for receipt or category override</p>
+          <h2 className="type-section-title text-white">Recent activity</h2>
+          <p className="type-support text-[#b8d7ce]">Tap any row for receipt or category override</p>
         </div>
-        <span className="rounded-full border border-[#36615a] bg-[#194d47] px-2.5 py-1 text-[11px] font-semibold text-[#d7f0e7]">
+        <span className="type-support rounded-full border border-[#36615a] bg-[#194d47] px-2.5 py-1 text-[#d7f0e7] font-semibold">
           Last 30 days
         </span>
       </div>
@@ -54,7 +54,7 @@ export function RecentActivityCard({ transactions, onOpenShield, onEditCategory 
             type="button"
             onClick={() => setDir(pill.id)}
             className={cx(
-              'rounded-[16px] px-3 py-1 text-xs font-semibold transition-colors cursor-pointer',
+              'type-support rounded-[16px] px-3 py-1 font-medium transition-colors cursor-pointer',
               dir === pill.id ? 'bg-[#bdf1db] text-[#042f2e]' : 'bg-[#174640] text-[#d9f0e7] hover:bg-[#1f5952]',
             )}
           >
@@ -64,7 +64,7 @@ export function RecentActivityCard({ transactions, onOpenShield, onEditCategory 
       </div>
 
       {visible.length === 0 ? (
-        <div className="rounded-[11px] bg-[#174640] p-4 text-center text-xs text-[#d9f0e7]">
+        <div className="type-support rounded-[11px] bg-[#174640] p-4 text-center text-[#d9f0e7]">
           No transactions in this period
         </div>
       ) : (
@@ -83,8 +83,8 @@ export function RecentActivityCard({ transactions, onOpenShield, onEditCategory 
                     onClick={() => setReceiptRow(row)}
                     className="min-w-0 text-left hover:underline cursor-pointer"
                   >
-                    <p className="truncate text-xs font-bold text-white">{row.counterparty || row.category}</p>
-                    <p className="text-[11px] text-[#b8d7ce]">
+                    <p className="type-support truncate text-white font-semibold">{row.counterparty || row.category}</p>
+                    <p className="type-support text-[#b8d7ce]">
                       {row.bank_name}
                       {row.created_at ? ` · ${timeAgo(row.created_at)}` : ''}
                     </p>
@@ -93,7 +93,7 @@ export function RecentActivityCard({ transactions, onOpenShield, onEditCategory 
                   <div className="text-right shrink-0">
                     <p
                       className={cx(
-                        'font-mono text-xs font-bold tabular-nums',
+                        'type-support font-semibold tabular-nums',
                         isIncoming ? 'text-[#bdf1db]' : 'text-white',
                       )}
                     >
@@ -103,7 +103,7 @@ export function RecentActivityCard({ transactions, onOpenShield, onEditCategory 
                     <button
                       type="button"
                       onClick={() => onEditCategory(row)}
-                      className="mt-0.5 rounded bg-[#194d47] px-1.5 py-0.5 text-[10px] font-semibold text-[#d7f0e7] hover:bg-[#23635b] cursor-pointer"
+                      className="type-support mt-0.5 rounded bg-[#194d47] px-1.5 py-0.5 text-[#d7f0e7] hover:bg-[#23635b] cursor-pointer font-semibold"
                       title="Change category"
                     >
                       {row.category}
@@ -115,7 +115,7 @@ export function RecentActivityCard({ transactions, onOpenShield, onEditCategory 
                   <button
                     type="button"
                     onClick={() => onOpenShield(row)}
-                    className="flex w-full items-center justify-between rounded-[8px] bg-[#fae8df] px-2.5 py-1.5 text-[11px] font-semibold text-[#743b2e] hover:brightness-95 cursor-pointer"
+                    className="type-support flex w-full items-center justify-between rounded-[8px] bg-[#fae8df] px-2.5 py-1.5 text-[#743b2e] hover:brightness-95 cursor-pointer font-semibold"
                   >
                     <span>Unverified credit. Potential scam or reversal</span>
                     <span className="underline">Check advice</span>
