@@ -138,7 +138,7 @@ export default function SecurityPrivacyScreen() {
       {/* Daily transfer limits */}
       <Card style={{ gap: 12 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Text style={{ fontFamily: FONTS.bold, fontSize: 16, color: tokens.ink }}>Daily transfer limit</Text>
+          <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>Daily transfer limit</Text>
           {!editingLimits ? (
             <Pressable testID="edit-limits-btn" accessibilityRole="button" onPress={() => setEditingLimits(true)}>
               <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.teal }}>Edit limits</Text>
@@ -148,19 +148,19 @@ export default function SecurityPrivacyScreen() {
 
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>Current daily limit</Text>
-          <Text style={[{ fontFamily: FONTS.monoBold, fontSize: 14, color: tokens.ink }, TABULAR_NUMS]}>
+          <Text style={[{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }, TABULAR_NUMS]}>
             {formatKobo(dailyKobo)}
           </Text>
         </View>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>Spent today</Text>
-          <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 13, color: tokens.ink }, TABULAR_NUMS]}>
+          <Text style={[{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }, TABULAR_NUMS]}>
             {formatKobo(spentToday)}
           </Text>
         </View>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>Remaining today</Text>
-          <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 13, color: tokens.teal }, TABULAR_NUMS]}>
+          <Text style={[{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.teal }, TABULAR_NUMS]}>
             {formatKobo(remaining)}
           </Text>
         </View>
@@ -204,7 +204,7 @@ export default function SecurityPrivacyScreen() {
       {/* Active sessions */}
       <Card style={{ gap: 12 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Text style={{ fontFamily: FONTS.bold, fontSize: 16, color: tokens.ink }}>
+          <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>
             Active sessions ({sessions.length})
           </Text>
         </View>
@@ -225,11 +225,11 @@ export default function SecurityPrivacyScreen() {
               <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }}>
                 {s.current ? 'This device' : s.device || 'Signed-in session'}
               </Text>
-              <Text style={[{ fontFamily: FONTS.monoRegular, fontSize: 11, color: tokens.inkMuted }, TABULAR_NUMS]}>
+              <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }, TABULAR_NUMS]}>
                 {s.id.slice(0, 12)}…
               </Text>
             </View>
-            <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: s.current ? tokens.teal : tokens.inkMuted }}>
+            <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: s.current ? tokens.teal : tokens.inkMuted }}>
               {s.current ? 'Current' : 'Active'}
             </Text>
           </View>
@@ -245,7 +245,7 @@ export default function SecurityPrivacyScreen() {
 
       {/* Audit trail */}
       <Card style={{ gap: 10 }}>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 16, color: tokens.ink }}>Audit trail</Text>
+        <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>Audit trail</Text>
         {audit.length === 0 ? (
           <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>No security events recorded.</Text>
         ) : (
@@ -264,12 +264,12 @@ export default function SecurityPrivacyScreen() {
                   <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink, flex: 1 }}>
                     {a.action.replace(/[._]/g, ' ')}
                   </Text>
-                  <Text style={[{ fontFamily: FONTS.monoRegular, fontSize: 11, color: tokens.inkMuted }, TABULAR_NUMS]}>
+                  <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }, TABULAR_NUMS]}>
                     {timeAgo(a.timestamp)}
                   </Text>
                 </View>
                 {a.details ? (
-                  <Text style={{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkMuted }}>{a.details}</Text>
+                  <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>{a.details}</Text>
                 ) : null}
               </View>
             ))}
@@ -284,7 +284,7 @@ export default function SecurityPrivacyScreen() {
 
       {/* Open Banking notice */}
       <Card subtle style={{ gap: 6 }}>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 14, color: tokens.ink }}>Open Banking & bank credentials</Text>
+        <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }}>Open Banking & bank credentials</Text>
         <Text style={{ fontFamily: FONTS.regular, fontSize: 13, lineHeight: 19, color: tokens.inkMuted }}>
           Apapo never collects or stores your bank login credentials. Manage or revoke consent from Linked Accounts at any time.
         </Text>

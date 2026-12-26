@@ -8,17 +8,17 @@ const SIZE_STYLES = {
   nav: {
     gap: 'gap-[8px]',
     icon: 'size-[30px]',
-    text: 'text-[30px] leading-[36px] tracking-[-1.5px]',
+    text: 'type-main-figure',
   },
   auth: {
     gap: 'gap-[8px]',
     icon: 'size-[30px]',
-    text: 'text-[30px] leading-[36px] tracking-[-1.5px]',
+    text: 'type-main-figure',
   },
   compact: {
     gap: 'gap-[6px]',
     icon: 'size-[22px]',
-    text: 'text-[22px] leading-[26px] tracking-[-1.1px]',
+    text: 'type-section-title',
   },
 } as const
 
@@ -45,10 +45,10 @@ export function ApapoLogo({ tone = 'auto', size = 'nav', subtitle }: ApapoLogoPr
             strokeLinejoin="round"
           />
         </svg>
-        <span className={`font-bold ${styles.text} ${textColor}`}>apapo</span>
+        <span className={`font-semibold ${styles.text} ${textColor}`}>apapo</span>
       </span>
       {subtitle && (
-        <span className={`mt-0.5 text-[8px] font-bold uppercase tracking-[0.8px] leading-[11px] ${subColor}`}>
+        <span className={`type-support mt-0.5 ${subColor}`}>
           {subtitle}
         </span>
       )}

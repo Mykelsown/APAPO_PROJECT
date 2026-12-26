@@ -39,8 +39,8 @@ export class ErrorBoundary extends Component<Props, State> {
               </svg>
             </div>
             <div>
-              <h2 className="text-base font-bold text-[var(--color-ink)]">Something went wrong</h2>
-              <p className="mt-1 text-xs text-[var(--color-ink-muted)]">
+              <h2 className="type-section-title text-[var(--color-ink)]">Something went wrong</h2>
+              <p className="type-support mt-1 text-[var(--color-ink-muted)]">
                 We encountered an unexpected error while rendering this view.
               </p>
             </div>

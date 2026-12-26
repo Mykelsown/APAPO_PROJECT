@@ -59,7 +59,7 @@ export function PinBoxes({
             paddingVertical: 5,
           }}
         >
-          <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: tokens.teal }}>
+          <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.teal }}>
             {useKeypad ? 'Use Keyboard' : 'Use Keypad'}
           </Text>
         </Pressable>
@@ -96,11 +96,11 @@ export function PinBoxes({
           </View>
 
           <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}>
-            <Text style={{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkMuted }}>
+            <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
               Anti-shoulder-surfing keypad (4–6 digits)
             </Text>
             <Pressable accessibilityRole="button" onPress={() => setDigits(shuffleDigits())}>
-              <Text style={{ fontFamily: FONTS.bold, fontSize: 12, color: tokens.teal }}>Shuffle</Text>
+              <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.teal }}>Shuffle</Text>
             </Pressable>
           </View>
 
@@ -122,7 +122,7 @@ export function PinBoxes({
                   justifyContent: 'center',
                 }}
               >
-                <Text style={[{ fontFamily: FONTS.monoBold, fontSize: 17, color: tokens.ink }, TABULAR_NUMS]}>
+                <Text style={[{ fontFamily: FONTS.monoBold, fontSize: 16, color: tokens.ink }, TABULAR_NUMS]}>
                   {d}
                 </Text>
               </Pressable>
@@ -142,7 +142,7 @@ export function PinBoxes({
                 justifyContent: 'center',
               }}
             >
-              <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: tokens.inkMuted }}>Clear</Text>
+              <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.inkMuted }}>Clear</Text>
             </Pressable>
             <Pressable
               testID={`${testIDPrefix}-key-${digits[9]}`}
@@ -159,7 +159,7 @@ export function PinBoxes({
                 justifyContent: 'center',
               }}
             >
-              <Text style={[{ fontFamily: FONTS.monoBold, fontSize: 17, color: tokens.ink }, TABULAR_NUMS]}>
+              <Text style={[{ fontFamily: FONTS.monoBold, fontSize: 16, color: tokens.ink }, TABULAR_NUMS]}>
                 {digits[9]}
               </Text>
             </Pressable>
@@ -179,7 +179,7 @@ export function PinBoxes({
                 justifyContent: 'center',
               }}
             >
-              <Text style={{ fontFamily: FONTS.semibold, fontSize: 15, color: tokens.inkMuted }}>⌫</Text>
+              <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.inkMuted }}>⌫</Text>
             </Pressable>
           </View>
         </View>
@@ -212,7 +212,7 @@ export function PinBoxes({
               Platform.OS === 'web' ? ({ outlineStyle: 'none', outlineWidth: 0 } as unknown as TextStyle) : null,
             ]}
           />
-          <Text style={{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkMuted }}>
+          <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
             Your PIN stays hidden as you type.
           </Text>
         </View>

@@ -3,7 +3,7 @@ import { api } from '../../api/client'
 import { toApiError } from '../../api/errors'
 import type { Account, RecentRecipient, Recipient } from '../../api/types'
 import { FundingMapCard } from '../../components/pay/FundingMapCard'
-import { Button, Card, Input, cx } from '../../components/ui'
+import { Button, Card, Input, RiskBadge, cx } from '../../components/ui'
 import { demoPayees } from '../../lib/demoPayees'
 import { parseNairaToKobo } from '../../lib/money'
 import { useAsync } from '../../lib/useAsync'
@@ -178,18 +178,18 @@ export function AmountStep({ accounts, initialAmount = '', initialRecipient, loa
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               error={amountError}
-              className="font-mono bg-[var(--color-surface-muted)]"
+              className="bg-[var(--color-surface-muted)]"
               hint="Apapo orchestrates across your linked bank balances to fulfill this payment."
             />
 
             <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-bold text-[var(--color-ink-muted)] mr-1">Quick amounts:</span>
+              <span className="type-support text-[var(--color-ink-muted)] mr-1">Quick amounts:</span>
               {presets.map((p) => (
                 <button
                   key={p}
                   type="button"
                   onClick={() => setAmount(p)}
-                  className="rounded-[8px] border border-[var(--color-border-card)] bg-[var(--color-surface-muted)] hover:bg-[var(--color-mint-soft)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--color-ink)] transition-colors cursor-pointer"
+                  className="type-support rounded-[8px] border border-[var(--color-border-card)] bg-[var(--color-surface-muted)] hover:bg-[var(--color-mint-soft)] px-2.5 py-1 text-[var(--color-ink)] transition-colors cursor-pointer font-semibold"
                 >
                   ₦{p}
                 </button>
@@ -198,7 +198,7 @@ export function AmountStep({ accounts, initialAmount = '', initialRecipient, loa
           </div>
 
           <div className="space-y-2">
-            <span className="block text-[13px] font-semibold text-[var(--color-ink)]">Recipient method</span>
+            <span className="type-support block text-[var(--color-ink)] font-semibold">Recipient method</span>
             <div className="grid grid-cols-2 gap-1 rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-surface-muted)] p-1">
               <button
                 type="button"
@@ -207,7 +207,7 @@ export function AmountStep({ accounts, initialAmount = '', initialRecipient, loa
                   setRecentHint(undefined)
                 }}
                 className={cx(
-                  'rounded-[6px] py-2 text-xs font-bold transition-colors cursor-pointer',
+                  'type-support rounded-[6px] py-2 font-semibold transition-colors cursor-pointer',
                   mode === 'bank'
                     ? 'bg-[#042f2e] text-white'
                     : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]',
@@ -222,7 +222,7 @@ export function AmountStep({ accounts, initialAmount = '', initialRecipient, loa
                   setRecentHint(undefined)
                 }}
                 className={cx(
-                  'rounded-[6px] py-2 text-xs font-bold transition-colors cursor-pointer',
+                  'type-support rounded-[6px] py-2 font-semibold transition-colors cursor-pointer',
                   mode === 'phone'
                     ? 'bg-[#042f2e] text-white'
                     : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]',
@@ -236,7 +236,7 @@ export function AmountStep({ accounts, initialAmount = '', initialRecipient, loa
           {mode === 'bank' ? (
             <>
               <div className="space-y-1.5">
-                <label htmlFor="recipient-bank" className="block text-[13px] font-semibold text-[var(--color-ink)]">
+                <label htmlFor="recipient-bank" className="type-support block text-[var(--color-ink)] font-semibold">
                   Recipient bank
                 </label>
                 <select
@@ -244,7 +244,7 @@ export function AmountStep({ accounts, initialAmount = '', initialRecipient, loa
                   value={bankCode}
                   onChange={(e) => setBankCode(e.target.value)}
                   aria-invalid={bankError ? true : undefined}
-                  className="min-h-11 w-full rounded-[10px] border border-[var(--color-border-input)] bg-[var(--color-surface)] px-3 text-sm text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
+                  className="type-support min-h-11 w-full rounded-[10px] border border-[var(--color-border-input)] bg-[var(--color-surface)] px-3 text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
                 >
                   <option value="">{banks.loading && !banks.data ? 'Loading banks' : 'Choose a bank'}</option>
                   {bankOptions.map((b) => (
@@ -254,7 +254,7 @@ export function AmountStep({ accounts, initialAmount = '', initialRecipient, loa
                   ))}
                 </select>
                 {bankError && (
-                  <p role="alert" className="text-xs font-medium text-[var(--color-danger)]">
+                  <p role="alert" className="type-support text-[var(--color-danger)] font-medium">
                     {bankError}
                   </p>
                 )}
@@ -274,14 +274,14 @@ export function AmountStep({ accounts, initialAmount = '', initialRecipient, loa
                 }}
                 error={accountError}
                 hint={recentHint}
-                className="font-mono"
+                className=""
               />
 
               {showDemoPayees && (
                 <div className="rounded-[12px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-3.5 space-y-2">
                   <div className="flex items-center justify-between">
-                    <p className="text-xs font-semibold text-[var(--color-ink)]">Sandbox Beneficiaries</p>
-                    <span className="text-[10px] font-bold text-[var(--color-teal)]">Safe Send Shield Active</span>
+                    <p className="type-support text-[var(--color-ink)] font-semibold">Sandbox Beneficiaries</p>
+                    <span className="type-support text-[var(--color-teal)]">Safe Send Shield Active</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {demoRecipients.map((d) => (
@@ -290,19 +290,14 @@ export function AmountStep({ accounts, initialAmount = '', initialRecipient, loa
                         type="button"
                         onClick={() => pick(d.recipient)}
                         className={cx(
-                          'flex items-center gap-2 rounded-[10px] border px-2.5 py-2 text-xs font-semibold transition-colors cursor-pointer',
+                          'type-support flex items-center gap-2 rounded-[10px] border px-2.5 py-2 font-medium transition-colors cursor-pointer',
                           accountNumber === d.recipient.account_number
                             ? 'border-[var(--color-teal)] bg-[var(--color-mint-soft)] text-[var(--color-ink)]'
                             : 'border-[var(--color-border-card)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-teal)]',
                         )}
                       >
-                        <span
-                          className={cx(
-                            'size-2 shrink-0 rounded-full',
-                            d.tier === 'low' ? 'bg-[#0f766e]' : d.tier === 'high' ? 'bg-[#9f2d36]' : 'bg-[#d97706]',
-                          )}
-                        />
                         <span>{d.label}</span>
+                        <RiskBadge tier={d.tier} />
                       </button>
                     ))}
                   </div>
@@ -325,25 +320,29 @@ export function AmountStep({ accounts, initialAmount = '', initialRecipient, loa
                   setRecentHint(undefined)
                 }}
                 error={phoneError}
-                className="font-mono"
+                className=""
                 hint={recentHint ?? 'Transfer instantly to any registered Apapo user.'}
               />
 
               {lookupLoading && (
-                <p className="text-xs text-[var(--color-ink-muted)]">Checking Apapo phone directory...</p>
+                <p className="type-support text-[var(--color-ink-muted)]">Checking Apapo phone directory...</p>
               )}
 
               {lookupResult && (
-                <div className="flex items-center gap-2 rounded-[10px] border border-[var(--color-map-inset-border)] bg-[var(--color-mint-soft)] px-3.5 py-2.5 text-xs">
-                  <span className="size-2 rounded-full bg-[var(--color-teal)]" />
+                <div className="type-support flex items-center gap-2 rounded-[10px] border border-[var(--color-map-inset-border)] bg-[var(--color-mint-soft)] px-3.5 py-2.5">
                   <span className="text-[var(--color-ink-muted)]">Apapo Recipient:</span>
-                  <span className="font-bold text-[var(--color-ink)]">{lookupResult.display_name}</span>
-                  <span className="ml-auto text-[10px] font-bold text-[var(--color-teal)]">Verified User</span>
+                  <span className="text-[var(--color-ink)] font-semibold">{lookupResult.display_name}</span>
+                  <span className="type-support ml-auto inline-flex items-center gap-1 text-[var(--color-teal)] font-medium">
+                    <svg className="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                    </svg>
+                    Verified User
+                  </span>
                 </div>
               )}
 
               {lookupError && (
-                <div role="alert" className="rounded-[10px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-xs text-[var(--color-peach-ink)]">
+                <div role="alert" className="type-support rounded-[10px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-[var(--color-peach-ink)]">
                   {lookupError}
                 </div>
               )}
@@ -352,27 +351,43 @@ export function AmountStep({ accounts, initialAmount = '', initialRecipient, loa
 
           {recentList.length > 0 && (
             <div className="rounded-[12px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-3.5 space-y-2">
-              <p className="text-xs font-semibold text-[var(--color-ink)]">Recent Recipients</p>
+              <p className="type-support text-[var(--color-ink)] font-semibold">Recent Recipients</p>
               <div className="flex flex-wrap gap-2">
-                {recentList.map((r, i) => (
-                  <button
-                    key={`${r.recipient_type}-${r.apapo_phone ?? r.account_number ?? i}`}
-                    type="button"
-                    onClick={() => pickRecent(r)}
-                    className="flex items-center gap-2 rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:border-[var(--color-teal)] cursor-pointer"
-                  >
-                    <span className="size-2 shrink-0 rounded-full bg-[var(--color-teal)]" />
-                    <span>{r.masked_display_name ?? r.account_name ?? r.apapo_phone ?? r.account_number}</span>
-                    <span className="text-[10px] text-[var(--color-ink-muted)] uppercase">{r.recipient_type}</span>
-                  </button>
-                ))}
+                {recentList.map((r, i) => {
+                  const name = r.masked_display_name ?? r.account_name ?? r.apapo_phone ?? r.account_number ?? '?'
+                  const initials = name
+                    .replace(/[^a-zA-Z0-9\s]/g, '')
+                    .trim()
+                    .split(/\s+/)
+                    .slice(0, 2)
+                    .map((w) => w[0])
+                    .join('')
+                    .toUpperCase() || '?'
+                  return (
+                    <button
+                      key={`${r.recipient_type}-${r.apapo_phone ?? r.account_number ?? i}`}
+                      type="button"
+                      onClick={() => pickRecent(r)}
+                      className="type-support flex items-center gap-2 rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-2.5 py-1.5 text-[var(--color-ink)] hover:border-[var(--color-teal)] cursor-pointer font-semibold"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-mint-soft)] text-[var(--color-teal)] font-semibold"
+                      >
+                        {initials}
+                      </span>
+                      <span>{name}</span>
+                      <span className="type-support text-[var(--color-ink-muted)] font-normal">{r.recipient_type}</span>
+                    </button>
+                  )
+                })}
               </div>
             </div>
           )}
 
           {error && (
-            <div role="alert" className="rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-xs text-[var(--color-peach-ink)]">
-              <p className="font-bold">Payment Preview Notice</p>
+            <div role="alert" className="type-support rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-[var(--color-peach-ink)]">
+              <p className="font-semibold">Payment Preview Notice</p>
               <p className="mt-0.5">{error}</p>
             </div>
           )}
@@ -381,14 +396,6 @@ export function AmountStep({ accounts, initialAmount = '', initialRecipient, loa
             Calculate Split-Pay plan →
           </Button>
         </Card>
-
-        <div className="flex items-center justify-between rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] px-[14px] py-[10px] text-xs">
-          <div className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-[var(--color-teal)]" />
-            <span className="font-semibold text-[var(--color-ink)]">NIP clearing status</span>
-          </div>
-          <span className="font-semibold text-[var(--color-teal)]">All gateways operational · avg 420ms</span>
-        </div>
       </form>
 
       {/* Right Context Column */}
@@ -396,8 +403,8 @@ export function AmountStep({ accounts, initialAmount = '', initialRecipient, loa
         <FundingMapCard accounts={accounts} mode="preview" />
 
         <div className="rounded-[19px] border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] px-5 py-[18px] space-y-1.5">
-          <h3 className="text-sm font-bold text-[var(--color-ink)]">If a step fails</h3>
-          <p className="text-xs leading-relaxed text-[var(--color-ink-muted)]">
+          <h3 className="type-support text-[var(--color-ink)]">If a step fails</h3>
+          <p className="type-support leading-relaxed text-[var(--color-ink-muted)]">
             Apapo reverses earlier debits. If a reversal is delayed, Apapo holds the funds and retries the reversal.
           </p>
         </div>

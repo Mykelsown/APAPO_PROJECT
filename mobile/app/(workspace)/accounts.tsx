@@ -153,10 +153,10 @@ export default function LinkedAccountsScreen() {
       ) : null}
 
       <PineCard style={{ gap: 12 }}>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 10, letterSpacing: 1.1, color: tokens.mint }}>
+        <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.mint }}>
           YOUR CONNECTIONS
         </Text>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 28, lineHeight: 33, color: '#ffffff' }}>
+        <Text style={{ fontFamily: FONTS.display, fontSize: 28, lineHeight: 33, color: '#ffffff' }}>
           {accounts.length} linked {accounts.length === 1 ? 'account' : 'accounts'}
         </Text>
         <Text style={{ fontFamily: FONTS.regular, fontSize: 14, lineHeight: 20, color: tokens.inkOnDarkMuted }}>
@@ -179,8 +179,8 @@ export default function LinkedAccountsScreen() {
           <Card key={acct.account_id} style={{ gap: 12 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
               <View style={{ flex: 1, gap: 3 }}>
-                <Text style={{ fontFamily: FONTS.bold, fontSize: 16, color: tokens.ink }}>{acct.bank_name}</Text>
-                <Text style={[{ fontFamily: FONTS.monoRegular, fontSize: 13, color: tokens.inkMuted }, TABULAR_NUMS]}>
+                <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>{acct.bank_name}</Text>
+                <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }, TABULAR_NUMS]}>
                   Account {acct.masked_number}
                 </Text>
                 <Text
@@ -194,7 +194,7 @@ export default function LinkedAccountsScreen() {
                   {expired ? 'Consent expired' : 'Consent active'}
                 </Text>
               </View>
-              <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 16, color: tokens.ink }, TABULAR_NUMS]}>
+              <Text style={[{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }, TABULAR_NUMS]}>
                 {formatKobo(acct.balance_kobo, hideBalance)}
               </Text>
             </View>
@@ -209,7 +209,7 @@ export default function LinkedAccountsScreen() {
                     paddingVertical: 5,
                   }}
                 >
-                  <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: tokens.teal }}>
+                  <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.teal }}>
                     Primary receiving
                   </Text>
                 </View>
@@ -220,7 +220,7 @@ export default function LinkedAccountsScreen() {
                   disabled={settingPrimaryId === acct.account_id}
                   onPress={() => void handleSetPrimary(acct)}
                 >
-                  <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: tokens.teal }}>
+                  <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.teal }}>
                     {settingPrimaryId === acct.account_id ? 'Updating…' : 'Set as receiving'}
                   </Text>
                 </Pressable>
@@ -232,7 +232,7 @@ export default function LinkedAccountsScreen() {
                 onPress={() => setRevokingAcct(acct)}
                 style={{ paddingHorizontal: 8, paddingVertical: 4 }}
               >
-                <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: tokens.danger }}>Revoke</Text>
+                <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.danger }}>Revoke</Text>
               </Pressable>
             </View>
           </Card>
@@ -254,10 +254,15 @@ export default function LinkedAccountsScreen() {
         <Card key={r.bank_name} style={{ gap: 8 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
             <View>
-              <Text style={{ fontFamily: FONTS.bold, fontSize: 15, color: tokens.ink }}>{r.bank_name}</Text>
-              <Text style={[{ fontFamily: FONTS.monoRegular, fontSize: 12, color: tokens.inkMuted }, TABULAR_NUMS]}>
-                Account {r.masked_number} · Consent revoked
-              </Text>
+              <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>{r.bank_name}</Text>
+              <View style={{ gap: 2 }}>
+                <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }, TABULAR_NUMS]}>
+                  Account {r.masked_number}
+                </Text>
+                <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
+                  Consent revoked
+                </Text>
+              </View>
             </View>
             <Pressable
               accessibilityRole="button"
@@ -273,7 +278,7 @@ export default function LinkedAccountsScreen() {
       ))}
 
       <Card subtle style={{ gap: 4 }}>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 14, color: tokens.ink }}>You control bank access</Text>
+        <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }}>You control bank access</Text>
         <Text style={{ fontFamily: FONTS.regular, fontSize: 13, lineHeight: 19, color: tokens.inkMuted }}>
           You can review or revoke Open Banking consent at any time.
         </Text>

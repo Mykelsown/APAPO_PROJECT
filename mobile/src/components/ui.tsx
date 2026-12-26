@@ -22,11 +22,11 @@ export function Eyebrow({ children }: { children: string }) {
   return (
     <Text
       style={{
-        fontFamily: FONTS.bold,
-        fontSize: 11,
+        fontFamily: FONTS.semibold,
+        fontSize: 13,
         lineHeight: 16,
-        letterSpacing: 1.1,
-        textTransform: 'uppercase',
+
+
         color: tokens.teal,
       }}
     >
@@ -41,7 +41,7 @@ export function PageTitle({ title, subtitle }: { title: string; subtitle?: strin
     <View style={{ gap: 6 }}>
       <Text
         style={{
-          fontFamily: FONTS.bold,
+          fontFamily: FONTS.semibold,
           fontSize: 32,
           lineHeight: 36,
           letterSpacing: -1.2,
@@ -200,7 +200,7 @@ export function AppButton({
       <Text
         style={{
           fontFamily: FONTS.semibold,
-          fontSize: 15,
+          fontSize: 16,
           lineHeight: 22,
           color: textColor,
           textAlign: 'center',
@@ -269,7 +269,7 @@ export function FieldInput({
         {prefix ? (
           <Text
             style={{
-              fontFamily: FONTS.monoMedium,
+              fontFamily: FONTS.semibold,
               fontSize: 14,
               lineHeight: 20,
               color: tokens.ink,
@@ -298,7 +298,7 @@ export function FieldInput({
             {
               flex: 1,
               fontFamily: mono ? FONTS.monoMedium : FONTS.regular,
-              fontSize: 15,
+              fontSize: 16,
               lineHeight: 22,
               color: tokens.ink,
               padding: 0,
@@ -309,7 +309,7 @@ export function FieldInput({
         />
       </View>
       {hint ? (
-        <Text style={{ fontFamily: FONTS.regular, fontSize: 12, lineHeight: 18, color: tokens.inkMuted }}>
+        <Text style={{ fontFamily: FONTS.regular, fontSize: 13, lineHeight: 18, color: tokens.inkMuted }}>
           {hint}
         </Text>
       ) : null}
@@ -354,7 +354,7 @@ export function AlertBanner({
         gap: 6,
       }}
     >
-      <Text style={{ fontFamily: FONTS.bold, fontSize: 14, lineHeight: 20, color: titleColor }}>{title}</Text>
+      <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, lineHeight: 20, color: titleColor }}>{title}</Text>
       {body ? (
         <Text style={{ fontFamily: FONTS.regular, fontSize: 13, lineHeight: 19, color: bodyColor }}>{body}</Text>
       ) : null}
@@ -390,7 +390,7 @@ export function ModalSheet({
           ]}
         >
           <View style={[modalStyles.header, { borderBottomColor: tokens.borderCard }]}>
-            <Text style={{ fontFamily: FONTS.bold, fontSize: 17, color: tokens.ink, flex: 1 }}>{title}</Text>
+            <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink, flex: 1 }}>{title}</Text>
             <Pressable
               accessibilityRole="button"
               onPress={onClose}

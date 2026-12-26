@@ -126,20 +126,20 @@ function ScamShieldBody({
             </svg>
           </div>
           <div>
-            <h2 id="shield-title" className="text-lg font-bold text-[var(--color-ink)]">
+            <h2 id="shield-title" className="type-section-title text-[var(--color-ink)]">
               Wrong-Transfer Scam Shield
             </h2>
-            <p className="text-xs font-medium text-[var(--color-ink-muted)]">Safe Send protection active</p>
+            <p className="type-support text-[var(--color-ink-muted)] font-medium">Safe Send protection active</p>
           </div>
         </div>
 
         {amountKobo !== undefined && (
-          <div className="mt-4 rounded-xl border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-sm text-[var(--color-peach-ink)]">
+          <div className="type-support mt-4 rounded-xl border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-[var(--color-peach-ink)]">
             <p className="font-medium">
               Flagged credit: {formatKobo(amountKobo)}
               {counterparty ? ` from ${counterparty}` : ''}
             </p>
-            <p className="mt-0.5 text-xs opacity-90">
+            <p className="type-support mt-0.5 opacity-90">
               This incoming transfer is not yet confirmed by the sending bank.
             </p>
           </div>
@@ -147,14 +147,14 @@ function ScamShieldBody({
 
         {!reporting ? (
           <div className="mt-4 space-y-4">
-            <p className="text-sm text-[var(--color-ink-muted)]">
+            <p className="type-support text-[var(--color-ink-muted)]">
               If someone contacted you claiming they sent money by mistake and asked you to transfer it back, please
               pause. This is a common scam tactic.
             </p>
 
-            <div className="space-y-3 rounded-xl border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-3.5 text-sm">
+            <div className="type-support space-y-3 rounded-xl border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-3.5">
               <div className="flex gap-3">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-mint-soft)] text-xs font-bold text-[var(--color-ink)]">
+                <span className="type-support flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-mint-soft)] text-[var(--color-ink)]">
                   1
                 </span>
                 <p className="text-[var(--color-ink)]">
@@ -164,7 +164,7 @@ function ScamShieldBody({
               </div>
 
               <div className="flex gap-3">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-mint-soft)] text-xs font-bold text-[var(--color-ink)]">
+                <span className="type-support flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-mint-soft)] text-[var(--color-ink)]">
                   2
                 </span>
                 <p className="text-[var(--color-ink)]">
@@ -174,7 +174,7 @@ function ScamShieldBody({
               </div>
 
               <div className="flex gap-3">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-mint-soft)] text-xs font-bold text-[var(--color-ink)]">
+                <span className="type-support flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-mint-soft)] text-[var(--color-ink)]">
                   3
                 </span>
                 <p className="text-[var(--color-ink)]">
@@ -214,7 +214,7 @@ function ScamShieldBody({
                   block
                   disabled={secondsLeft > 0}
                   onClick={onContinueAnyway}
-                  className="text-xs font-semibold text-[var(--color-ink-muted)]"
+                  className="type-support text-[var(--color-ink-muted)] font-semibold"
                 >
                   {secondsLeft > 0 ? `I understand the risk (wait ${secondsLeft}s)` : 'I still want to continue'}
                 </Button>
@@ -223,7 +223,7 @@ function ScamShieldBody({
           </div>
         ) : (
           <div className="mt-4 space-y-3">
-            <p className="text-sm font-medium text-[var(--color-ink-muted)]">
+            <p className="type-support text-[var(--color-ink-muted)] font-medium">
               Help protect other users. Enter the 10-digit account number of the person requesting a return transfer.
             </p>
 
@@ -240,15 +240,15 @@ function ScamShieldBody({
                 maxLength={10}
                 autoComplete="off"
                 error={accountError}
-                className="font-mono"
+                className=""
               />
 
-              <label className="block text-[13px] font-semibold text-[var(--color-ink)]">
+              <label className="type-support block text-[var(--color-ink)] font-semibold">
                 <span>Bank</span>
                 <select
                   value={reportBank}
                   onChange={(e) => setReportBank(e.target.value)}
-                  className="mt-1.5 min-h-11 block w-full rounded-[10px] border border-[var(--color-border-input)] bg-[var(--color-surface)] px-3 text-sm text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
+                  className="type-support mt-1.5 min-h-11 block w-full rounded-[10px] border border-[var(--color-border-input)] bg-[var(--color-surface)] px-3 text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
                 >
                   <option value="access">Access Bank</option>
                   <option value="gtbank">GTBank</option>

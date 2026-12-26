@@ -99,8 +99,8 @@ export default function VerifyPhoneScreen() {
       <View style={{ gap: 7 }}>
         <Text
           style={{
-            fontFamily: FONTS.bold,
-            fontSize: 34,
+            fontFamily: FONTS.semibold,
+            fontSize: 32,
             lineHeight: 39,
             letterSpacing: -1.15,
             color: tokens.ink,
@@ -108,7 +108,7 @@ export default function VerifyPhoneScreen() {
         >
           Check your phone
         </Text>
-        <Text style={{ fontFamily: FONTS.regular, fontSize: 15, lineHeight: 23, color: tokens.inkMuted }}>
+        <Text style={{ fontFamily: FONTS.regular, fontSize: 16, lineHeight: 23, color: tokens.inkMuted }}>
           Enter the one-time code sent to {maskPhoneDisplay(onboarding.phone)}.
         </Text>
       </View>
@@ -139,7 +139,7 @@ export default function VerifyPhoneScreen() {
         />
       ) : null}
 
-      <Text style={{ fontFamily: FONTS.regular, fontSize: 12, lineHeight: 18, color: tokens.inkMuted }}>
+      <Text style={{ fontFamily: FONTS.regular, fontSize: 13, lineHeight: 18, color: tokens.inkMuted }}>
         The code expires 5 minutes after it’s sent.
       </Text>
 

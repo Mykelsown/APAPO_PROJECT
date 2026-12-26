@@ -4,10 +4,8 @@ import {
   waitForPaymentSettle,
 } from '../../src/helpers/api-client';
 import {
-  DEMO_USER_1,
   DEMO_USER_2,
   RECIPIENTS,
-  loginUser,
   onboardFreshUser,
 } from '../../src/helpers/fixtures';
 import { assertIntegerKobo } from '../../src/helpers/assertions';
@@ -117,7 +115,8 @@ describe('Tier 1 API — Split-Pay, P2P, Payments History & Safe Send', () => {
   });
 
   it('supports standalone Safe Send risk check, Scam Shield alert & dismiss, and scam reporting', async () => {
-    const demoClient = await loginUser(DEMO_USER_1.phone, DEMO_USER_1.pin);
+    const demoUser = await onboardFreshUser({ linkBanks: ['apex'], setPrimaryReceiving: true });
+    const demoClient = demoUser.client;
 
     // Standalone risk check
     const riskRes = await demoClient.post<{ tier: string; reasons: string[]; flags: string[] }>(
@@ -130,13 +129,34 @@ describe('Tier 1 API — Split-Pay, P2P, Payments History & Safe Send', () => {
     expect(riskRes.status).toBe(200);
     expect(riskRes.body.tier).toBe('high');
 
-    // Seeded demo user has an unverified N80,000 credit on acc_apex_1
+    // Simulate an unverified ₦80,000 credit on the fresh user's Apex account so Scam Shield triggers on any server
+    const acctsRes = await demoClient.get<{ accounts: Array<{ id: string }> }>('/api/accounts');
+    expect(acctsRes.status).toBe(200);
+    const simRes = await demoClient.post('/api/demo/simulate-credit', {
+      account_id: acctsRes.body.accounts[0].id,
+      amount_kobo: 8_000_000,
+      sender_name: 'Chuka Ventures',
+      verified: false,
+    });
+    expect(simRes.status).toBe(201);
+
     const shieldRes = await demoClient.get<{
       alert: { credit_id: string; amount_kobo: number; message: string } | null;
     }>('/api/shield/check?amount_kobo=7800000');
     expect(shieldRes.status).toBe(200);
     expect(shieldRes.body.alert).not.toBeNull();
     expect(shieldRes.body.alert?.credit_id).toBeTruthy();
+
+    const dismissRes = await demoClient.post('/api/shield/dismiss', {
+      credit_id: shieldRes.body.alert!.credit_id,
+    });
+    expect(dismissRes.status).toBe(200);
+
+    const afterDismiss = await demoClient.get<{ alert: unknown | null }>(
+      '/api/shield/check?amount_kobo=7800000',
+    );
+    expect(afterDismiss.status).toBe(200);
+    expect(afterDismiss.body.alert).toBeNull();
 
     // Fresh user can report a suspicious recipient without mutating seeded demo user's shield
     const reporter = await onboardFreshUser({ linkBanks: ['apex'] });

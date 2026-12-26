@@ -32,7 +32,7 @@ export function ApapoLogo({ variant = 'onLight', size = 'workspace' }: ApapoLogo
       </Svg>
       <Text
         style={{
-          fontFamily: FONTS.bold,
+          fontFamily: FONTS.semibold,
           fontSize,
           lineHeight,
           letterSpacing,

@@ -77,23 +77,23 @@ export function PreviewStep({ accounts, preview, shieldAlert, recipient, onBack,
       <div className="lg:col-span-7 space-y-4">
         <Card className="space-y-4 p-5 sm:p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-[var(--color-ink)]">Review split</h2>
+            <h2 className="type-section-title text-[var(--color-ink)]">Review split</h2>
             <RiskBadge tier={preview.risk_tier} />
           </div>
 
           {/* Recipient Summary */}
           <div className="rounded-[11px] bg-[var(--color-surface-muted)] p-3.5 flex items-center justify-between gap-2">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[1.1px] text-[var(--color-ink-muted)]">Recipient</p>
-              <p className="text-sm font-bold text-[var(--color-ink)]">{recipient}</p>
+              <p className="type-support text-[var(--color-ink-muted)]">Recipient</p>
+              <p className="type-support text-[var(--color-ink)]">{recipient}</p>
             </div>
-            <p className="font-mono text-xl font-bold tabular-nums text-[var(--color-ink)]">
+            <p className="type-section-title tabular-nums text-[var(--color-ink)]">
               {formatKobo(preview.total_amount_kobo)}
             </p>
           </div>
 
           {preview.reasons && preview.reasons.length > 0 && (
-            <ul className="list-disc space-y-0.5 pl-5 text-xs text-[var(--color-ink-muted)]">
+            <ul className="type-support list-disc space-y-0.5 pl-5 text-[var(--color-ink-muted)]">
               {preview.reasons.map((r) => (
                 <li key={r}>{r}</li>
               ))}
@@ -101,8 +101,8 @@ export function PreviewStep({ accounts, preview, shieldAlert, recipient, onBack,
           )}
 
           {unknown && (
-            <div className="rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-xs text-[var(--color-peach-ink)]">
-              <p className="font-bold">Unverified beneficiary</p>
+            <div className="type-support rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-[var(--color-peach-ink)]">
+              <p className="font-semibold">Unverified beneficiary</p>
               <p className="mt-0.5">
                 This account has not established a transaction history on the Apapo network. Ensure you recognize this recipient before paying.
               </p>
@@ -112,13 +112,13 @@ export function PreviewStep({ accounts, preview, shieldAlert, recipient, onBack,
           {high && (
             <div
               role="alert"
-              className="space-y-2 rounded-[12px] border border-[#bd6655] bg-[var(--color-peach-surface)] p-3.5 text-sm text-[var(--color-peach-ink)]"
+              className="type-support space-y-2 rounded-[12px] border border-[#bd6655] bg-[var(--color-peach-surface)] p-3.5 text-[var(--color-peach-ink)]"
             >
-              <p className="font-bold">High Risk Recipient Detected</p>
-              <p className="text-xs">
+              <p className="font-semibold">High Risk Recipient Detected</p>
+              <p className="type-support">
                 This account has been flagged by multiple users for fraudulent behavior. Apapo strongly advises cancelling this payment.
               </p>
-              <label className="flex items-start gap-2.5 pt-1 text-xs font-semibold cursor-pointer">
+              <label className="type-support flex items-start gap-2.5 pt-1 cursor-pointer font-semibold">
                 <input
                   type="checkbox"
                   checked={ackRisk}
@@ -133,15 +133,15 @@ export function PreviewStep({ accounts, preview, shieldAlert, recipient, onBack,
           {(preview.shield_warning || Boolean(shieldAlert)) && (
             <div
               role="alert"
-              className="flex items-center justify-between gap-2 rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-sm text-[var(--color-peach-ink)]"
+              className="type-support flex items-center justify-between gap-2 rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-[var(--color-peach-ink)]"
             >
               <div>
-                <p className="font-bold">{shieldAlert?.title ?? 'Wrong-transfer alert'}</p>
-                <p className="text-xs">
+                <p className="font-semibold">{shieldAlert?.title ?? 'Wrong-transfer alert'}</p>
+                <p className="type-support">
                   {shieldAlert?.message ?? 'Matches a recent unverified deposit. Check before returning funds.'}
                 </p>
               </div>
-              <Button variant="secondary" onClick={() => setShowShield(true)} className="shrink-0 min-h-9 text-xs">
+              <Button variant="secondary" onClick={() => setShowShield(true)} className="type-support shrink-0 min-h-9">
                 Review alert
               </Button>
             </div>
@@ -150,11 +150,11 @@ export function PreviewStep({ accounts, preview, shieldAlert, recipient, onBack,
           {preview.duplicate_warning && (
             <div
               role="alert"
-              className="space-y-1.5 rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-sm text-[var(--color-peach-ink)]"
+              className="type-support space-y-1.5 rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-[var(--color-peach-ink)]"
             >
-              <p className="font-bold">Possible duplicate transfer</p>
-              <p className="text-xs">You sent this exact amount to this recipient within the last 10 minutes.</p>
-              <label className="flex items-start gap-2.5 pt-1 text-xs font-semibold cursor-pointer">
+              <p className="font-semibold">Possible duplicate transfer</p>
+              <p className="type-support">You sent this exact amount to this recipient within the last 10 minutes.</p>
+              <label className="type-support flex items-start gap-2.5 pt-1 cursor-pointer font-semibold">
                 <input
                   type="checkbox"
                   checked={ackDuplicate}
@@ -169,14 +169,14 @@ export function PreviewStep({ accounts, preview, shieldAlert, recipient, onBack,
           {/* Funding Breakdown Table */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-[var(--color-ink)]">
+              <h3 className="type-support text-[var(--color-ink)]">
                 Paid from {legs.length} {legs.length === 1 ? 'account' : 'accounts'}
               </h3>
               {legs.length > 1 && (
                 <button
                   type="button"
                   onClick={() => (isWaterfall ? handleResetAuto() : setIsWaterfall(true))}
-                  className="text-xs font-bold text-[var(--color-teal)] hover:underline cursor-pointer"
+                  className="type-support text-[var(--color-teal)] hover:underline cursor-pointer"
                 >
                   {isWaterfall ? 'Reset to Auto' : 'Adjust Waterfall'}
                 </button>
@@ -184,21 +184,21 @@ export function PreviewStep({ accounts, preview, shieldAlert, recipient, onBack,
             </div>
 
             <div className="overflow-hidden rounded-[12px] border border-[var(--color-border-card)]">
-              <div className="grid grid-cols-2 bg-[var(--color-surface-subtle)] px-3.5 py-2 text-[10px] font-bold uppercase tracking-[1px] text-[var(--color-ink-muted)]">
+              <div className="type-support grid grid-cols-2 bg-[var(--color-surface-subtle)] px-3.5 py-2 text-[var(--color-ink-muted)]">
                 <span>Funding bank</span>
                 <span className="text-right">Planned debit</span>
               </div>
               <div className="divide-y divide-[var(--color-border-card)]">
                 {legs.map((l, idx) => (
                   <div key={l.account_id} className="px-3.5 py-3 space-y-2">
-                    <div className="flex items-center justify-between text-xs">
+                    <div className="type-support flex items-center justify-between">
                       <div>
-                        <p className="font-bold text-[var(--color-ink)]">{l.bank_name}</p>
-                        <p className="text-[11px] text-[var(--color-ink-muted)]">
-                          Fee {formatKobo(l.fee_kobo)} · {targetTotal > 0 ? Math.round((l.amount_kobo / targetTotal) * 100) : 0}%
+                        <p className="text-[var(--color-ink)] font-semibold">{l.bank_name}</p>
+                        <p className="type-support text-[var(--color-ink-muted)]">
+                          Fee {formatKobo(l.fee_kobo)} ({targetTotal > 0 ? Math.round((l.amount_kobo / targetTotal) * 100) : 0}%)
                         </p>
                       </div>
-                      <p className="font-mono text-sm font-bold tabular-nums text-[var(--color-ink)]">
+                      <p className="type-support tabular-nums text-[var(--color-ink)]">
                         {formatKobo(l.amount_kobo)}
                       </p>
                     </div>
@@ -219,25 +219,25 @@ export function PreviewStep({ accounts, preview, shieldAlert, recipient, onBack,
             </div>
 
             {!isBalanced && (
-              <p role="alert" className="text-xs font-semibold text-[var(--color-danger)]">
+              <p role="alert" className="type-support text-[var(--color-danger)] font-semibold">
                 Split legs must equal {formatKobo(targetTotal)} (currently {formatKobo(currentTotal)}).
               </p>
             )}
           </div>
 
           {/* Totals Block */}
-          <dl className="space-y-1.5 rounded-[12px] bg-[var(--color-surface-subtle)] p-4 text-xs">
+          <dl className="type-support space-y-1.5 rounded-[12px] bg-[var(--color-surface-subtle)] p-4">
             <div className="flex justify-between">
               <dt className="text-[var(--color-ink-muted)] font-medium">Recipient receives</dt>
-              <dd className="font-mono font-bold text-[var(--color-ink)]">{formatKobo(currentTotal)}</dd>
+              <dd className="text-[var(--color-ink)] font-semibold tabular-nums">{formatKobo(currentTotal)}</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-[var(--color-ink-muted)] font-medium">Transfer fee</dt>
-              <dd className="font-mono font-bold text-[var(--color-ink)]">{formatKobo(currentFee)}</dd>
+              <dd className="text-[var(--color-ink)] font-semibold tabular-nums">{formatKobo(currentFee)}</dd>
             </div>
-            <div className="flex justify-between border-t border-[var(--color-border-card)] pt-2 text-sm font-bold text-[var(--color-ink)]">
+            <div className="type-support flex justify-between border-t border-[var(--color-border-card)] pt-2 text-[var(--color-ink)]">
               <dt>Total to be debited</dt>
-              <dd className="font-mono">{formatKobo(grand)}</dd>
+              <dd className="tabular-nums">{formatKobo(grand)}</dd>
             </div>
           </dl>
 
@@ -262,8 +262,8 @@ export function PreviewStep({ accounts, preview, shieldAlert, recipient, onBack,
         />
 
         <div className="rounded-[19px] border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] px-5 py-[18px] space-y-1.5">
-          <h3 className="text-sm font-bold text-[var(--color-ink)]">If a step fails</h3>
-          <p className="text-xs leading-relaxed text-[var(--color-ink-muted)]">
+          <h3 className="type-support text-[var(--color-ink)]">If a step fails</h3>
+          <p className="type-support leading-relaxed text-[var(--color-ink-muted)]">
             Apapo reverses earlier debits. If a reversal is delayed, Apapo holds the funds and retries the reversal.
           </p>
         </div>

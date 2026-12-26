@@ -7,27 +7,27 @@ const SIZE_STYLES = {
   nav: {
     gap: 'gap-[8px]',
     icon: 'size-[30px]',
-    text: 'text-[30px] leading-[38px] tracking-[-1.5px]',
+    text: 'type-main-figure',
   },
   footer: {
     gap: 'gap-[8px]',
     icon: 'size-[28px]',
-    text: 'text-[28px] leading-[35px] tracking-[-1.4px]',
+    text: 'type-main-figure',
   },
   phone: {
     gap: 'gap-[8px]',
     icon: 'size-[20px]',
-    text: 'text-[20px] leading-[25px] tracking-[-1px]',
+    text: 'type-section-title',
   },
   mobileNav: {
     gap: 'gap-[6.56px]',
     icon: 'size-[24.6px]',
-    text: 'text-[24.6px] leading-[31.16px] tracking-[-1.23px]',
+    text: 'type-main-figure leading-[31.16px]',
   },
   mobileFooter: {
     gap: 'gap-[5.76px]',
     icon: 'size-[21.6px]',
-    text: 'text-[21.6px] leading-[27.36px] tracking-[-1.08px]',
+    text: 'type-section-title leading-[27.36px]',
   },
 } as const
 
@@ -52,7 +52,7 @@ export function ApapoLogo({ tone = 'dark', size = 'nav' }: ApapoLogoProps) {
           strokeLinejoin="round"
         />
       </svg>
-      <span className={`font-bold ${styles.text} ${textColor}`}>apapo</span>
+      <span className={`font-semibold ${styles.text} ${textColor}`}>apapo</span>
     </span>
   )
 }

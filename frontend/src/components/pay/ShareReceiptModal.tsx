@@ -62,46 +62,46 @@ _Orchestrated securely via Apapo Multi-Bank Infrastructure_`
       <div className="max-h-[90vh] w-full max-w-sm space-y-4 overflow-y-auto rounded-[20px] border border-[var(--color-border-card)] bg-[var(--color-surface)] p-5">
         <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-2">
           <div className="flex items-center gap-1.5">
-            <span className="text-sm font-bold text-[var(--color-teal)]">Apapo</span>
-            <span className="text-xs font-semibold text-[var(--color-ink-muted)]">Transaction receipt</span>
+            <span className="type-support text-[var(--color-teal)]">Apapo</span>
+            <span className="type-support text-[var(--color-ink-muted)] font-semibold">Transaction receipt</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-xs font-semibold text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer"
+            className="type-support text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer font-semibold"
           >
             Close
           </button>
         </div>
 
         {/* RECEIPT CARD */}
-        <div className="space-y-3 rounded-[14px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-4 font-mono text-xs text-[var(--color-ink)]">
+        <div className="type-support space-y-3 rounded-[14px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-4 text-[var(--color-ink)]">
           <div className="border-b border-dashed border-[var(--color-border-input)] pb-2 text-center">
-            <p className="text-sm font-bold text-[var(--color-ink)]">Official payment proof</p>
-            <p className="text-[11px] font-medium text-[var(--color-ink-muted)]">Ref: {status.payment_id}</p>
-            <p className="text-[11px] font-medium text-[var(--color-ink-muted)]">{now}</p>
+            <p className="type-support text-[var(--color-ink)]">Official payment proof</p>
+            <p className="type-support text-[var(--color-ink-muted)] font-medium">Ref: {status.payment_id}</p>
+            <p className="type-support text-[var(--color-ink-muted)] font-medium">{now}</p>
           </div>
 
           <div className="space-y-1">
             <div className="flex justify-between">
-              <span className="font-medium text-[var(--color-ink-muted)]">Recipient:</span>
-              <span className="font-semibold text-[var(--color-ink)]">{recipient}</span>
+              <span className="text-[var(--color-ink-muted)] font-medium">Recipient:</span>
+              <span className="text-[var(--color-ink)] font-semibold">{recipient}</span>
             </div>
             <div className="flex justify-between">
-              <span className="font-medium text-[var(--color-ink-muted)]">Total Sent:</span>
-              <span className="font-bold text-[var(--color-teal)]">{formatKobo(preview.total_amount_kobo)}</span>
+              <span className="text-[var(--color-ink-muted)] font-medium">Total Sent:</span>
+              <span className="text-[var(--color-teal)] font-semibold">{formatKobo(preview.total_amount_kobo)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="font-medium text-[var(--color-ink-muted)]">Service Fees:</span>
-              <span className="font-semibold text-[var(--color-ink)]">{formatKobo(preview.total_fee_kobo)}</span>
+              <span className="text-[var(--color-ink-muted)] font-medium">Service Fees:</span>
+              <span className="text-[var(--color-ink)] font-semibold">{formatKobo(preview.total_fee_kobo)}</span>
             </div>
           </div>
 
           <div className="border-t border-dashed border-[var(--color-border-input)] pt-2">
-            <p className="text-[10px] font-semibold text-[var(--color-ink-muted)]">Source accounts debited</p>
+            <p className="type-support text-[var(--color-ink-muted)] font-semibold">Source accounts debited</p>
             <div className="mt-1 space-y-1">
               {status.legs.map((l) => (
-                <div key={l.account_id} className="flex justify-between text-[11px]">
+                <div key={l.account_id} className="type-support flex justify-between">
                   <span>{l.bank_name ?? l.account_id}</span>
                   <span className="font-semibold">{formatKobo(l.amount_kobo)}</span>
                 </div>
@@ -109,16 +109,16 @@ _Orchestrated securely via Apapo Multi-Bank Infrastructure_`
             </div>
           </div>
 
-          <div className="border-t border-[var(--color-border-card)] pt-2 text-center text-[11px] font-semibold text-[var(--color-ink-muted)]">
+          <div className="type-support border-t border-[var(--color-border-card)] pt-2 text-center text-[var(--color-ink-muted)] font-semibold">
             Status: Confirmed and settled
           </div>
         </div>
 
         <div className="flex flex-col gap-2 pt-1">
-          <Button onClick={handleCopy} block className="text-xs font-bold">
+          <Button onClick={handleCopy} block className="type-support">
             {copied ? 'Copied to clipboard' : 'Copy receipt for WhatsApp'}
           </Button>
-          <Button variant="secondary" onClick={handlePrint} block className="text-xs">
+          <Button variant="secondary" onClick={handlePrint} block className="type-support">
             Print or save as PDF
           </Button>
         </div>

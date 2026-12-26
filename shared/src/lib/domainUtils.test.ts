@@ -5,7 +5,7 @@ import { DEMO_NUMBERS, demoPayees, describeRecipient } from './demoPayees.ts'
 import { answerHabitQuestion } from './habitAssistant.ts'
 import { ledgerToCsv } from './ledgerCsv.ts'
 import { computeRunway } from './runway.ts'
-import { computeSpending } from './spendingStats.ts'
+import { computeSpending, filterFeedByTimeRange } from './spendingStats.ts'
 import { timeAgo } from './time.ts'
 
 const NOW = new Date('2026-11-04T12:00:00Z').getTime()
@@ -251,3 +251,13 @@ describe('timeAgo', () => {
 function NOW_SAFE() {
   return Date.now()
 }
+
+describe('filterFeedByTimeRange', () => {
+  it('excludes transactions older than 30 days while keeping recent and undated rows', () => {
+    const undated = row({ id: 'undated', created_at: undefined })
+    const result = filterFeedByTimeRange([...FEED, undated], '30d', NOW)
+    expect(result.some((r) => r.amount_kobo === -999_000)).toBe(false)
+    expect(result.some((r) => r.id === 'undated')).toBe(true)
+    expect(result).toHaveLength(FEED.length)
+  })
+})

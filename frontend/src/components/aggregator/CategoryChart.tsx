@@ -35,7 +35,7 @@ export function CategoryChart({ categoryStats, totalOutflowKobo }: Props) {
 
   if (categoryStats.length === 0) {
     return (
-      <div className="rounded-[14px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] py-10 text-center text-xs text-[var(--color-ink-muted)]">
+      <div className="type-support rounded-[14px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] py-10 text-center text-[var(--color-ink-muted)]">
         No spending in this period
       </div>
     )
@@ -70,26 +70,26 @@ export function CategoryChart({ categoryStats, totalOutflowKobo }: Props) {
           </svg>
 
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center p-4">
-            <span className="text-xs font-medium text-[var(--color-ink-muted)] truncate max-w-[130px]">
+            <span className="type-support text-[var(--color-ink-muted)] truncate max-w-[130px] font-medium">
               {activeCategoryInfo?.category ?? 'Total spent'}
             </span>
-            <span className="font-mono text-base sm:text-lg font-bold tabular-nums text-[var(--color-ink)]">
+            <span className="type-text tabular-nums text-[var(--color-ink)]">
               {formatKobo(activeCategoryInfo ? activeCategoryInfo.totalKobo : totalOutflowKobo)}
             </span>
-            <span className="text-[11px] font-semibold text-[var(--color-teal)]">
+            <span className="type-support text-[var(--color-teal)] font-semibold">
               {activeCategoryInfo ? `${activeCategoryInfo.percent}% of spend` : `${categoryStats.length} Categories`}
             </span>
           </div>
         </div>
-        <p className="mt-2.5 text-[11px] font-medium text-[var(--color-ink-muted)] text-center">
+        <p className="type-support mt-2.5 text-[var(--color-ink-muted)] text-center font-medium">
           Tap or hover on any color slice to see amount
         </p>
       </div>
 
       <div className="md:col-span-7 space-y-3">
-        <div className="flex items-center justify-between text-xs font-bold text-[var(--color-ink-muted)] border-b border-[var(--color-border-card)] pb-2">
+        <div className="type-support flex items-center justify-between text-[var(--color-ink-muted)] border-b border-[var(--color-border-card)] pb-2">
           <span>Spending by category</span>
-          <span>Total spent: <span className="font-mono text-[var(--color-ink)]">{formatKobo(totalOutflowKobo)}</span></span>
+          <span>Total spent: <span className="text-[var(--color-ink)] tabular-nums">{formatKobo(totalOutflowKobo)}</span></span>
         </div>
 
         <div className="space-y-2.5 max-h-[280px] overflow-y-auto pr-1">
@@ -108,15 +108,15 @@ export function CategoryChart({ categoryStats, totalOutflowKobo }: Props) {
                     : 'border-[var(--color-border-card)] bg-[var(--color-surface-subtle)]',
                 )}
               >
-                <div className="flex items-center justify-between text-xs mb-1.5">
+                <div className="type-support flex items-center justify-between mb-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="size-3 rounded-full shrink-0" style={{ backgroundColor: cat.color }} />
-                    <span className="font-bold text-[var(--color-ink)]">{cat.category}</span>
-                    <span className="text-[10px] text-[var(--color-ink-muted)]">({cat.count} payments)</span>
+                    <span className="h-3.5 w-1.5 rounded-[3px] shrink-0" style={{ backgroundColor: cat.color }} aria-hidden="true" />
+                    <span className="text-[var(--color-ink)] font-semibold">{cat.category}</span>
+                    <span className="type-support text-[var(--color-ink-muted)]">({cat.count} payments)</span>
                   </div>
                   <div className="text-right">
-                    <span className="font-mono font-bold tabular-nums text-[var(--color-ink)]">{formatKobo(cat.totalKobo)}</span>
-                    <span className="ml-1.5 font-mono text-[11px] font-semibold text-[var(--color-ink-muted)]">
+                    <span className="tabular-nums text-[var(--color-ink)] font-semibold">{formatKobo(cat.totalKobo)}</span>
+                    <span className="type-support ml-1.5 text-[var(--color-ink-muted)] font-semibold">
                       ({cat.percent}%)
                     </span>
                   </div>

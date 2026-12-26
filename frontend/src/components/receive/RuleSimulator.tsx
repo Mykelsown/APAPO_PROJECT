@@ -25,16 +25,16 @@ export function RuleSimulator({
     <section className="rounded-[19px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-5 text-[var(--color-peach-ink)] space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[1.2px]">RULE SIMULATOR</p>
-          <h2 className="text-base font-bold text-[var(--color-ink)]">Interactive Rule Simulator</h2>
+          <p className="type-support">Rule simulator</p>
+          <h2 className="type-section-title text-[var(--color-ink)]">Interactive Rule Simulator</h2>
         </div>
-        <span className="rounded-full bg-[var(--color-surface)] px-2.5 py-0.5 text-[10px] font-bold text-[var(--color-ink)]">
+        <span className="type-support rounded-full bg-[var(--color-surface)] px-2.5 py-0.5 text-[var(--color-ink)]">
           Live
         </span>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <label htmlFor="sim-input" className="text-xs font-semibold text-[var(--color-ink)]">
+        <label htmlFor="sim-input" className="type-support text-[var(--color-ink)] font-semibold">
           Hypothetical deposit (₦)
         </label>
         <input
@@ -42,7 +42,7 @@ export function RuleSimulator({
           type="text"
           value={simNaira}
           onChange={(e) => setSimNaira(e.target.value)}
-          className="w-36 rounded-[10px] border border-[var(--color-border-input)] bg-[var(--color-surface)] px-3 py-1.5 font-mono text-xs font-bold text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
+          className="type-support w-36 rounded-[10px] border border-[var(--color-border-input)] bg-[var(--color-surface)] px-3 py-1.5 text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
         />
       </div>
 
@@ -52,7 +52,7 @@ export function RuleSimulator({
             key={p}
             type="button"
             onClick={() => setSimNaira(p)}
-            className="rounded-[8px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--color-ink)] hover:bg-[var(--color-mint-soft)] cursor-pointer"
+            className="type-support rounded-[8px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-2.5 py-1 text-[var(--color-ink)] hover:bg-[var(--color-mint-soft)] cursor-pointer font-semibold"
           >
             ₦{p}
           </button>
@@ -79,10 +79,10 @@ export function RuleSimulator({
       </div>
 
       {/* Breakdown Rows */}
-      <div className="space-y-1.5 rounded-[12px] bg-[var(--color-surface)] p-3 text-xs text-[var(--color-ink)]">
+      <div className="type-support space-y-1.5 rounded-[12px] bg-[var(--color-surface)] p-3 text-[var(--color-ink)]">
         <div className="flex items-center justify-between">
           <span className="font-semibold">Retained in {sourceName}</span>
-          <span className="font-mono font-bold">
+          <span className="font-semibold">
             {formatKobo(retainedKobo)} ({retainedPct}%)
           </span>
         </div>
@@ -99,7 +99,7 @@ export function RuleSimulator({
           return (
             <div key={i} className="flex items-center justify-between border-t border-[var(--color-border-card)] pt-1.5">
               <span className="truncate pr-2 font-medium">{name}</span>
-              <span className="font-mono font-bold shrink-0">
+              <span className="shrink-0 font-semibold">
                 {formatKobo(shareKobo)} ({pct}%)
               </span>
             </div>

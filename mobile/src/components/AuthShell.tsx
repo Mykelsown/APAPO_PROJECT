@@ -87,7 +87,6 @@ export function AuthShell({
             <Pressable accessibilityRole="button" onPress={() => setLegalModal('privacy')}>
               <Text style={[styles.footerLink, { color: tokens.teal }]}>Privacy notice</Text>
             </Pressable>
-            <Text style={[styles.footerDot, { color: tokens.teal }]}>·</Text>
             <Pressable accessibilityRole="button" onPress={() => setLegalModal('terms')}>
               <Text style={[styles.footerLink, { color: tokens.teal }]}>Terms of use</Text>
             </Pressable>
@@ -177,7 +176,7 @@ const styles = StyleSheet.create({
   },
   progressLabel: {
     fontFamily: FONTS.semibold,
-    fontSize: 11,
+    fontSize: 13,
     lineHeight: 17,
   },
   footer: {
@@ -187,8 +186,8 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   footerBrand: {
-    fontFamily: FONTS.bold,
-    fontSize: 12,
+    fontFamily: FONTS.semibold,
+    fontSize: 13,
     lineHeight: 18,
   },
   footerLinks: {
@@ -198,11 +197,11 @@ const styles = StyleSheet.create({
   },
   footerLink: {
     fontFamily: FONTS.semibold,
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 18,
   },
   footerDot: {
     fontFamily: FONTS.semibold,
-    fontSize: 12,
+    fontSize: 13,
   },
 })

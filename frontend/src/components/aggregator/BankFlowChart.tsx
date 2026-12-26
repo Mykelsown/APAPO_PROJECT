@@ -11,9 +11,9 @@ interface Props {
 export function BankFlowChart({ bankComparisonStats, totalInflowKobo, totalOutflowKobo }: Props) {
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between text-xs">
-        <span className="font-bold text-[var(--color-ink)]">Inflow vs. outflow by connected bank</span>
-        <div className="flex items-center gap-3 text-[11px] font-semibold text-[var(--color-ink-muted)]">
+      <div className="type-support flex items-center justify-between">
+        <span className="text-[var(--color-ink)] font-semibold">Inflow vs. outflow by connected bank</span>
+        <div className="type-support flex items-center gap-3 text-[var(--color-ink-muted)] font-semibold">
           <span className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-sm bg-[#167061]" /> Inflow
           </span>
@@ -33,11 +33,11 @@ export function BankFlowChart({ bankComparisonStats, totalInflowKobo, totalOutfl
               key={b.bankName}
               className="rounded-[12px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-3.5 space-y-2.5"
             >
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-[var(--color-ink)] text-sm">{b.bankName}</span>
+              <div className="type-support flex items-center justify-between">
+                <span className="type-support text-[var(--color-ink)]">{b.bankName}</span>
                 <span
                   className={cx(
-                    'font-mono text-xs font-bold tabular-nums',
+                    'type-support font-semibold tabular-nums',
                     b.netKobo >= 0 ? 'text-[var(--color-teal)]' : 'text-[var(--color-danger)]',
                   )}
                 >
@@ -47,9 +47,9 @@ export function BankFlowChart({ bankComparisonStats, totalInflowKobo, totalOutfl
               </div>
 
               <div className="space-y-1">
-                <div className="flex justify-between text-[11px]">
+                <div className="type-support flex justify-between">
                   <span className="text-[var(--color-ink-muted)]">Deposits (Inflow)</span>
-                  <span className="font-mono font-bold tabular-nums text-[var(--color-teal)]">
+                  <span className="tabular-nums text-[var(--color-teal)] font-semibold">
                     +{formatKobo(b.inflowKobo)}
                   </span>
                 </div>
@@ -62,9 +62,9 @@ export function BankFlowChart({ bankComparisonStats, totalInflowKobo, totalOutfl
               </div>
 
               <div className="space-y-1">
-                <div className="flex justify-between text-[11px]">
+                <div className="type-support flex justify-between">
                   <span className="text-[var(--color-ink-muted)]">Spending (Outflow)</span>
-                  <span className="font-mono font-bold tabular-nums text-[var(--color-ink)]">
+                  <span className="tabular-nums text-[var(--color-ink)] font-semibold">
                     -{formatKobo(b.outflowKobo)}
                   </span>
                 </div>

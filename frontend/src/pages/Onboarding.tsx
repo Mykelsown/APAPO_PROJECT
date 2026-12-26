@@ -282,14 +282,14 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
               setSigninStep('phone')
               setSigninBanner(null)
             }}
-            className="text-[13px] font-semibold text-[var(--color-teal)] hover:underline cursor-pointer"
+            className="type-support text-[var(--color-teal)] hover:underline cursor-pointer font-semibold"
           >
             ← Use another number
           </button>
         )
       }
       return (
-        <Link to="/" className="text-[13px] font-semibold text-[var(--color-teal)] hover:underline">
+        <Link to="/" className="type-support text-[var(--color-teal)] hover:underline font-semibold">
           ← Back to Apapo
         </Link>
       )
@@ -303,7 +303,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
             setStep('phone')
             setOtpErrorKind(null)
           }}
-          className="text-[13px] font-semibold text-[var(--color-teal)] hover:underline cursor-pointer"
+          className="type-support text-[var(--color-teal)] hover:underline cursor-pointer font-semibold"
         >
           ← Change phone number
         </button>
@@ -317,7 +317,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
             setStep('otp')
             setBvnError(null)
           }}
-          className="text-[13px] font-semibold text-[var(--color-teal)] hover:underline cursor-pointer"
+          className="type-support text-[var(--color-teal)] hover:underline cursor-pointer font-semibold"
         >
           ← Back to phone verification
         </button>
@@ -328,17 +328,17 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
         <button
           type="button"
           onClick={() => setStep('bvn')}
-          className="text-[13px] font-semibold text-[var(--color-teal)] hover:underline cursor-pointer"
+          className="type-support text-[var(--color-teal)] hover:underline cursor-pointer font-semibold"
         >
           ← Back to identity verification
         </button>
       )
     }
     if (step === 'ready') {
-      return <span className="text-[13px] font-semibold text-[var(--color-ink-muted)]">Account setup</span>
+      return <span className="type-support text-[var(--color-ink-muted)] font-semibold">Account setup</span>
     }
     return (
-      <Link to="/" className="text-[13px] font-semibold text-[var(--color-teal)] hover:underline">
+      <Link to="/" className="type-support text-[var(--color-teal)] hover:underline font-semibold">
         ← Back to Apapo
       </Link>
     )
@@ -348,12 +348,12 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
     <div className="min-h-dvh flex flex-col lg:flex-row bg-[var(--color-canvas)] text-[var(--color-ink)]">
       {/* Mobile Header */}
       <div className="flex items-center justify-between bg-[#042f2e] px-5 py-4 text-white lg:hidden">
-        <ApapoLogo tone="dark" size="compact" subtitle="OPEN BANKING FOR NIGERIA" />
+        <ApapoLogo tone="dark" size="compact" subtitle="Open banking for Nigeria" />
         <button
           type="button"
           onClick={toggleTheme}
           aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-          className="rounded-full border border-[#25554e] bg-[#0b3b38] px-3 py-1.5 text-xs font-semibold text-[#bdf1db]"
+          className="type-support rounded-full border border-[#25554e] bg-[#0b3b38] px-3 py-1.5 text-[#bdf1db] font-semibold"
         >
           {isDark ? 'Light' : 'Dark'}
         </button>
@@ -374,25 +374,25 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
         </svg>
 
         <div className="relative z-10">
-          <ApapoLogo tone="dark" size="auth" subtitle="OPEN BANKING FOR NIGERIA" />
+          <ApapoLogo tone="dark" size="auth" subtitle="Open banking for Nigeria" />
         </div>
 
         <div className="relative z-10 space-y-5">
-          <h1 className="text-[52px] font-bold leading-[55px] tracking-[-2.6px] text-white">
+          <h1 className="type-page-title text-white">
             All your banks.
             <br />
             One workspace.
           </h1>
-          <p className="max-w-[400px] text-[17px] leading-[26px] text-[#b8d9ce]">
+          <p className="type-text max-w-[400px] text-[#b8d9ce]">
             Link your accounts, see your balances, and move money from one place.
           </p>
         </div>
 
         <div className="relative z-10 space-y-3 border-t border-[#3b6961] pt-5">
-          <p className="text-[11px] font-bold uppercase tracking-[1.3px] text-[#bdf1db]">
-            YOU CONTROL WHAT YOU SHARE
+          <p className="type-support text-[#bdf1db]">
+            You control what you share
           </p>
-          <p className="text-[15px] leading-[23px] text-[#b8d9ce]">
+          <p className="type-text text-[#b8d9ce]">
             You choose which banks to link and can revoke access at any time.
           </p>
         </div>
@@ -408,14 +408,14 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
               type="button"
               onClick={toggleTheme}
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="hidden lg:inline-flex items-center rounded-full border border-[var(--color-border-card)] bg-[var(--color-surface)] px-3 py-1 text-xs font-semibold text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer"
+              className="type-support hidden lg:inline-flex items-center rounded-full border border-[var(--color-border-card)] bg-[var(--color-surface)] px-3 py-1 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer font-semibold"
             >
               {isDark ? 'Light mode' : 'Dark mode'}
             </button>
             <button
               type="button"
               onClick={() => setHelpOpen((h) => !h)}
-              className="text-[13px] font-semibold text-[var(--color-teal)] hover:underline cursor-pointer"
+              className="type-support text-[var(--color-teal)] hover:underline cursor-pointer font-semibold"
             >
               Get help
             </button>
@@ -424,10 +424,10 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
 
         {/* Help Notice */}
         {helpOpen && (
-          <div className="mx-auto mt-4 w-full max-w-[496px] rounded-[14px] border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] p-3.5 text-xs text-[var(--color-ink)]">
-            <p className="font-bold">Need help signing in?</p>
+          <div className="type-support mx-auto mt-4 w-full max-w-[496px] rounded-[14px] border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] p-3.5 text-[var(--color-ink)]">
+            <p className="font-semibold">Need help signing in?</p>
             <p className="mt-1 text-[var(--color-ink-muted)]">
-              Use your Nigerian mobile number (<span className="font-mono">+234</span> or <span className="font-mono">080...</span>). Codes expire after 5 minutes and can be requested up to 3 times per 10 minutes.
+              Use your Nigerian mobile number (<span className="">+234</span> or <span className="">080...</span>). Codes expire after 5 minutes and can be requested up to 3 times per 10 minutes.
             </p>
           </div>
         )}
@@ -437,10 +437,10 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
           {mode === 'signin' ? (
             <div className="flex flex-col gap-[19px]">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex w-fit rounded-[20px] bg-[var(--color-mint-soft)] px-[11px] py-[6px] text-[10px] font-bold uppercase tracking-[1.15px] text-[var(--color-teal)]">
-                  SIGN IN
+                <span className="type-support inline-flex w-fit rounded-[20px] bg-[var(--color-mint-soft)] px-[11px] py-[6px] text-[var(--color-teal)]">
+                  Sign in
                 </span>
-                <div className="inline-flex rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-surface-muted)] p-[3px] text-[11px] font-semibold">
+                <div className="type-support inline-flex rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-surface-muted)] p-[3px] font-semibold">
                   <button
                     type="button"
                     onClick={() => {
@@ -474,10 +474,10 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
               {signinMethod === 'pin' ? (
                 <>
                   <div>
-                    <h2 className="text-[32px] sm:text-[36px] font-bold leading-[40px] tracking-[-1.5px] text-[var(--color-ink)]">
+                    <h2 className="type-page-title text-[var(--color-ink)]">
                       Welcome back
                     </h2>
-                    <p className="mt-1.5 text-[15px] leading-[22px] text-[var(--color-ink-muted)]">
+                    <p className="type-text mt-1.5 text-[var(--color-ink-muted)]">
                       Sign in with your Nigerian mobile number and security PIN.
                     </p>
                   </div>
@@ -485,20 +485,20 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                   {signinBanner && (
                     <div
                       role="alert"
-                      className="rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-xs text-[var(--color-peach-ink)]"
+                      className="type-support rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-[var(--color-peach-ink)]"
                     >
-                      <p className="font-bold">{signinBanner.title}</p>
+                      <p className="font-semibold">{signinBanner.title}</p>
                       <p className="mt-0.5">{signinBanner.body}</p>
                     </div>
                   )}
 
                   <div className="space-y-3.5">
                     <div>
-                      <label htmlFor="signin-phone" className="block text-[13px] font-semibold text-[var(--color-ink)] mb-1.5">
+                      <label htmlFor="signin-phone" className="type-support block text-[var(--color-ink)] mb-1.5 font-semibold">
                         Mobile number
                       </label>
                       <div className="flex items-center rounded-[10px] border border-[var(--color-border-input)] bg-[var(--color-surface)] px-[14px] py-[10px] focus-within:border-[var(--color-teal)]">
-                        <span className="font-mono text-[15px] font-medium text-[var(--color-ink)]">+234</span>
+                        <span className="type-text text-[var(--color-ink)] font-medium">+234</span>
                         <span className="mx-3 h-[19px] w-px bg-[var(--color-border-card)]" />
                         <input
                           id="signin-phone"
@@ -507,13 +507,13 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                           value={loginPhone}
                           onChange={(e) => setLoginPhone(e.target.value)}
                           placeholder="801 234 5678"
-                          className="w-full bg-transparent font-mono text-[15px] text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-hidden"
+                          className="type-text w-full bg-transparent text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-hidden"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label htmlFor="signin-pin" className="block text-[13px] font-semibold text-[var(--color-ink)] mb-1.5">
+                      <label htmlFor="signin-pin" className="type-support block text-[var(--color-ink)] mb-1.5 font-semibold">
                         Security PIN
                       </label>
                       <input
@@ -524,7 +524,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                         value={loginPin}
                         onChange={(e) => setLoginPin(e.target.value.replace(/\D/g, ''))}
                         placeholder="Enter 4–6 digit PIN"
-                        className="min-h-11 w-full rounded-[10px] border border-[var(--color-border-input)] bg-[var(--color-surface)] px-[14px] py-[10px] font-mono text-[15px] text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:border-[var(--color-teal)] focus:outline-hidden"
+                        className="type-text min-h-11 w-full rounded-[10px] border border-[var(--color-border-input)] bg-[var(--color-surface)] px-[14px] py-[10px] text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:border-[var(--color-teal)] focus:outline-hidden"
                       />
                     </div>
                   </div>
@@ -536,10 +536,10 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
               ) : signinStep === 'phone' ? (
                 <>
                   <div>
-                    <h2 className="text-[32px] sm:text-[36px] font-bold leading-[40px] tracking-[-1.5px] text-[var(--color-ink)]">
+                    <h2 className="type-page-title text-[var(--color-ink)]">
                       Welcome back
                     </h2>
-                    <p className="mt-1.5 text-[15px] leading-[22px] text-[var(--color-ink-muted)]">
+                    <p className="type-text mt-1.5 text-[var(--color-ink-muted)]">
                       Enter your Nigerian mobile number to receive a one-time sign-in code.
                     </p>
                   </div>
@@ -547,19 +547,19 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                   {signinBanner && (
                     <div
                       role="alert"
-                      className="rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-xs text-[var(--color-peach-ink)]"
+                      className="type-support rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-[var(--color-peach-ink)]"
                     >
-                      <p className="font-bold">{signinBanner.title}</p>
+                      <p className="font-semibold">{signinBanner.title}</p>
                       <p className="mt-0.5">{signinBanner.body}</p>
                     </div>
                   )}
 
                   <div>
-                    <label htmlFor="signin-otp-phone" className="block text-[13px] font-semibold text-[var(--color-ink)] mb-1.5">
+                    <label htmlFor="signin-otp-phone" className="type-support block text-[var(--color-ink)] mb-1.5 font-semibold">
                       Mobile number
                     </label>
                     <div className="flex items-center rounded-[10px] border border-[var(--color-border-input)] bg-[var(--color-surface)] px-[14px] py-[10px] focus-within:border-[var(--color-teal)]">
-                      <span className="font-mono text-[15px] font-medium text-[var(--color-ink)]">+234</span>
+                      <span className="type-text text-[var(--color-ink)] font-medium">+234</span>
                       <span className="mx-3 h-[19px] w-px bg-[var(--color-border-card)]" />
                       <input
                         id="signin-otp-phone"
@@ -568,7 +568,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                         value={loginPhone}
                         onChange={(e) => setLoginPhone(e.target.value)}
                         placeholder="801 234 5678"
-                        className="w-full bg-transparent font-mono text-[15px] text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-hidden"
+                        className="type-text w-full bg-transparent text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-hidden"
                       />
                     </div>
                   </div>
@@ -580,10 +580,10 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
               ) : (
                 <>
                   <div>
-                    <h2 className="text-[32px] sm:text-[36px] font-bold leading-[40px] tracking-[-1.5px] text-[var(--color-ink)]">
+                    <h2 className="type-page-title text-[var(--color-ink)]">
                       Enter your sign-in code
                     </h2>
-                    <p className="mt-1.5 text-[15px] leading-[22px] text-[var(--color-ink-muted)]">
+                    <p className="type-text mt-1.5 text-[var(--color-ink-muted)]">
                       Enter the one-time code sent to <span className="font-mono">{maskPhoneDisplay(loginPhone)}</span> to sign in.
                     </p>
                   </div>
@@ -591,15 +591,15 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                   {signinBanner && (
                     <div
                       role="alert"
-                      className="rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-xs text-[var(--color-peach-ink)]"
+                      className="type-support rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-[var(--color-peach-ink)]"
                     >
-                      <p className="font-bold">{signinBanner.title}</p>
+                      <p className="font-semibold">{signinBanner.title}</p>
                       <p className="mt-0.5">{signinBanner.body}</p>
                     </div>
                   )}
 
                   <div>
-                    <label htmlFor="signin-otp-code" className="block text-[13px] font-semibold text-[var(--color-ink)] mb-1.5">
+                    <label htmlFor="signin-otp-code" className="type-support block text-[var(--color-ink)] mb-1.5 font-semibold">
                       One-time code
                     </label>
                     <input
@@ -610,16 +610,16 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                       value={loginOtp}
                       onChange={(e) => setLoginOtp(e.target.value.replace(/\D/g, ''))}
                       placeholder="Enter 6-digit code"
-                      className="min-h-11 w-full rounded-[10px] border border-[var(--color-teal)] bg-[var(--color-surface)] px-[14px] py-[10px] font-mono text-[15px] tracking-widest text-[var(--color-ink)] placeholder:tracking-normal placeholder:text-[var(--color-ink-muted)]/60 focus:outline-hidden"
+                      className="type-text min-h-11 w-full rounded-[10px] border border-[var(--color-teal)] bg-[var(--color-surface)] px-[14px] py-[10px] tracking-widest text-[var(--color-ink)] placeholder:tracking-normal placeholder:text-[var(--color-ink-muted)]/60 focus:outline-hidden font-mono"
                     />
-                    <p className="mt-1.5 text-xs text-[var(--color-ink-muted)]">The code expires 5 minutes after it’s sent.</p>
+                    <p className="type-support mt-1.5 text-[var(--color-ink-muted)]">The code expires 5 minutes after it’s sent.</p>
                   </div>
 
                   <Button onClick={handleVerifySigninOtp} loading={loading} disabled={loginOtp.length < 4} block>
                     Sign in
                   </Button>
 
-                  <div className="flex items-center justify-between text-xs font-semibold text-[var(--color-teal)]">
+                  <div className="type-support flex items-center justify-between text-[var(--color-teal)] font-semibold">
                     <button
                       type="button"
                       disabled={resendCooldown > 0}
@@ -639,7 +639,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                 </>
               )}
 
-              <div className="border-t border-[var(--color-border-card)] pt-4 text-center text-[13px] text-[var(--color-ink-muted)]">
+              <div className="type-support border-t border-[var(--color-border-card)] pt-4 text-center text-[var(--color-ink-muted)]">
                 New to Apapo?{' '}
                 <button
                   type="button"
@@ -648,7 +648,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                     setStep('phone')
                     setSigninBanner(null)
                   }}
-                  className="font-semibold text-[var(--color-teal)] hover:underline cursor-pointer"
+                  className="text-[var(--color-teal)] hover:underline cursor-pointer font-semibold"
                 >
                   Create an account
                 </button>
@@ -659,24 +659,24 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
               {/* STEP 01: PHONE */}
               {step === 'phone' && (
                 <>
-                  <span className="inline-flex w-fit rounded-[20px] bg-[var(--color-mint-soft)] px-[11px] py-[6px] text-[10px] font-bold uppercase tracking-[1.15px] text-[var(--color-teal)]">
-                    01 / PHONE
+                  <span className="type-support inline-flex w-fit rounded-[20px] bg-[var(--color-mint-soft)] px-[11px] py-[6px] text-[var(--color-teal)]">
+                    01 / Phone
                   </span>
                   <div>
-                    <h2 className="text-[32px] sm:text-[36px] font-bold leading-[40px] tracking-[-1.5px] text-[var(--color-ink)]">
+                    <h2 className="type-page-title text-[var(--color-ink)]">
                       Create your Apapo account
                     </h2>
-                    <p className="mt-1.5 text-[15px] leading-[22px] text-[var(--color-ink-muted)]">
+                    <p className="type-text mt-1.5 text-[var(--color-ink-muted)]">
                       Start with the Nigerian mobile number you want to use with Apapo.
                     </p>
                   </div>
 
                   <div>
-                    <label htmlFor="signup-phone" className="block text-[13px] font-semibold text-[var(--color-ink)] mb-1.5">
+                    <label htmlFor="signup-phone" className="type-support block text-[var(--color-ink)] mb-1.5 font-semibold">
                       Mobile number
                     </label>
                     <div className="flex items-center rounded-[10px] border border-[var(--color-border-input)] bg-[var(--color-surface)] px-[14px] py-[10px] focus-within:border-[var(--color-teal)]">
-                      <span className="font-mono text-[15px] font-medium text-[var(--color-ink)]">+234</span>
+                      <span className="type-text text-[var(--color-ink)] font-medium">+234</span>
                       <span className="mx-3 h-[19px] w-px bg-[var(--color-border-card)]" />
                       <input
                         id="signup-phone"
@@ -685,10 +685,10 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="801 234 5678"
-                        className="w-full bg-transparent font-mono text-[15px] text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-hidden"
+                        className="type-text w-full bg-transparent text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-hidden"
                       />
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-[var(--color-ink-muted)]">
+                    <p className="type-support mt-2 leading-relaxed text-[var(--color-ink-muted)]">
                       By continuing, you agree to the Terms of use and acknowledge the Privacy notice.
                     </p>
                   </div>
@@ -697,7 +697,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                     Send verification code
                   </Button>
 
-                  <div className="border-t border-[var(--color-border-card)] pt-4 text-center text-[13px] text-[var(--color-ink-muted)]">
+                  <div className="type-support border-t border-[var(--color-border-card)] pt-4 text-center text-[var(--color-ink-muted)]">
                     Already have an account?{' '}
                     <button
                       type="button"
@@ -705,7 +705,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                         setMode('signin')
                         setSigninBanner(null)
                       }}
-                      className="font-semibold text-[var(--color-teal)] hover:underline cursor-pointer"
+                      className="text-[var(--color-teal)] hover:underline cursor-pointer font-semibold"
                     >
                       Sign in
                     </button>
@@ -716,18 +716,18 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
               {/* STEP 01: OTP VERIFICATION + 3 FIGMA ERROR STATES */}
               {step === 'otp' && (
                 <>
-                  <span className="inline-flex w-fit rounded-[20px] bg-[var(--color-mint-soft)] px-[11px] py-[6px] text-[10px] font-bold uppercase tracking-[1.15px] text-[var(--color-teal)]">
-                    01 / PHONE
+                  <span className="type-support inline-flex w-fit rounded-[20px] bg-[var(--color-mint-soft)] px-[11px] py-[6px] text-[var(--color-teal)]">
+                    01 / Phone
                   </span>
                   <div>
-                    <h2 className="text-[32px] sm:text-[36px] font-bold leading-[40px] tracking-[-1.5px] text-[var(--color-ink)]">
+                    <h2 className="type-page-title text-[var(--color-ink)]">
                       {otpErrorKind === 'expired'
                         ? 'Your code has expired'
                         : otpErrorKind === 'rate_limit'
                           ? 'Too many code requests'
                           : 'Check your phone'}
                     </h2>
-                    <p className="mt-1.5 text-[15px] leading-[22px] text-[var(--color-ink-muted)]">
+                    <p className="type-text mt-1.5 text-[var(--color-ink-muted)]">
                       {otpErrorKind === 'expired'
                         ? 'Codes are valid for 5 minutes. Request a fresh code to continue.'
                         : otpErrorKind === 'rate_limit'
@@ -737,28 +737,28 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                   </div>
 
                   {otpErrorKind === 'incorrect' && (
-                    <div role="alert" className="rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-xs text-[var(--color-peach-ink)]">
-                      <p className="font-bold">That code doesn’t match</p>
+                    <div role="alert" className="type-support rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-[var(--color-peach-ink)]">
+                      <p className="font-semibold">That code doesn’t match</p>
                       <p className="mt-0.5">{otpErrorMsg || 'Check the latest SMS or request a new code.'}</p>
                     </div>
                   )}
 
                   {otpErrorKind === 'expired' && (
-                    <div role="alert" className="rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-xs text-[var(--color-peach-ink)]">
-                      <p className="font-bold">Code expired</p>
+                    <div role="alert" className="type-support rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-[var(--color-peach-ink)]">
+                      <p className="font-semibold">Code expired</p>
                       <p className="mt-0.5">A new code replaces the previous one.</p>
                     </div>
                   )}
 
                   {otpErrorKind === 'rate_limit' && (
-                    <div role="alert" className="rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-xs text-[var(--color-peach-ink)]">
-                      <p className="font-bold">Resend temporarily unavailable</p>
+                    <div role="alert" className="type-support rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-[var(--color-peach-ink)]">
+                      <p className="font-semibold">Resend temporarily unavailable</p>
                       <p className="mt-0.5">Wait for the request window to reset. You can still use a valid code.</p>
                     </div>
                   )}
 
                   <div>
-                    <label htmlFor="signup-otp" className="block text-[13px] font-semibold text-[var(--color-ink)] mb-1.5">
+                    <label htmlFor="signup-otp" className="type-support block text-[var(--color-ink)] mb-1.5 font-semibold">
                       One-time code
                     </label>
                     <input
@@ -773,7 +773,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                       }}
                       placeholder="Enter 6-digit code"
                       className={cx(
-                        'min-h-11 w-full rounded-[10px] border px-[14px] py-[10px] font-mono text-[15px] tracking-widest text-[var(--color-ink)] placeholder:tracking-normal placeholder:text-[var(--color-ink-muted)]/60 focus:outline-hidden',
+                        'type-text min-h-11 w-full rounded-[10px] border px-[14px] py-[10px] font-mono tracking-widest text-[var(--color-ink)] placeholder:tracking-normal placeholder:text-[var(--color-ink-muted)]/60 focus:outline-hidden',
                         otpErrorKind === 'incorrect'
                           ? 'border-[#bd6655] bg-[var(--color-surface)]'
                           : otpErrorKind === 'expired'
@@ -781,7 +781,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                             : 'border-[var(--color-border-input)] bg-[var(--color-surface)] focus:border-[var(--color-teal)]',
                       )}
                     />
-                    <p className="mt-1.5 text-xs text-[var(--color-ink-muted)]">
+                    <p className="type-support mt-1.5 text-[var(--color-ink-muted)]">
                       {otpErrorKind === 'incorrect'
                         ? 'You can request up to 3 codes in 10 minutes.'
                         : otpErrorKind === 'rate_limit'
@@ -805,7 +805,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                     </Button>
                   )}
 
-                  <div className="flex items-center justify-between text-xs font-semibold">
+                  <div className="type-support flex items-center justify-between font-semibold">
                     <span className="text-[var(--color-ink-muted)]">Didn’t get a code?</span>
                     {otpErrorKind === 'rate_limit' ? (
                       <span className="text-[var(--color-ink-muted)]">Resend unavailable</span>
@@ -826,14 +826,14 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
               {/* STEP 02: IDENTITY (BVN) */}
               {step === 'bvn' && (
                 <>
-                  <span className="inline-flex w-fit rounded-[20px] bg-[var(--color-mint-soft)] px-[11px] py-[6px] text-[10px] font-bold uppercase tracking-[1.15px] text-[var(--color-teal)]">
-                    02 / IDENTITY
+                  <span className="type-support inline-flex w-fit rounded-[20px] bg-[var(--color-mint-soft)] px-[11px] py-[6px] text-[var(--color-teal)]">
+                    02 / Identity
                   </span>
                   <div>
-                    <h2 className="text-[32px] sm:text-[36px] font-bold leading-[40px] tracking-[-1.5px] text-[var(--color-ink)]">
+                    <h2 className="type-page-title text-[var(--color-ink)]">
                       {bvnError ? 'We couldn’t verify your identity' : 'Verify your identity'}
                     </h2>
-                    <p className="mt-1.5 text-[15px] leading-[22px] text-[var(--color-ink-muted)]">
+                    <p className="type-text mt-1.5 text-[var(--color-ink-muted)]">
                       {bvnError
                         ? 'Check your BVN and try again. If it still doesn’t work, contact support.'
                         : 'Enter your 11-digit Bank Verification Number (BVN) to verify your identity.'}
@@ -841,14 +841,14 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                   </div>
 
                   {bvnError && (
-                    <div role="alert" className="rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-xs text-[var(--color-peach-ink)]">
-                      <p className="font-bold">BVN could not be verified</p>
+                    <div role="alert" className="type-support rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-[var(--color-peach-ink)]">
+                      <p className="font-semibold">BVN could not be verified</p>
                       <p className="mt-0.5">{bvnError}</p>
                     </div>
                   )}
 
                   <div>
-                    <label htmlFor="signup-bvn" className="block text-[13px] font-semibold text-[var(--color-ink)] mb-1.5">
+                    <label htmlFor="signup-bvn" className="type-support block text-[var(--color-ink)] mb-1.5 font-semibold">
                       Bank Verification Number
                     </label>
                     <input
@@ -863,14 +863,14 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                       }}
                       placeholder="Enter 11 digits"
                       className={cx(
-                        'min-h-11 w-full rounded-[10px] border bg-[var(--color-surface)] px-[14px] py-[10px] font-mono text-[15px] text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-hidden',
+                        'type-text min-h-11 w-full rounded-[10px] border bg-[var(--color-surface)] px-[14px] py-[10px] font-mono text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-hidden',
                         bvnError ? 'border-[#bd6655]' : 'border-[var(--color-border-input)] focus:border-[var(--color-teal)]',
                       )}
                     />
                   </div>
 
-                  <div className="rounded-[12px] border border-[var(--color-map-inset-border)] bg-[var(--color-map-inset-bg)] p-3.5 text-xs text-[var(--color-ink)]">
-                    <p className="font-bold">Your BVN stays private</p>
+                  <div className="type-support rounded-[12px] border border-[var(--color-map-inset-border)] bg-[var(--color-map-inset-bg)] p-3.5 text-[var(--color-ink)]">
+                    <p className="font-semibold">Your BVN stays private</p>
                     <p className="mt-0.5 text-[var(--color-ink-muted)]">
                       It is used for identity verification and is never displayed back to you.
                     </p>
@@ -885,14 +885,14 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
               {/* STEP 03: SECURITY PIN + OPTIONAL DISPLAY NAME */}
               {step === 'pin' && (
                 <>
-                  <span className="inline-flex w-fit rounded-[20px] bg-[var(--color-mint-soft)] px-[11px] py-[6px] text-[10px] font-bold uppercase tracking-[1.15px] text-[var(--color-teal)]">
-                    03 / SECURITY
+                  <span className="type-support inline-flex w-fit rounded-[20px] bg-[var(--color-mint-soft)] px-[11px] py-[6px] text-[var(--color-teal)]">
+                    03 / Security
                   </span>
                   <div>
-                    <h2 className="text-[32px] sm:text-[36px] font-bold leading-[40px] tracking-[-1.5px] text-[var(--color-ink)]">
+                    <h2 className="type-page-title text-[var(--color-ink)]">
                       Set your security PIN
                     </h2>
-                    <p className="mt-1.5 text-[15px] leading-[22px] text-[var(--color-ink-muted)]">
+                    <p className="type-text mt-1.5 text-[var(--color-ink-muted)]">
                       {pinMismatch
                         ? 'Both entries must match before you can finish setup.'
                         : 'Choose a 4–6 digit PIN to authorize payments and sensitive account changes.'}
@@ -900,14 +900,14 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                   </div>
 
                   {pinError && (
-                    <div role="alert" className="rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-xs text-[var(--color-peach-ink)]">
+                    <div role="alert" className="type-support rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-[var(--color-peach-ink)]">
                       {pinError}
                     </div>
                   )}
 
                   <div className="space-y-3.5">
                     <div>
-                      <label htmlFor="signup-pin" className="block text-[13px] font-semibold text-[var(--color-ink)] mb-1.5">
+                      <label htmlFor="signup-pin" className="type-support block text-[var(--color-ink)] mb-1.5 font-semibold">
                         Security PIN
                       </label>
                       <input
@@ -921,12 +921,12 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                           setPinMismatch(false)
                         }}
                         placeholder="Enter 4–6 digits"
-                        className="min-h-11 w-full rounded-[10px] border border-[var(--color-border-input)] bg-[var(--color-surface)] px-[14px] py-[10px] font-mono text-[15px] text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:border-[var(--color-teal)] focus:outline-hidden"
+                        className="type-text min-h-11 w-full rounded-[10px] border border-[var(--color-border-input)] bg-[var(--color-surface)] px-[14px] py-[10px] text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:border-[var(--color-teal)] focus:outline-hidden"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="signup-confirm-pin" className="block text-[13px] font-semibold text-[var(--color-ink)] mb-1.5">
+                      <label htmlFor="signup-confirm-pin" className="type-support block text-[var(--color-ink)] mb-1.5 font-semibold">
                         Confirm security PIN
                       </label>
                       <input
@@ -941,19 +941,19 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                         }}
                         placeholder="Re-enter your PIN"
                         className={cx(
-                          'min-h-11 w-full rounded-[10px] border bg-[var(--color-surface)] px-[14px] py-[10px] font-mono text-[15px] text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-hidden',
+                          'type-text min-h-11 w-full rounded-[10px] border bg-[var(--color-surface)] px-[14px] py-[10px] font-mono text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-hidden',
                           pinMismatch ? 'border-[#ba594a]' : 'border-[var(--color-border-input)] focus:border-[var(--color-teal)]',
                         )}
                       />
                       {pinMismatch && (
-                        <p role="alert" className="mt-1.5 font-mono text-xs font-medium text-[#853b2e] dark:text-[#f6cbbd]">
+                        <p role="alert" className="type-support mt-1.5 text-[#853b2e] dark:text-[#f6cbbd] font-medium">
                           PINs don’t match. Check both entries and try again.
                         </p>
                       )}
                     </div>
 
                     <div>
-                      <label htmlFor="signup-display-name" className="block text-[13px] font-semibold text-[var(--color-ink)] mb-1.5">
+                      <label htmlFor="signup-display-name" className="type-support block text-[var(--color-ink)] mb-1.5 font-semibold">
                         Display name (optional)
                       </label>
                       <input
@@ -963,7 +963,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                         value={displayName}
                         onChange={(e) => setDisplayName(e.target.value)}
                         placeholder="Enter a display name"
-                        className="min-h-11 w-full rounded-[10px] border border-[var(--color-border-input)] bg-[var(--color-surface)] px-[14px] py-[10px] text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:border-[var(--color-teal)] focus:outline-hidden"
+                        className="type-support min-h-11 w-full rounded-[10px] border border-[var(--color-border-input)] bg-[var(--color-surface)] px-[14px] py-[10px] text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:border-[var(--color-teal)] focus:outline-hidden"
                       />
                     </div>
                   </div>
@@ -977,20 +977,21 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
               {/* SETUP COMPLETE */}
               {step === 'ready' && (
                 <>
-                  <span className="inline-flex w-fit rounded-[20px] bg-[#d7f3e4] dark:bg-[#144b45] px-[11px] py-[6px] text-[10px] font-bold uppercase tracking-[1.15px] text-[#225c52] dark:text-[#bdf1db]">
-                    SETUP COMPLETE
+                  <span className="type-support inline-flex w-fit rounded-[20px] bg-[#d7f3e4] dark:bg-[#144b45] px-[11px] py-[6px] text-[#225c52] dark:text-[#bdf1db]">
+                    Setup complete
                   </span>
                   <div>
-                    <h2 className="text-[32px] sm:text-[36px] font-bold leading-[40px] tracking-[-1.5px] text-[var(--color-ink)]">
+                    <h2 className="type-page-title text-[var(--color-ink)]">
                       Your account is ready
                     </h2>
-                    <p className="mt-1.5 text-[15px] leading-[22px] text-[var(--color-ink-muted)]">
+                    <p className="type-text mt-1.5 text-[var(--color-ink-muted)]">
                       You’ve verified your identity and set your security PIN. Link a bank to see your first balance in Apapo.
                     </p>
                   </div>
 
-                  <div className="rounded-[12px] border border-[var(--color-map-inset-border)] bg-[var(--color-map-inset-bg)] p-3.5 text-xs font-semibold text-[var(--color-ink)]">
-                    Identity verified · PIN set
+                  <div className="type-support space-y-0.5 rounded-[12px] border border-[var(--color-map-inset-border)] bg-[var(--color-map-inset-bg)] p-3.5 text-[var(--color-ink)] font-semibold">
+                    <p>Identity verified</p>
+                    <p>PIN set</p>
                   </div>
 
                   <Button onClick={() => nav('/banks?link=1', { replace: true })} block>
@@ -999,7 +1000,7 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
                   <button
                     type="button"
                     onClick={() => nav('/', { replace: true })}
-                    className="text-center text-xs font-semibold text-[var(--color-teal)] hover:underline cursor-pointer"
+                    className="type-support text-center text-[var(--color-teal)] hover:underline cursor-pointer font-semibold"
                   >
                     Go to dashboard instead
                   </button>
@@ -1010,9 +1011,9 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
         </div>
 
         {/* Bottom Footer */}
-        <footer className="flex items-center justify-between text-xs">
-          <span className="font-bold text-[var(--color-ink-muted)]">Apapo</span>
-          <div className="flex items-center gap-[18px] font-semibold text-[var(--color-teal)]">
+        <footer className="type-support flex items-center justify-between">
+          <span className="text-[var(--color-ink-muted)] font-semibold">Apapo</span>
+          <div className="flex items-center gap-[18px] text-[var(--color-teal)] font-semibold">
             <button type="button" onClick={() => setLegalModal('privacy')} className="hover:underline cursor-pointer">
               Privacy notice
             </button>
@@ -1027,18 +1028,18 @@ export function Onboarding({ initialMode }: { initialMode?: FlowMode } = {}) {
         <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
           <div className="w-full max-w-md space-y-3 rounded-[20px] border border-[var(--color-border-card)] bg-[var(--color-surface)] p-6">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-[var(--color-ink)]">
+              <h3 className="type-text text-[var(--color-ink)]">
                 {legalModal === 'privacy' ? 'Privacy notice' : 'Terms of use'}
               </h3>
               <button
                 type="button"
                 onClick={() => setLegalModal(null)}
-                className="text-xs font-semibold text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer"
+                className="type-support text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer font-semibold"
               >
                 Close
               </button>
             </div>
-            <p className="text-xs leading-relaxed text-[var(--color-ink-muted)]">
+            <p className="type-support leading-relaxed text-[var(--color-ink-muted)]">
               {legalModal === 'privacy'
                 ? 'Apapo uses CBN-compliant Open Banking tokenized consent. Your BVN is hashed for identity verification and never displayed back to you, and banking passwords or card PINs are never stored.'
                 : 'By creating an Apapo account, you authorize Open Banking consent grants you explicitly approve and can revoke any linked bank account at any time from Linked Accounts.'}

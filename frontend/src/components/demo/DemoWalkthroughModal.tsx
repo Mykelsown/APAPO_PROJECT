@@ -61,44 +61,44 @@ export function DemoWalkthroughModal({
     >
       <div className="w-full max-w-md space-y-4 rounded-[20px] border border-[var(--color-border-card)] bg-[var(--color-surface)] p-5">
         <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-2">
-          <span className="rounded-full border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-teal)]">
+          <span className="type-support rounded-full border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] px-2.5 py-0.5 text-[var(--color-teal)]">
             Demo Script Step {slide + 1} of {steps.length}
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="text-xs font-semibold text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
+            className="type-support text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-colors cursor-pointer font-semibold"
           >
             Close
           </button>
         </div>
 
         <div className="space-y-2">
-          <h2 className="text-base font-bold text-[var(--color-ink)]">{cur.title}</h2>
-          <p className="text-sm leading-relaxed font-medium text-[var(--color-ink-muted)]">{cur.summary}</p>
+          <h2 className="type-section-title text-[var(--color-ink)]">{cur.title}</h2>
+          <p className="type-support leading-relaxed text-[var(--color-ink-muted)] font-medium">{cur.summary}</p>
         </div>
 
         <div className="flex items-center justify-between pt-2">
           <Link
             to={cur.actionLink}
             onClick={onClose}
-            className="rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] px-3.5 py-2 text-xs font-bold text-[var(--color-teal)] hover:brightness-95 transition-all"
+            className="type-support rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] px-3.5 py-2 text-[var(--color-teal)] hover:brightness-95 transition-all"
           >
             {cur.actionText}
           </Link>
 
           <div className="flex gap-2">
             {slide > 0 && (
-              <Button variant="secondary" onClick={() => setSlide((s) => s - 1)} className="h-9 px-3 text-xs">
+              <Button variant="secondary" onClick={() => setSlide((s) => s - 1)} className="type-support h-9 px-3">
                 Back
               </Button>
             )}
             {slide < steps.length - 1 ? (
-              <Button onClick={() => setSlide((s) => s + 1)} className="h-9 px-3 text-xs">
+              <Button onClick={() => setSlide((s) => s + 1)} className="type-support h-9 px-3">
                 Next
               </Button>
             ) : (
-              <Button onClick={onClose} className="h-9 px-3 text-xs">
+              <Button onClick={onClose} className="type-support h-9 px-3">
                 Finish Tour
               </Button>
             )}

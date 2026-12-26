@@ -58,8 +58,8 @@ export default function SetPinScreen() {
       <View style={{ gap: 7 }}>
         <Text
           style={{
-            fontFamily: FONTS.bold,
-            fontSize: 34,
+            fontFamily: FONTS.semibold,
+            fontSize: 32,
             lineHeight: 39,
             letterSpacing: -1.15,
             color: tokens.ink,
@@ -67,7 +67,7 @@ export default function SetPinScreen() {
         >
           Set your security PIN
         </Text>
-        <Text style={{ fontFamily: FONTS.regular, fontSize: 15, lineHeight: 23, color: tokens.inkMuted }}>
+        <Text style={{ fontFamily: FONTS.regular, fontSize: 16, lineHeight: 23, color: tokens.inkMuted }}>
           Choose a 4–6 digit PIN to authorize payments and sensitive account changes.
         </Text>
       </View>
@@ -112,7 +112,7 @@ export default function SetPinScreen() {
             style={[
               {
                 fontFamily: FONTS.monoMedium,
-                fontSize: 12,
+                fontSize: 13,
                 lineHeight: 18,
                 color: tokens.peachInk,
               },

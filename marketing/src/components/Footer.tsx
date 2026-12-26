@@ -23,7 +23,7 @@ export function Footer() {
         </Link>
 
         {/* Mobile dot-separated links */}
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-[8px] gap-y-[4px] text-[13px] font-semibold leading-[20px] text-white md:hidden">
+        <nav aria-label="Footer" className="type-support flex flex-wrap items-center gap-x-[8px] gap-y-[4px] text-white md:hidden font-semibold">
           {FOOTER_LINKS.map((item, idx) => (
             <Fragment key={item.to}>
               {idx > 0 && (
@@ -39,7 +39,7 @@ export function Footer() {
         </nav>
 
         {/* Desktop spaced links */}
-        <nav aria-label="Footer" className="hidden items-center gap-[28px] text-[14px] font-medium leading-[18px] text-[#d6e8e4] md:flex">
+        <nav aria-label="Footer" className="type-support hidden items-center gap-[28px] text-[#d6e8e4] md:flex font-medium">
           {FOOTER_LINKS.map((item) => (
             <Link key={item.to} to={item.to} className="transition-colors hover:text-white">
               {item.label}
@@ -47,7 +47,7 @@ export function Footer() {
           ))}
         </nav>
 
-        <p className="text-[12px] font-normal leading-[19px] text-[#c5e6d9] md:text-[14px] md:font-medium md:leading-[18px] md:text-[#d6e8e4]">
+        <p className="type-support font-normal text-[#c5e6d9] md:font-medium md:leading-[18px] md:text-[#d6e8e4]">
           Open banking for Nigeria
         </p>
       </div>

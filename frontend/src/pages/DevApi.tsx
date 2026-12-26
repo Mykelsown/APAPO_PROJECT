@@ -64,20 +64,20 @@ export function DevApi() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="space-y-4 lg:col-span-7">
           <Card className="space-y-2 p-5">
-            <h1 className="text-xl font-bold text-[var(--color-ink)]">API Explorer</h1>
-            <p className="text-xs sm:text-sm text-[var(--color-ink-muted)]">
+            <h1 className="type-page-title text-[var(--color-ink)]">API Explorer</h1>
+            <p className="type-support text-[var(--color-ink-muted)]">
               Wired directly to the Go backend via <span className="font-mono">@apapo/shared</span>. Run <span className="font-mono">auth.verifyOtp</span> first to sign in.
             </p>
-            <p className="flex items-center gap-2 text-xs font-mono text-[var(--color-ink)]">
+            <p className="type-support flex items-center gap-2 text-[var(--color-ink)] font-mono">
               Sample: {formatKobo(12_345_678)} <RiskBadge tier="unknown" />
             </p>
           </Card>
 
           <Card className="space-y-3 p-5">
-            <h2 className="text-xs font-semibold text-[var(--color-ink-muted)]">Endpoint Triggers</h2>
+            <h2 className="type-support text-[var(--color-ink-muted)] font-semibold">Endpoint Triggers</h2>
             <div className="flex flex-wrap gap-2">
               {calls.map((c) => (
-                <Button key={c[0]} variant="secondary" disabled={busy} onClick={() => run(c)} className="min-h-9 text-xs font-mono">
+                <Button key={c[0]} variant="secondary" disabled={busy} onClick={() => run(c)} className="type-support min-h-9 font-mono">
                   {c[0]}
                 </Button>
               ))}
@@ -86,10 +86,10 @@ export function DevApi() {
         </div>
 
         <div className="lg:col-span-5 lg:sticky lg:top-6">
-          <div className="rounded-[19px] border border-[#25554e] bg-[#042f2e] p-4 font-mono text-xs text-[#e0f3eb]">
+          <div className="type-support rounded-[19px] border border-[#25554e] bg-[#042f2e] p-4 text-[#e0f3eb] font-mono">
             <div className="flex items-center justify-between border-b border-[#25554e] pb-2 mb-2">
-              <span className="text-[10px] font-medium text-[#bdf1db]">Console Response</span>
-              <button type="button" onClick={() => setOut('')} className="text-[10px] text-[#9fc4b8] hover:text-white cursor-pointer">
+              <span className="type-support text-[#bdf1db] font-medium">Console Response</span>
+              <button type="button" onClick={() => setOut('')} className="type-support text-[#9fc4b8] hover:text-white cursor-pointer">
                 Clear
               </button>
             </div>

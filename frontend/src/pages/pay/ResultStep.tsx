@@ -66,37 +66,37 @@ export function ResultStep({ status, preview, recipient, onRetry, onNewPayment, 
           <div className="flex items-start gap-3.5">
             <div
               aria-hidden
-              className="flex size-12 shrink-0 items-center justify-center rounded-[14px] bg-[var(--color-mint-soft)] text-xl font-bold text-[var(--color-teal)]"
+              className="type-section-title flex size-12 shrink-0 items-center justify-center rounded-[14px] bg-[var(--color-mint-soft)] text-[var(--color-teal)]"
             >
               ✓
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-[var(--color-ink)]">Payment sent</h2>
-              <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
-                Payment successful · {formatKobo(preview.total_amount_kobo)} delivered to {recipient}.
+              <h2 className="type-main-figure text-[var(--color-ink)]">Payment sent</h2>
+              <p className="type-support mt-1 text-[var(--color-ink-muted)]">
+                Payment successful — {formatKobo(preview.total_amount_kobo)} delivered to {recipient}.
               </p>
             </div>
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-xs font-bold uppercase tracking-[1px] text-[var(--color-ink-muted)]">What happened</h3>
+            <h3 className="type-support text-[var(--color-ink-muted)]">What happened</h3>
             <div className="space-y-2">
               {currentStatus.legs.map((l) => (
                 <div
                   key={l.account_id}
-                  className="flex items-center justify-between rounded-[12px] border border-[var(--color-border-card)] p-3 text-xs"
+                  className="type-support flex items-center justify-between rounded-[12px] border border-[var(--color-border-card)] p-3"
                 >
-                  <span className="font-semibold text-[var(--color-ink)]">
-                    {l.bank_name ?? l.account_id} · <span className="font-mono">{formatKobo(l.amount_kobo)}</span>
+                  <span className="text-[var(--color-ink)] font-semibold">
+                    {l.bank_name ?? l.account_id} — <span className="tabular-nums">{formatKobo(l.amount_kobo)}</span>
                   </span>
-                  <span className="rounded-full bg-[var(--color-mint-soft)] px-2.5 py-0.5 font-semibold text-[var(--color-teal)]">
+                  <span className="rounded-full bg-[var(--color-mint-soft)] px-2.5 py-0.5 text-[var(--color-teal)] font-semibold">
                     Debited
                   </span>
                 </div>
               ))}
-              <div className="flex items-center justify-between rounded-[12px] border border-[var(--color-border-card)] p-3 text-xs">
-                <span className="font-semibold text-[var(--color-ink)]">Recipient credited</span>
-                <span className="rounded-full bg-[var(--color-mint-soft)] px-2.5 py-0.5 font-semibold text-[var(--color-teal)]">
+              <div className="type-support flex items-center justify-between rounded-[12px] border border-[var(--color-border-card)] p-3">
+                <span className="text-[var(--color-ink)] font-semibold">Recipient credited</span>
+                <span className="rounded-full bg-[var(--color-mint-soft)] px-2.5 py-0.5 text-[var(--color-teal)] font-semibold">
                   Complete
                 </span>
               </div>
@@ -118,18 +118,18 @@ export function ResultStep({ status, preview, recipient, onRetry, onNewPayment, 
 
         <Card className="lg:col-span-5 space-y-4 p-5 sm:p-6">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-[var(--color-ink)]">Receipt</h3>
-            <span className="rounded-full bg-[var(--color-mint-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--color-teal)]">
+            <h3 className="type-text text-[var(--color-ink)]">Receipt</h3>
+            <span className="type-support rounded-full bg-[var(--color-mint-soft)] px-2.5 py-0.5 text-[var(--color-teal)] font-semibold">
               Successful
             </span>
           </div>
 
           <div className="rounded-[14px] bg-[#042f2e] p-4 text-white">
-            <p className="text-[10px] font-bold uppercase tracking-[1.1px] text-[#bdf1db]">TOTAL DEBITED</p>
-            <p className="mt-1 font-mono text-2xl font-bold tabular-nums">{formatKobo(totalDebited)}</p>
+            <p className="type-support text-[#bdf1db]">Total debited</p>
+            <p className="type-main-figure mt-1 tabular-nums">{formatKobo(totalDebited)}</p>
           </div>
 
-          <dl className="space-y-2 text-xs">
+          <dl className="type-support space-y-2">
             <Row k="Reference" v={currentStatus.payment_id} />
             {currentStatus.legs.map((l) => (
               <Row key={l.account_id} k={l.bank_name ?? l.account_id} v={formatKobo(l.amount_kobo)} />
@@ -161,32 +161,32 @@ export function ResultStep({ status, preview, recipient, onRetry, onNewPayment, 
           <div className="flex items-start gap-3.5">
             <div
               aria-hidden
-              className="flex size-12 shrink-0 items-center justify-center rounded-[14px] bg-[var(--color-mint-soft)] text-xl font-bold text-[var(--color-teal)]"
+              className="type-section-title flex size-12 shrink-0 items-center justify-center rounded-[14px] bg-[var(--color-mint-soft)] text-[var(--color-teal)]"
             >
               ↺
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-[var(--color-ink)]">Reversal complete</h2>
-              <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
+              <h2 className="type-main-figure text-[var(--color-ink)]">Reversal complete</h2>
+              <p className="type-support mt-1 text-[var(--color-ink-muted)]">
                 {currentStatus.message || 'Payment did not go through. We reversed the earlier steps. Your money is back.'}
               </p>
             </div>
           </div>
 
-          <div className="rounded-[12px] bg-[var(--color-surface-subtle)] p-3.5 text-xs font-medium text-[var(--color-ink)]">
+          <div className="type-support rounded-[12px] bg-[var(--color-surface-subtle)] p-3.5 text-[var(--color-ink)] font-medium">
             You can now start a new payment if you still need to pay this recipient.
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-xs font-bold uppercase tracking-[1px] text-[var(--color-ink-muted)]">What happened</h3>
-            <ul className="space-y-2 text-xs">
+            <h3 className="type-support text-[var(--color-ink-muted)]">What happened</h3>
+            <ul className="type-support space-y-2">
               {currentStatus.legs.map((l) => (
                 <li
                   key={l.account_id}
                   className="flex items-center justify-between rounded-[12px] border border-[var(--color-border-card)] p-3"
                 >
-                  <span className="font-semibold text-[var(--color-ink)]">{l.bank_name ?? l.account_id}</span>
-                  <span className="rounded-full bg-[var(--color-mint-soft)] px-2.5 py-0.5 font-semibold text-[var(--color-teal)]">
+                  <span className="text-[var(--color-ink)] font-semibold">{l.bank_name ?? l.account_id}</span>
+                  <span className="rounded-full bg-[var(--color-mint-soft)] px-2.5 py-0.5 text-[var(--color-teal)] font-semibold">
                     {l.state === 'reversed' ? 'Returned' : l.state === 'failed' ? 'Could not be charged' : l.state}
                   </span>
                 </li>
@@ -206,18 +206,18 @@ export function ResultStep({ status, preview, recipient, onRetry, onNewPayment, 
 
         <Card className="lg:col-span-5 space-y-4 p-5 sm:p-6">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-[var(--color-ink)]">Reversal record</h3>
-            <span className="rounded-full bg-[var(--color-mint-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--color-teal)]">
+            <h3 className="type-text text-[var(--color-ink)]">Reversal record</h3>
+            <span className="type-support rounded-full bg-[var(--color-mint-soft)] px-2.5 py-0.5 text-[var(--color-teal)] font-semibold">
               Refunded
             </span>
           </div>
 
           <div className="rounded-[14px] bg-[#042f2e] p-4 text-white">
-            <p className="text-[10px] font-bold uppercase tracking-[1.1px] text-[#bdf1db]">TOTAL REFUNDED</p>
-            <p className="mt-1 font-mono text-2xl font-bold tabular-nums">{formatKobo(totalRefunded)}</p>
+            <p className="type-support text-[#bdf1db]">Total refunded</p>
+            <p className="type-main-figure mt-1 tabular-nums">{formatKobo(totalRefunded)}</p>
           </div>
 
-          <dl className="space-y-2 text-xs">
+          <dl className="type-support space-y-2">
             <Row k="Payment reference" v={currentStatus.payment_id} />
             <Row k="Net debit after reversal" v="₦0.00" bold />
           </dl>
@@ -237,13 +237,13 @@ export function ResultStep({ status, preview, recipient, onRetry, onNewPayment, 
         <div className="flex items-start gap-3.5">
           <div
             aria-hidden
-            className="flex size-12 shrink-0 items-center justify-center rounded-[14px] bg-[var(--color-peach-surface)] text-xl font-bold text-[var(--color-peach-ink)]"
+            className="type-section-title flex size-12 shrink-0 items-center justify-center rounded-[14px] bg-[var(--color-peach-surface)] text-[var(--color-peach-ink)]"
           >
             ⏳
           </div>
           <div>
-            <h2 className="text-2xl font-bold text-[var(--color-ink)]">Payment failed</h2>
-            <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
+            <h2 className="type-main-figure text-[var(--color-ink)]">Payment failed</h2>
+            <p className="type-support mt-1 text-[var(--color-ink-muted)]">
               {currentStatus.message || 'We are returning debited funds back into your account.'}
             </p>
           </div>
@@ -251,21 +251,21 @@ export function ResultStep({ status, preview, recipient, onRetry, onNewPayment, 
 
         <div
           role="alert"
-          className="rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-xs font-semibold text-[var(--color-peach-ink)]"
+          className="type-support rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-[var(--color-peach-ink)] font-semibold"
         >
           Do not try again until the reversal is complete.
         </div>
 
         <div className="space-y-2">
-          <h3 className="text-xs font-bold uppercase tracking-[1px] text-[var(--color-ink-muted)]">What happened</h3>
-          <ul className="space-y-2 text-xs">
+          <h3 className="type-support text-[var(--color-ink-muted)]">What happened</h3>
+          <ul className="type-support space-y-2">
             {currentStatus.legs.map((l) => (
               <li
                 key={l.account_id}
                 className="flex items-center justify-between rounded-[12px] border border-[var(--color-border-card)] p-3"
               >
-                <span className="font-semibold text-[var(--color-ink)]">
-                  {l.bank_name ?? l.account_id} · <span className="font-mono">{formatKobo(l.amount_kobo)}</span>
+                <span className="text-[var(--color-ink)] font-semibold">
+                  {l.bank_name ?? l.account_id} — <span className="tabular-nums">{formatKobo(l.amount_kobo)}</span>
                 </span>
                 <span
                   className={`rounded-full px-2.5 py-0.5 font-semibold ${
@@ -284,7 +284,7 @@ export function ResultStep({ status, preview, recipient, onRetry, onNewPayment, 
         {refreshError && (
           <div
             role="alert"
-            className="rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-xs font-medium text-[var(--color-peach-ink)]"
+            className="type-support rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-[var(--color-peach-ink)] font-medium"
           >
             {refreshError}
           </div>
@@ -302,18 +302,18 @@ export function ResultStep({ status, preview, recipient, onRetry, onNewPayment, 
 
       <Card className="lg:col-span-5 space-y-4 p-5 sm:p-6">
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-bold text-[var(--color-ink)]">Reversal record</h3>
-          <span className="rounded-full bg-[var(--color-peach-surface)] px-2.5 py-0.5 text-xs font-semibold text-[var(--color-peach-ink)]">
+          <h3 className="type-text text-[var(--color-ink)]">Reversal record</h3>
+          <span className="type-support rounded-full bg-[var(--color-peach-surface)] px-2.5 py-0.5 text-[var(--color-peach-ink)] font-semibold">
             Reversal pending
           </span>
         </div>
 
         <div className="rounded-[14px] bg-[#042f2e] p-4 text-white">
-          <p className="text-[10px] font-bold uppercase tracking-[1.1px] text-[#f2b7a3]">REFUND PENDING</p>
-          <p className="mt-1 font-mono text-2xl font-bold tabular-nums">{formatKobo(pendingRefund)}</p>
+          <p className="type-support text-[#f2b7a3]">Refund pending</p>
+          <p className="type-main-figure mt-1 tabular-nums">{formatKobo(pendingRefund)}</p>
         </div>
 
-        <dl className="space-y-2 text-xs">
+        <dl className="type-support space-y-2">
           <Row k="Payment reference" v={currentStatus.payment_id} />
           <Row k="Reversal attempts" v={String(currentStatus.reversal_attempt_count ?? 1)} />
         </dl>
@@ -324,9 +324,9 @@ export function ResultStep({ status, preview, recipient, onRetry, onNewPayment, 
 
 function Row({ k, v, bold }: { k: string; v: string; bold?: boolean }) {
   return (
-    <div className={bold ? 'flex justify-between border-t border-[var(--color-border-card)] pt-2 font-bold text-[var(--color-ink)]' : 'flex justify-between'}>
+    <div className={bold ? 'flex justify-between border-t border-[var(--color-border-card)] pt-2 text-[var(--color-ink)] font-semibold' : 'flex justify-between'}>
       <dt className="text-[var(--color-ink-muted)] font-medium">{k}</dt>
-      <dd className="font-mono tabular-nums font-semibold text-[var(--color-ink)]">{v}</dd>
+      <dd className="tabular-nums text-[var(--color-ink)] font-semibold">{v}</dd>
     </div>
   )
 }

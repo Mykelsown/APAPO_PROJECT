@@ -16,8 +16,8 @@ export default function AccountReadyScreen() {
       <View style={{ gap: 7 }}>
         <Text
           style={{
-            fontFamily: FONTS.bold,
-            fontSize: 34,
+            fontFamily: FONTS.semibold,
+            fontSize: 32,
             lineHeight: 39,
             letterSpacing: -1.15,
             color: tokens.ink,
@@ -25,15 +25,20 @@ export default function AccountReadyScreen() {
         >
           Your account is ready
         </Text>
-        <Text style={{ fontFamily: FONTS.regular, fontSize: 15, lineHeight: 23, color: tokens.inkMuted }}>
+        <Text style={{ fontFamily: FONTS.regular, fontSize: 16, lineHeight: 23, color: tokens.inkMuted }}>
           You’ve verified your identity and set your security PIN. Link a bank to see your first balance in Apapo.
         </Text>
       </View>
 
       <Card subtle style={{ gap: 6 }}>
-        <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }}>
-          Identity verified · PIN set
-        </Text>
+        <View style={{ gap: 2 }}>
+          <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }}>
+            Identity verified
+          </Text>
+          <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }}>
+            PIN set
+          </Text>
+        </View>
         <Text style={{ fontFamily: FONTS.regular, fontSize: 13, lineHeight: 19, color: tokens.inkMuted }}>
           Linking a bank is a separate step. You’ll review what the bank shares before granting access.
         </Text>

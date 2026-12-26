@@ -66,18 +66,18 @@ export function ClosingCta({ topPadding = true }: ClosingCtaProps) {
             ))}
           </div>
 
-          <p className="relative text-[10px] font-bold leading-[15px] tracking-[1.15px] text-[#bdf1db] md:text-[12px] md:tracking-[1.44px] md:text-[#c7f9dc]">
+          <p className="type-support relative text-[#bdf1db] md:text-[#c7f9dc]">
             GET STARTED
           </p>
-          <h2 className="relative text-[32px] font-bold leading-[37px] tracking-[-1.1px] text-white md:text-[57px] md:leading-[62px] md:tracking-[-2.85px]">
+          <h2 className="type-hero-title relative text-white md:leading-[62px]">
             Bring your banks together.
           </h2>
-          <p className="relative text-[14px] font-normal leading-[21px] text-[#c5e6d9] md:text-[17px] md:text-[#d8e8e4]">
+          <p className="type-text relative font-normal text-[#c5e6d9] md:text-[#d8e8e4]">
             Verify your phone and BVN, then set a security PIN.
           </p>
           <a
             href="/onboarding"
-            className="relative inline-flex items-center justify-center gap-[8px] rounded-[24px] bg-[#bdf1db] px-[15px] py-[11px] text-[13px] font-semibold leading-[20px] text-[#042f2e] transition-colors hover:bg-[#c7f9dc] md:gap-[12px] md:rounded-[28px] md:bg-[#c7f9dc] md:px-[20px] md:py-[14px] md:text-[15px] md:leading-[19px] md:hover:bg-[#bdf1db]"
+            className="type-text relative inline-flex items-center justify-center gap-[8px] rounded-[24px] bg-[#bdf1db] px-[15px] py-[11px] text-[#042f2e] transition-colors hover:bg-[#c7f9dc] md:gap-[12px] md:rounded-[28px] md:bg-[#c7f9dc] md:px-[20px] md:py-[14px] md:leading-[19px] md:hover:bg-[#bdf1db] font-semibold"
           >
             <span>Get started</span>
             <ArrowRightIcon className="hidden size-[17px] text-[#042f2e] md:block" />

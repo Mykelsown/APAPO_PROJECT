@@ -10,7 +10,9 @@
     "./api/*": "./src/api/*.ts",
     "./api/*.ts": "./src/api/*.ts",
     "./lib/*": "./src/lib/*.ts",
-    "./lib/*.ts": "./src/lib/*.ts"
+    "./lib/*.ts": "./src/lib/*.ts",
+    "./theme/*": "./src/theme/*.ts",
+    "./theme/*.ts": "./src/theme/*.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

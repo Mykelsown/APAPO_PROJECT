@@ -32,7 +32,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={t.id}
             role={t.kind === 'error' ? 'alert' : 'status'}
             className={cx(
-              'pointer-events-auto w-full max-w-sm rounded-[14px] border px-4 py-3 text-sm font-semibold shadow-none',
+              'type-support pointer-events-auto w-full max-w-sm rounded-[14px] border px-4 py-3 font-medium shadow-none',
               t.kind === 'error'
                 ? 'border-[var(--color-danger-border)] bg-[#9f2d36] text-white'
                 : t.kind === 'success'

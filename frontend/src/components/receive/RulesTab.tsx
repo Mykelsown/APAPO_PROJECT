@@ -22,12 +22,12 @@ export function RulesTab({ form }: { form: RulesFormState }) {
         <Card className="lg:col-span-7 space-y-5 p-5 sm:p-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-bold text-[var(--color-ink)]">Monthly allocation</h2>
-              <p className="text-xs text-[var(--color-ink-muted)]">
+              <h2 className="type-section-title text-[var(--color-ink)]">Monthly allocation</h2>
+              <p className="type-support text-[var(--color-ink-muted)]">
                 Automated split rule on incoming confirmed deposits
               </p>
             </div>
-            <span className="rounded-full bg-[var(--color-mint-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-teal)]">
+            <span className="type-support rounded-full bg-[var(--color-mint-soft)] px-3 py-1 text-[var(--color-teal)] font-semibold">
               Active rule
             </span>
           </div>
@@ -35,30 +35,30 @@ export function RulesTab({ form }: { form: RulesFormState }) {
           {form.ruleNotice && (
             <div
               role="alert"
-              className="rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-xs font-medium text-[var(--color-peach-ink)]"
+              className="type-support rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3 text-[var(--color-peach-ink)] font-medium"
             >
               {form.ruleNotice}
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-3 rounded-[12px] bg-[var(--color-surface-subtle)] p-3.5 text-xs">
+          <div className="type-support grid grid-cols-2 gap-3 rounded-[12px] bg-[var(--color-surface-subtle)] p-3.5">
             <div>
               <p className="text-[var(--color-ink-muted)]">Receiving account</p>
-              <p className="mt-0.5 font-bold text-[var(--color-ink)]">
+              <p className="mt-0.5 text-[var(--color-ink)] font-semibold">
                 {receivingAccount?.bank_name ?? activeRules.receiving_account_id}
               </p>
             </div>
             <div>
               <p className="text-[var(--color-ink-muted)]">Rule type</p>
-              <p className="mt-0.5 font-bold text-[var(--color-ink)]">Standing percentage & fixed split</p>
+              <p className="mt-0.5 text-[var(--color-ink)] font-semibold">Standing percentage & fixed split</p>
             </div>
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-xs font-bold uppercase tracking-[1px] text-[var(--color-ink-muted)]">
+            <h3 className="type-support text-[var(--color-ink-muted)]">
               Distribution rules
             </h3>
-            <div className="space-y-2 text-xs">
+            <div className="type-support space-y-2">
               {activeRules.destinations.map((d, i) => {
                 const target = d.beneficiary
                   ? `${d.beneficiary.account_name} (${d.beneficiary.bank_code})`
@@ -68,24 +68,24 @@ export function RulesTab({ form }: { form: RulesFormState }) {
                     key={i}
                     className="flex items-center justify-between rounded-[12px] border border-[var(--color-border-card)] px-3.5 py-2.5"
                   >
-                    <span className="font-semibold text-[var(--color-ink)]">{target}</span>
-                    <span className="font-mono font-bold text-[var(--color-ink)]">
+                    <span className="text-[var(--color-ink)] font-semibold">{target}</span>
+                    <span className="text-[var(--color-ink)] font-semibold">
                       {d.percent !== undefined ? `${d.percent}%` : `₦${Math.round((d.fixed_kobo ?? 0) / 100).toLocaleString()}`}
                     </span>
                   </div>
                 )
               })}
               <div className="flex items-center justify-between rounded-[12px] bg-[var(--color-mint-soft)] px-3.5 py-2.5">
-                <span className="font-semibold text-[var(--color-ink)]">
+                <span className="text-[var(--color-ink)] font-semibold">
                   Retained in {receivingAccount?.bank_name ?? 'receiving account'}
                 </span>
-                <span className="font-mono font-bold text-[var(--color-teal)]">{retainedPct}% retained</span>
+                <span className="text-[var(--color-teal)] font-semibold tabular-nums">{retainedPct}% retained</span>
               </div>
             </div>
           </div>
 
           <div className="border-t border-[var(--color-border-card)] pt-4 space-y-3">
-            <p className="text-xs text-[var(--color-ink-muted)]">
+            <p className="type-support text-[var(--color-ink-muted)]">
               Standing authorisation active. Unverified deposits are held and never auto-split.
             </p>
             <div className="flex gap-2.5">
@@ -107,8 +107,8 @@ export function RulesTab({ form }: { form: RulesFormState }) {
         <div className="lg:col-span-5 space-y-4">
           <div className="rounded-[19px] border border-[#25554e] bg-[#042f2e] p-5 text-white space-y-4">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[1.2px] text-[#bdf1db]">ROUTING MAP</p>
-              <h3 className="mt-0.5 text-lg font-bold">Hypothetical deposit split</h3>
+              <p className="type-support text-[#bdf1db]">Routing map</p>
+              <h3 className="type-text mt-0.5">Hypothetical deposit split</h3>
             </div>
             <div className="flex h-4 w-full overflow-hidden rounded-full bg-[#104541]">
               {activeRules.destinations.map((d, i) => (
@@ -119,7 +119,7 @@ export function RulesTab({ form }: { form: RulesFormState }) {
               ))}
               <div style={{ width: `${retainedPct}%`, backgroundColor: '#38766c' }} />
             </div>
-            <div className="space-y-1.5 text-xs">
+            <div className="type-support space-y-1.5">
               {activeRules.destinations.map((d, i) => {
                 const name = d.beneficiary
                   ? d.beneficiary.account_name
@@ -127,7 +127,7 @@ export function RulesTab({ form }: { form: RulesFormState }) {
                 return (
                   <div key={i} className="flex items-center justify-between text-[#d7f0e7]">
                     <span>{name}</span>
-                    <span className="font-mono font-bold text-[#bdf1db]">
+                    <span className="text-[#bdf1db] font-semibold">
                       {d.percent !== undefined ? `${d.percent}%` : `₦${Math.round((d.fixed_kobo ?? 0) / 100).toLocaleString()}`}
                     </span>
                   </div>
@@ -135,7 +135,7 @@ export function RulesTab({ form }: { form: RulesFormState }) {
               })}
               <div className="flex items-center justify-between border-t border-[#25554e] pt-1.5 text-[#d7f0e7]">
                 <span>Retained</span>
-                <span className="font-mono font-bold text-[#bdf1db]">{retainedPct}%</span>
+                <span className="text-[#bdf1db] font-semibold tabular-nums">{retainedPct}%</span>
               </div>
             </div>
           </div>
@@ -169,20 +169,20 @@ export function RulesTab({ form }: { form: RulesFormState }) {
 function SafeguardsCard() {
   return (
     <div className="rounded-[19px] border border-[var(--color-map-inset-border)] bg-[var(--color-mint-soft)] p-5 space-y-2.5">
-      <h3 className="text-[11px] font-bold uppercase tracking-[1.2px] text-[var(--color-teal)]">
+      <h3 className="type-support text-[var(--color-teal)]">
         Routing safeguards
       </h3>
-      <ul className="space-y-2 text-xs text-[var(--color-ink)]">
+      <ul className="type-support space-y-2 text-[var(--color-ink)]">
         <li className="flex items-start gap-2">
-          <span className="font-bold text-[var(--color-teal)]">✓</span>
+          <span className="text-[var(--color-teal)] font-semibold">✓</span>
           <span>Double-entry balance verification on every incoming credit.</span>
         </li>
         <li className="flex items-start gap-2">
-          <span className="font-bold text-[var(--color-teal)]">✓</span>
+          <span className="text-[var(--color-teal)] font-semibold">✓</span>
           <span>Automated distribution capped strictly at 100%.</span>
         </li>
         <li className="flex items-start gap-2">
-          <span className="font-bold text-[var(--color-teal)]">✓</span>
+          <span className="text-[var(--color-teal)] font-semibold">✓</span>
           <span>Unverified deposits are held safely without auto-splitting.</span>
         </li>
       </ul>

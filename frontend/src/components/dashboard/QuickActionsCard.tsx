@@ -37,8 +37,8 @@ export function QuickActionsCard({ feed, activeBankCount }: Props) {
     <div className="flex h-full flex-col justify-between rounded-[19px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-4 py-4 space-y-3.5">
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <h2 className="text-[17px] font-bold text-[var(--color-ink)]">Quick actions</h2>
-          <span className="text-[11px] font-medium text-[var(--color-ink-muted)]">Core workspace tools</span>
+          <h2 className="type-section-title text-[var(--color-ink)]">Quick actions</h2>
+          <span className="type-support text-[var(--color-ink-muted)] font-medium">Core workspace tools</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -46,12 +46,12 @@ export function QuickActionsCard({ feed, activeBankCount }: Props) {
             to="/pay"
             className="flex flex-col justify-between rounded-[11px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-3 hover:border-[var(--color-teal)] transition-colors"
           >
-            <span className="inline-flex size-7 items-center justify-center rounded-[8px] bg-[#042f2e] text-[#bdf1db] text-xs font-bold">
+            <span className="type-support inline-flex size-7 items-center justify-center rounded-[8px] bg-[#042f2e] text-[#bdf1db]">
               ↗
             </span>
             <div className="mt-3">
-              <p className="text-[13px] font-bold text-[var(--color-ink)]">Split-Pay</p>
-              <p className="text-[11px] text-[var(--color-ink-muted)]">Pay from multiple banks</p>
+              <p className="type-support text-[var(--color-ink)]">Split-Pay</p>
+              <p className="type-support text-[var(--color-ink-muted)]">Pay from multiple banks</p>
             </div>
           </Link>
 
@@ -59,12 +59,12 @@ export function QuickActionsCard({ feed, activeBankCount }: Props) {
             to="/receive"
             className="flex flex-col justify-between rounded-[11px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-3 hover:border-[var(--color-teal)] transition-colors"
           >
-            <span className="inline-flex size-7 items-center justify-center rounded-[8px] bg-[#042f2e] text-[#bdf1db] text-xs font-bold">
+            <span className="type-support inline-flex size-7 items-center justify-center rounded-[8px] bg-[#042f2e] text-[#bdf1db]">
               ↙
             </span>
             <div className="mt-3">
-              <p className="text-[13px] font-bold text-[var(--color-ink)]">Split-Receive</p>
-              <p className="text-[11px] text-[var(--color-ink-muted)]">Route confirmed deposits</p>
+              <p className="type-support text-[var(--color-ink)]">Split-Receive</p>
+              <p className="type-support text-[var(--color-ink-muted)]">Route confirmed deposits</p>
             </div>
           </Link>
 
@@ -72,12 +72,12 @@ export function QuickActionsCard({ feed, activeBankCount }: Props) {
             to="/banks?link=1"
             className="flex flex-col justify-between rounded-[11px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-3 hover:border-[var(--color-teal)] transition-colors"
           >
-            <span className="inline-flex size-7 items-center justify-center rounded-[8px] bg-[#f2b7a3] text-[#042f2e] text-xs font-bold">
+            <span className="type-support inline-flex size-7 items-center justify-center rounded-[8px] bg-[#f2b7a3] text-[#042f2e]">
               +
             </span>
             <div className="mt-3">
-              <p className="text-[13px] font-bold text-[var(--color-ink)]">Link a bank</p>
-              <p className="text-[11px] text-[var(--color-ink-muted)]">Connect another account</p>
+              <p className="type-support text-[var(--color-ink)]">Link a bank</p>
+              <p className="type-support text-[var(--color-ink-muted)]">Connect another account</p>
             </div>
           </Link>
         </div>
@@ -87,17 +87,17 @@ export function QuickActionsCard({ feed, activeBankCount }: Props) {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <div className="flex flex-col justify-between rounded-[11px] border border-[var(--color-border-card)] bg-[var(--color-surface-muted)] p-3.5 space-y-2.5">
           <div>
-            <p className="text-[13px] font-bold text-[var(--color-ink)]">Spending insights</p>
-            <p className="mt-1 text-xs text-[var(--color-ink-muted)]">
-              Top category: <span className="font-semibold text-[var(--color-ink)]">{topCategory}</span>
+            <p className="type-support text-[var(--color-ink)]">Spending insights</p>
+            <p className="type-support mt-1 text-[var(--color-ink-muted)]">
+              Top category: <span className="text-[var(--color-ink)] font-semibold">{topCategory}</span>
             </p>
-            <p className="mt-0.5 font-mono text-sm font-bold text-[var(--color-ink)]">
-              {formatKobo(outflowTotal, hideBalance)} <span className="font-sans text-[11px] font-normal text-[var(--color-ink-muted)]">outflow</span>
+            <p className="type-support mt-0.5 text-[var(--color-ink)]">
+              {formatKobo(outflowTotal, hideBalance)} <span className="type-support font-sans font-normal text-[var(--color-ink-muted)]">outflow</span>
             </p>
           </div>
           <Link
             to="/aggregator"
-            className="inline-flex w-fit items-center rounded-[8px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:border-[var(--color-teal)] transition-colors"
+            className="type-support inline-flex w-fit items-center rounded-[8px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-3 py-1.5 text-[var(--color-ink)] hover:border-[var(--color-teal)] transition-colors font-semibold"
           >
             View analytics
           </Link>
@@ -108,17 +108,17 @@ export function QuickActionsCard({ feed, activeBankCount }: Props) {
           className="flex flex-col justify-between rounded-[11px] border border-[var(--color-map-inset-border)] bg-[var(--color-mint-soft)] p-3.5 space-y-2.5 hover:border-[var(--color-teal)] transition-colors"
         >
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[1.1px] text-[var(--color-teal)]">
+            <p className="type-support text-[var(--color-teal)]">
               Open Banking Consent
             </p>
-            <p className="mt-1 text-sm font-bold text-[var(--color-ink)]">
+            <p className="type-support mt-1 text-[var(--color-ink)]">
               {activeBankCount} active {activeBankCount === 1 ? 'connection' : 'connections'}
             </p>
-            <p className="mt-0.5 text-xs text-[var(--color-ink-muted)]">
+            <p className="type-support mt-0.5 text-[var(--color-ink-muted)]">
               Review or revoke access from Linked Accounts.
             </p>
           </div>
-          <span className="text-xs font-bold text-[var(--color-teal)]">Manage consent →</span>
+          <span className="type-support text-[var(--color-teal)]">Manage consent →</span>
         </Link>
       </div>
     </div>

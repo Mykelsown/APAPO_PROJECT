@@ -38,10 +38,10 @@ export function MoneyMapCard({ bankCards, totalKobo }: Props) {
       {/* Header Row */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-[24px] sm:text-[28px] font-bold leading-tight tracking-[-0.6px] text-white">
+          <h2 className="type-main-figure leading-tight text-white">
             Money Map
           </h2>
-          <p className="text-[14px] text-[#b8d7ce]">See how your linked balances add up.</p>
+          <p className="type-support text-[#b8d7ce]">See how your linked balances add up.</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -50,7 +50,7 @@ export function MoneyMapCard({ bankCards, totalKobo }: Props) {
             onClick={() => setShowRunway((v) => !v)}
             aria-expanded={showRunway}
             className={cx(
-              'rounded-[18px] px-3 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer',
+              'type-support rounded-[18px] px-3 py-1.5 font-medium transition-colors cursor-pointer',
               showRunway
                 ? 'bg-[#bdf1db] text-[#042f2e]'
                 : 'bg-[#164944] text-[#d2eae1] hover:bg-[#1d5b54]',
@@ -61,18 +61,22 @@ export function MoneyMapCard({ bankCards, totalKobo }: Props) {
 
           <span
             className={cx(
-              'inline-flex items-center gap-1.5 rounded-[18px] px-3 py-1.5 text-[11px] font-semibold',
+              'type-support inline-flex items-center gap-1.5 rounded-[18px] px-3 py-1.5 font-medium',
               anyDown ? 'bg-[#fae8df] text-[#743b2e]' : 'bg-[#e4f3ed] text-[#042f2e]',
             )}
           >
-            <span className={cx('size-1.5 rounded-full', anyDown ? 'bg-[#743b2e]' : 'bg-[#0f766e]')} />
+            {anyDown && (
+              <svg className="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9.303 3.376c.866 1.5-.217 3.374-1.948 3.374H4.645c-1.73 0-2.813-1.874-1.948-3.374L10.05 3.378c.866-1.5 3.032-1.5 3.898 0l7.355 12.748ZM12 15.75h.007v.008H12v-.008Z" />
+              </svg>
+            )}
             {anyDown ? 'Partial sync' : '100% Synced'}
           </span>
 
           <button
             type="button"
             onClick={toggleHideBalance}
-            className="inline-flex items-center gap-1.5 rounded-[24px] bg-[#fff4ed] px-3 py-1.5 text-[11px] font-semibold text-[#042f2e] hover:brightness-95 transition-all cursor-pointer"
+            className="type-support inline-flex items-center gap-1.5 rounded-[24px] bg-[#fff4ed] px-3 py-1.5 text-[#042f2e] hover:brightness-95 transition-all cursor-pointer font-semibold"
           >
             {hideBalance ? (
               <svg className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -109,7 +113,7 @@ export function MoneyMapCard({ bankCards, totalKobo }: Props) {
                 )}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="flex size-[37px] shrink-0 items-center justify-center rounded-[10px] bg-[#245e50] font-mono text-xs font-bold text-[#bdf1db]">
+                  <div className="type-support flex size-[37px] shrink-0 items-center justify-center rounded-[10px] bg-[#245e50] text-[#bdf1db]">
                     {card.bank_name
                       .split(/\s+/)
                       .slice(0, 2)
@@ -118,11 +122,11 @@ export function MoneyMapCard({ bankCards, totalKobo }: Props) {
                       .toUpperCase()}
                   </div>
                   <div className="min-w-0">
-                    <p className="truncate text-[13px] font-semibold text-[#daeee7]">{card.bank_name}</p>
+                    <p className="type-support truncate text-[#daeee7] font-semibold">{card.bank_name}</p>
                     {card.unavailable ? (
-                      <p className="text-[14px] font-semibold text-[#f4bca6]">Unavailable</p>
+                      <p className="type-support text-[#f4bca6] font-semibold">Unavailable</p>
                     ) : (
-                      <p className="font-mono text-[17px] font-semibold tabular-nums text-white">
+                      <p className="type-text tabular-nums text-white font-semibold">
                         {formatKobo(card.balance_kobo, hideBalance)}
                       </p>
                     )}
@@ -130,7 +134,7 @@ export function MoneyMapCard({ bankCards, totalKobo }: Props) {
                 </div>
 
                 {!card.unavailable && (
-                  <span className="shrink-0 rounded-[10px] bg-[#2c5d54] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#c3e1d6]">
+                  <span className="type-support shrink-0 rounded-[10px] bg-[#2c5d54] px-2 py-0.5 text-[#c3e1d6] font-semibold">
                     {share}%
                   </span>
                 )}
@@ -183,13 +187,13 @@ export function MoneyMapCard({ bankCards, totalKobo }: Props) {
 
         {/* Right Combined Balance Inset Card */}
         <div className="w-full lg:w-[348px] shrink-0 rounded-[18px] border border-[var(--color-map-inset-border)] bg-[var(--color-map-inset-bg)] p-5 text-[var(--color-ink)]">
-          <p className="text-[11px] font-bold uppercase tracking-[1.3px] text-[var(--color-teal)]">
+          <p className="type-support text-[var(--color-teal)]">
             {anyDown ? 'Available combined balance' : 'Total combined balance'}
           </p>
-          <p className="mt-2 font-mono text-[32px] sm:text-[40px] font-medium leading-[1.1] tracking-[-1.4px] tabular-nums text-[var(--color-ink)]">
+          <p className="type-page-title mt-2 leading-[1.1] tabular-nums text-[var(--color-ink)]">
             {formatKobo(totalKobo, hideBalance)}
           </p>
-          <p className="mt-2 text-[13px] font-medium text-[var(--color-ink-muted)]">
+          <p className="type-support mt-2 text-[var(--color-ink-muted)] font-medium">
             {anyDown
               ? `${availableCards.length} of ${bankCards.length} banks available`
               : `Across ${bankCards.length} linked ${bankCards.length === 1 ? 'bank' : 'banks'}`}
@@ -198,7 +202,7 @@ export function MoneyMapCard({ bankCards, totalKobo }: Props) {
           <div className="mt-4 border-t border-[var(--color-map-inset-border)] pt-4">
             <Link
               to="/pay"
-              className="inline-flex items-center gap-2 rounded-[24px] bg-[#f2b7a3] px-[15px] py-[10px] text-[13px] font-semibold text-[#042f2e] hover:brightness-95 transition-all"
+              className="type-support inline-flex items-center gap-2 rounded-[24px] bg-[#f2b7a3] px-[15px] py-[10px] text-[#042f2e] hover:brightness-95 transition-all font-semibold"
             >
               <span>+</span>
               <span>New Split-Pay</span>
@@ -214,7 +218,7 @@ export function MoneyMapCard({ bankCards, totalKobo }: Props) {
         </div>
       )}
 
-      <p className="text-[12px] text-[#bddbd2]">Line width shows each bank’s share of the total.</p>
+      <p className="type-support text-[#bddbd2]">Line width shows each bank’s share of the total.</p>
     </section>
   )
 }

@@ -28,12 +28,12 @@ export function FundingMapCard({ accounts, legs, totalAmountKobo = 0, totalFeeKo
     <div className="rounded-[19px] border border-[#25554e] bg-[#042f2e] p-5 text-white space-y-4">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[1.2px] text-[#bdf1db]">
-            {mode === 'preview' ? 'SPLIT-PAY PREVIEW' : 'FUNDING SPLIT'}
+          <p className="type-support text-[#bdf1db]">
+            {mode === 'preview' ? 'Split-Pay preview' : 'Funding split'}
           </p>
-          <h2 className="mt-0.5 text-lg font-bold text-white">Funding map</h2>
+          <h2 className="type-section-title mt-0.5 text-white">Funding map</h2>
         </div>
-        <span className="rounded-full bg-[#1b4d47] px-2.5 py-1 text-[11px] font-semibold text-[#d2eae1]">
+        <span className="type-support rounded-full bg-[#1b4d47] px-2.5 py-1 text-[#d2eae1] font-semibold">
           {mode === 'preview' ? 'Awaiting amount' : `${legs?.length ?? 0} active`}
         </span>
       </div>
@@ -53,8 +53,8 @@ export function FundingMapCard({ accounts, legs, totalAmountKobo = 0, totalFeeKo
                 )}
               >
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-semibold text-[#daeee7]">{acct.bank_name}</p>
-                  <p className="font-mono text-[11px] text-[#9fc4b8]">
+                  <p className="type-support truncate text-[#daeee7] font-semibold">{acct.bank_name}</p>
+                  <p className="type-support text-[#9fc4b8]">
                     {unused
                       ? 'Not used'
                       : mode === 'review' && usedLeg
@@ -115,23 +115,23 @@ export function FundingMapCard({ accounts, legs, totalAmountKobo = 0, totalFeeKo
 
         {/* Right Destination Inset */}
         <div className="flex-1 rounded-[14px] border border-[var(--color-map-inset-border)] bg-[var(--color-map-inset-bg)] p-3.5 text-[var(--color-ink)]">
-          <p className="text-[10px] font-bold uppercase tracking-[1.1px] text-[var(--color-teal)]">
-            {mode === 'preview' ? 'YOU ARE SENDING' : 'RECIPIENT RECEIVES'}
+          <p className="type-support text-[var(--color-teal)]">
+            {mode === 'preview' ? 'You are sending' : 'Recipient receives'}
           </p>
-          <p className="mt-1 font-mono text-lg font-bold tabular-nums text-[var(--color-ink)]">
+          <p className="type-text mt-1 tabular-nums text-[var(--color-ink)]">
             {mode === 'review' ? formatKobo(totalAmountKobo, hideBalance) : 'Enter amount'}
           </p>
-          <p className="mt-1 text-[11px] text-[var(--color-ink-muted)]">
+          <p className="type-support mt-1 text-[var(--color-ink-muted)]">
             {mode === 'review' ? `Fees: ${formatKobo(totalFeeKobo, hideBalance)}` : `${accounts.length} linked accounts`}
           </p>
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-[#25554e] pt-3 text-xs">
+      <div className="type-support flex items-center justify-between border-t border-[#25554e] pt-3">
         <span className="text-[#b8d7ce]">
           {mode === 'preview' ? 'Combined available balance' : 'Total to be debited'}
         </span>
-        <span className="font-mono font-bold tabular-nums text-[#bdf1db]">
+        <span className="tabular-nums text-[#bdf1db] font-semibold">
           {mode === 'preview'
             ? formatKobo(combinedBalance, hideBalance)
             : formatKobo(totalAmountKobo + totalFeeKobo, hideBalance)}

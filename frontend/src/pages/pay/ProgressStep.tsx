@@ -74,27 +74,27 @@ export function ProgressStep({ paymentId, planned, totalAmountKobo, totalFeeKobo
       {/* Left: Processing Timeline */}
       <Card className="lg:col-span-7 space-y-4 p-5 sm:p-6">
         <div>
-          <h2 className="text-xl font-bold text-[var(--color-ink)]">Your payment is processing</h2>
-          <p className="mt-1 text-xs text-[var(--color-ink-muted)]" role="status" aria-live="polite">
+          <h2 className="type-section-title text-[var(--color-ink)]">Your payment is processing</h2>
+          <p className="type-support mt-1 text-[var(--color-ink-muted)]" role="status" aria-live="polite">
             {status?.message ?? 'We’re checking the bank debits before confirming delivery to the recipient.'}
           </p>
         </div>
 
-        <div className="rounded-[12px] bg-[var(--color-surface-subtle)] p-3.5 text-xs font-medium text-[var(--color-ink)]">
+        <div className="type-support rounded-[12px] bg-[var(--color-surface-subtle)] p-3.5 text-[var(--color-ink)] font-medium">
           Wait for a final result before trying again.
         </div>
 
         <div className="space-y-2.5">
-          <h3 className="text-xs font-bold uppercase tracking-[1px] text-[var(--color-ink-muted)]">Payment progress</h3>
+          <h3 className="type-support text-[var(--color-ink-muted)]">Payment progress</h3>
           <div className="space-y-2">
-            <div className="flex items-center justify-between rounded-[12px] border border-[var(--color-border-card)] p-3 text-xs">
-              <span className="font-semibold text-[var(--color-ink)]">PIN confirmed</span>
-              <span className="rounded-full bg-[var(--color-mint-soft)] px-2.5 py-0.5 font-semibold text-[var(--color-teal)]">
+            <div className="type-support flex items-center justify-between rounded-[12px] border border-[var(--color-border-card)] p-3">
+              <span className="text-[var(--color-ink)] font-semibold">PIN confirmed</span>
+              <span className="rounded-full bg-[var(--color-mint-soft)] px-2.5 py-0.5 text-[var(--color-teal)] font-semibold">
                 Complete
               </span>
             </div>
-            <div className="flex items-center justify-between rounded-[12px] border border-[var(--color-border-card)] p-3 text-xs">
-              <span className="font-semibold text-[var(--color-ink)]">Checking bank debits</span>
+            <div className="type-support flex items-center justify-between rounded-[12px] border border-[var(--color-border-card)] p-3">
+              <span className="text-[var(--color-ink)] font-semibold">Checking bank debits</span>
               <span
                 className={cx(
                   'rounded-full px-2.5 py-0.5 font-semibold',
@@ -106,9 +106,9 @@ export function ProgressStep({ paymentId, planned, totalAmountKobo, totalFeeKobo
                 {allCollected ? 'Complete' : anyCollected ? 'In progress' : 'Checking'}
               </span>
             </div>
-            <div className="flex items-center justify-between rounded-[12px] border border-[var(--color-border-card)] p-3 text-xs">
-              <span className="font-semibold text-[var(--color-ink)]">Recipient credit</span>
-              <span className="rounded-full bg-[var(--color-surface-subtle)] px-2.5 py-0.5 font-semibold text-[var(--color-ink-muted)]">
+            <div className="type-support flex items-center justify-between rounded-[12px] border border-[var(--color-border-card)] p-3">
+              <span className="text-[var(--color-ink)] font-semibold">Recipient credit</span>
+              <span className="rounded-full bg-[var(--color-surface-subtle)] px-2.5 py-0.5 text-[var(--color-ink-muted)] font-semibold">
                 {status?.state === 'completed' ? 'Confirmed' : status?.state === 'sending' ? 'Sending' : 'Not yet confirmed'}
               </span>
             </div>
@@ -121,34 +121,34 @@ export function ProgressStep({ paymentId, planned, totalAmountKobo, totalFeeKobo
       {/* Right: Payment Details */}
       <Card className="lg:col-span-5 space-y-4 p-5 sm:p-6">
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-bold text-[var(--color-ink)]">Payment details</h3>
-          <span className="rounded-full bg-[var(--color-peach-surface)] px-2.5 py-0.5 text-xs font-semibold text-[var(--color-peach-ink)]">
+          <h3 className="type-text text-[var(--color-ink)]">Payment details</h3>
+          <span className="type-support rounded-full bg-[var(--color-peach-surface)] px-2.5 py-0.5 text-[var(--color-peach-ink)] font-semibold">
             Processing
           </span>
         </div>
 
         <div className="rounded-[14px] bg-[#042f2e] p-4 text-white">
-          <p className="text-[10px] font-bold uppercase tracking-[1.1px] text-[#bdf1db]">PLANNED TOTAL DEBIT</p>
-          <p className="mt-1 font-mono text-2xl font-bold tabular-nums">{formatKobo(totalAmountKobo + totalFeeKobo)}</p>
+          <p className="type-support text-[#bdf1db]">Planned total debit</p>
+          <p className="type-main-figure mt-1 tabular-nums">{formatKobo(totalAmountKobo + totalFeeKobo)}</p>
         </div>
 
-        <ul className="divide-y divide-[var(--color-border-card)] text-xs">
+        <ul className="type-support divide-y divide-[var(--color-border-card)]">
           {rows.map((l) => (
             <li key={l.account_id} className="flex items-center justify-between py-2.5">
               <div>
-                <p className="font-semibold text-[var(--color-ink)]">{('bank_name' in l && l.bank_name) || bankOf(l.account_id)}</p>
-                <p className="font-mono text-[var(--color-ink-muted)]">{formatKobo(l.amount_kobo)}</p>
+                <p className="text-[var(--color-ink)] font-semibold">{('bank_name' in l && l.bank_name) || bankOf(l.account_id)}</p>
+                <p className="text-[var(--color-ink-muted)] tabular-nums">{formatKobo(l.amount_kobo)}</p>
               </div>
-              <span className="rounded-full bg-[var(--color-surface-subtle)] px-2.5 py-0.5 font-semibold text-[var(--color-ink)]">
+              <span className="rounded-full bg-[var(--color-surface-subtle)] px-2.5 py-0.5 text-[var(--color-ink)] font-semibold">
                 {legText[l.state]}
               </span>
             </li>
           ))}
         </ul>
 
-        <div className="flex justify-between border-t border-[var(--color-border-card)] pt-3 text-xs">
+        <div className="type-support flex justify-between border-t border-[var(--color-border-card)] pt-3">
           <span className="text-[var(--color-ink-muted)]">Reference</span>
-          <span className="font-mono font-semibold text-[var(--color-ink)]">{paymentId}</span>
+          <span className="text-[var(--color-ink)] font-semibold">{paymentId}</span>
         </div>
       </Card>
     </div>

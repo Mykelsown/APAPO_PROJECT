@@ -112,8 +112,8 @@ export default function SignInScreen() {
       <View style={{ gap: 7 }}>
         <Text
           style={{
-            fontFamily: FONTS.bold,
-            fontSize: 34,
+            fontFamily: FONTS.semibold,
+            fontSize: 32,
             lineHeight: 39,
             letterSpacing: -1.15,
             color: tokens.ink,
@@ -121,7 +121,7 @@ export default function SignInScreen() {
         >
           Sign in to Apapo
         </Text>
-        <Text style={{ fontFamily: FONTS.regular, fontSize: 15, lineHeight: 23, color: tokens.inkMuted }}>
+        <Text style={{ fontFamily: FONTS.regular, fontSize: 16, lineHeight: 23, color: tokens.inkMuted }}>
           Access your linked Nigerian bank accounts, Split-Pay, and Split-Receive.
         </Text>
       </View>

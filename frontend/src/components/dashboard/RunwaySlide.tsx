@@ -55,20 +55,20 @@ export function RunwaySlide({ runway }: { runway: Runway }) {
           </svg>
 
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center p-2">
-            <span className="text-xs font-medium text-[var(--color-ink-muted)] truncate max-w-[120px]">
+            <span className="type-support text-[var(--color-ink-muted)] truncate max-w-[120px] font-medium">
               {activeRunwaySegment?.name ?? 'Runway'}
             </span>
-            <span className="font-mono text-base font-bold tabular-nums text-[var(--color-ink)]">
+            <span className="type-text tabular-nums text-[var(--color-ink)]">
               {activeRunwaySegment ? formatKobo(activeRunwaySegment.amountKobo, hideBalance) : `${runway.runwayDays} Days`}
             </span>
-            <span className="text-[11px] font-bold text-[var(--color-teal)]">
+            <span className="type-support text-[var(--color-teal)]">
               {activeRunwaySegment ? `${activeRunwaySegment.percent}% share` : `${runway.runwayDays} days safe`}
             </span>
           </div>
         </div>
 
         <div className="flex-1 w-full space-y-2">
-          <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-2 text-xs font-bold text-[var(--color-ink-muted)]">
+          <div className="type-support flex items-center justify-between border-b border-[var(--color-border-card)] pb-2 text-[var(--color-ink-muted)]">
             <span>Allocation Category</span>
             <span>Amount / Share</span>
           </div>
@@ -82,19 +82,19 @@ export function RunwaySlide({ runway }: { runway: Runway }) {
                   onMouseLeave={() => setHoveredRunway(null)}
                   onClick={() => setSelectedRunway(selectedRunway === seg.id ? null : seg.id)}
                   className={cx(
-                    'flex items-center justify-between gap-2 px-3 py-2 rounded-[10px] transition-colors cursor-pointer text-xs border border-[var(--color-border-card)]',
+                    'type-support flex items-center justify-between gap-2 px-3 py-2 rounded-[10px] transition-colors cursor-pointer border border-[var(--color-border-card)]',
                     isHovered ? 'bg-[var(--color-mint-soft)]' : 'bg-[var(--color-surface-muted)]',
                   )}
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="size-2.5 rounded-full shrink-0" style={{ backgroundColor: seg.color }} />
-                    <span className="font-semibold text-[var(--color-ink)] truncate">{seg.name}</span>
+                    <span className="h-3.5 w-1.5 rounded-[3px] shrink-0" style={{ backgroundColor: seg.color }} aria-hidden="true" />
+                    <span className="text-[var(--color-ink)] truncate font-semibold">{seg.name}</span>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="font-mono font-bold tabular-nums text-[var(--color-ink)]">
+                    <span className="tabular-nums text-[var(--color-ink)] font-semibold">
                       {formatKobo(seg.amountKobo, hideBalance)}
                     </span>
-                    <span className="rounded bg-[var(--color-surface)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--color-ink-muted)]">
+                    <span className="type-support rounded bg-[var(--color-surface)] px-1.5 py-0.5 text-[var(--color-ink-muted)]">
                       {seg.percent}%
                     </span>
                   </div>
@@ -102,9 +102,9 @@ export function RunwaySlide({ runway }: { runway: Runway }) {
               )
             })}
 
-            <div className="flex items-center justify-between rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] px-3 py-2 text-xs">
+            <div className="type-support flex items-center justify-between rounded-[10px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] px-3 py-2">
               <span className="text-[var(--color-ink-muted)] font-medium">Average spend</span>
-              <span className="font-mono font-bold text-[var(--color-ink)]">
+              <span className="text-[var(--color-ink)] font-semibold">
                 ~{hideBalance ? '₦ ••••' : formatKobo(runway.dailyBurnKobo)}/day
               </span>
             </div>

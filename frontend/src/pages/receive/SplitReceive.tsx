@@ -133,10 +133,10 @@ export function SplitReceive() {
     return (
       <div className="space-y-6">
         <header>
-          <h1 className="text-[34px] sm:text-[42px] font-bold leading-tight tracking-[-1.68px] text-[var(--color-ink)]">
+          <h1 className="type-page-title leading-tight text-[var(--color-ink)]">
             Split-Receive
           </h1>
-          <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
+          <p className="type-support mt-1 text-[var(--color-ink-muted)]">
             Set rules to route bank-confirmed deposits automatically.
           </p>
         </header>
@@ -144,18 +144,18 @@ export function SplitReceive() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div className="lg:col-span-7 rounded-[20px] border border-[#25554e] bg-[#042f2e] p-7 text-white flex flex-col justify-between min-h-[280px]">
             <div className="space-y-3">
-              <span className="inline-flex rounded-[18px] bg-[#174943] px-3 py-1 text-[10px] font-bold uppercase tracking-[1.2px] text-[#bdf1db]">
+              <span className="type-support inline-flex rounded-[18px] bg-[#174943] px-3 py-1 text-[#bdf1db]">
                 SPLIT-RECEIVE
               </span>
-              <h2 className="text-3xl font-bold leading-tight">No receiving account yet</h2>
-              <p className="max-w-md text-sm text-[#b8d7ce]">
+              <h2 className="type-main-figure leading-tight">No receiving account yet</h2>
+              <p className="type-support max-w-md text-[#b8d7ce]">
                 Link a bank account first so Apapo can watch for confirmed deposits and split them automatically.
               </p>
             </div>
             <div className="pt-6">
               <Link
                 to="/banks?link=1"
-                className="inline-flex items-center rounded-[24px] bg-[#bdf1db] px-5 py-2.5 text-sm font-semibold text-[#042f2e] hover:brightness-95"
+                className="type-support inline-flex items-center rounded-[24px] bg-[#bdf1db] px-5 py-2.5 text-[#042f2e] hover:brightness-95 font-semibold"
               >
                 Link a bank →
               </Link>
@@ -163,7 +163,7 @@ export function SplitReceive() {
           </div>
 
           <div className="lg:col-span-5 rounded-[20px] border border-[var(--color-border-card)] bg-[var(--color-surface)] p-6 space-y-4">
-            <h2 className="text-lg font-bold text-[var(--color-ink)]">How routing works</h2>
+            <h2 className="type-section-title text-[var(--color-ink)]">How routing works</h2>
             <div className="space-y-2.5">
               {[
                 ['01', 'Choose receiving bank', 'Select which linked account receives deposits'],
@@ -171,10 +171,10 @@ export function SplitReceive() {
                 ['03', 'Track every naira', 'Inspect runs and double-entry reconciliation'],
               ].map(([num, title, desc]) => (
                 <div key={num} className="flex items-start gap-3 rounded-[12px] bg-[var(--color-surface-subtle)] p-3.5">
-                  <span className="font-mono text-xs font-bold text-[var(--color-teal)]">{num}</span>
+                  <span className="type-support text-[var(--color-teal)]">{num}</span>
                   <div>
-                    <p className="text-sm font-bold text-[var(--color-ink)]">{title}</p>
-                    <p className="text-xs text-[var(--color-ink-muted)]">{desc}</p>
+                    <p className="type-support text-[var(--color-ink)]">{title}</p>
+                    <p className="type-support text-[var(--color-ink-muted)]">{desc}</p>
                   </div>
                 </div>
               ))}
@@ -184,10 +184,10 @@ export function SplitReceive() {
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-[18px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-5">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[1.2px] text-[var(--color-teal)]">ROUTING STATUS</p>
-            <p className="mt-1 text-base font-bold text-[var(--color-ink)]">No rule is active</p>
+            <p className="type-support text-[var(--color-teal)]">Routing status</p>
+            <p className="type-text mt-1 text-[var(--color-ink)]">No rule is active</p>
           </div>
-          <span className="w-fit rounded-full border border-[var(--color-border-card)] bg-[var(--color-surface)] px-3 py-1 font-mono text-xs font-semibold text-[var(--color-ink-muted)]">
+          <span className="type-support w-fit rounded-full border border-[var(--color-border-card)] bg-[var(--color-surface)] px-3 py-1 text-[var(--color-ink-muted)] font-semibold">
             0 active rules
           </span>
         </div>
@@ -207,23 +207,25 @@ export function SplitReceive() {
     <div className="space-y-5">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-[34px] sm:text-[42px] font-bold leading-tight tracking-[-1.68px] text-[var(--color-ink)]">
+          <h1 className="type-page-title leading-tight text-[var(--color-ink)]">
             Split-Receive
           </h1>
-          <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
+          <p className="type-support mt-1 text-[var(--color-ink-muted)]">
             Set rules to route bank-confirmed deposits automatically.
           </p>
         </div>
         {form.rules?.active && (
-          <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[var(--color-map-inset-border)] bg-[var(--color-mint-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-teal)]">
-            <span className="size-2 rounded-full bg-[var(--color-teal)]" />
+          <span className="type-support inline-flex w-fit items-center gap-1.5 rounded-full border border-[var(--color-map-inset-border)] bg-[var(--color-mint-soft)] px-3 py-1 text-[var(--color-teal)] font-semibold">
+            <svg className="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+            </svg>
             Rule active
           </span>
         )}
       </header>
 
       {/* Segmented Selector */}
-      <div className="inline-flex rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-surface-muted)] p-1 text-xs sm:text-sm font-semibold">
+      <div className="type-support inline-flex rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-surface-muted)] p-1 font-semibold">
         {tabs.map((t) => (
           <button
             key={t.id}

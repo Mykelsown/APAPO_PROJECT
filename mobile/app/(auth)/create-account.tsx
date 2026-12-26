@@ -52,8 +52,8 @@ export default function CreateAccountScreen() {
       <View style={{ gap: 7 }}>
         <Text
           style={{
-            fontFamily: FONTS.bold,
-            fontSize: 34,
+            fontFamily: FONTS.semibold,
+            fontSize: 32,
             lineHeight: 39,
             letterSpacing: -1.15,
             color: tokens.ink,
@@ -61,7 +61,7 @@ export default function CreateAccountScreen() {
         >
           Create your Apapo account
         </Text>
-        <Text style={{ fontFamily: FONTS.regular, fontSize: 15, lineHeight: 23, color: tokens.inkMuted }}>
+        <Text style={{ fontFamily: FONTS.regular, fontSize: 16, lineHeight: 23, color: tokens.inkMuted }}>
           Start with the Nigerian mobile number you want to use with Apapo.
         </Text>
       </View>
@@ -82,7 +82,7 @@ export default function CreateAccountScreen() {
 
       {errorMsg ? <AlertBanner testID="create-account-error" title="Could not send code" body={errorMsg} /> : null}
 
-      <Text style={{ fontFamily: FONTS.regular, fontSize: 12, lineHeight: 18, color: tokens.inkMuted }}>
+      <Text style={{ fontFamily: FONTS.regular, fontSize: 13, lineHeight: 18, color: tokens.inkMuted }}>
         By continuing, you agree to the Terms of use and acknowledge the Privacy notice.
       </Text>
 

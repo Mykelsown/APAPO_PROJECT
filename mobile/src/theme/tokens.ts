@@ -126,17 +126,49 @@ export const DARK_TOKENS: ThemeTokens = {
   logoDarkStroke: '#C7F9DC',
 }
 
+import { TYPE_ROLES } from '@apapo/shared'
+
 export const FONTS = {
-  regular: 'Inter_400Regular',
-  medium: 'Inter_500Medium',
-  semibold: 'Inter_600SemiBold',
-  bold: 'Inter_700Bold',
+  display: 'BricolageGrotesque_600SemiBold',
+  regular: 'PlusJakartaSans_400Regular',
+  medium: 'PlusJakartaSans_500Medium',
+  semibold: 'PlusJakartaSans_600SemiBold',
+  bold: 'PlusJakartaSans_600SemiBold',
   monoRegular: 'IBMPlexMono_400Regular',
   monoMedium: 'IBMPlexMono_500Medium',
-  monoSemibold: 'IBMPlexMono_600SemiBold',
-  monoBold: 'IBMPlexMono_700Bold',
+  monoSemibold: 'IBMPlexMono_500Medium',
+  monoBold: 'IBMPlexMono_500Medium',
 } as const
 
 export const TABULAR_NUMS = {
   fontVariant: ['tabular-nums'] as ['tabular-nums'],
 }
+
+export const TEXT_ROLES = {
+  pageTitle: {
+    fontFamily: FONTS.display,
+    fontSize: TYPE_ROLES.pageTitle.size,
+    lineHeight: Math.round(TYPE_ROLES.pageTitle.size * TYPE_ROLES.pageTitle.lineHeight),
+  },
+  sectionTitle: {
+    fontFamily: FONTS.display,
+    fontSize: TYPE_ROLES.sectionTitle.size,
+    lineHeight: Math.round(TYPE_ROLES.sectionTitle.size * TYPE_ROLES.sectionTitle.lineHeight),
+  },
+  mainFigure: {
+    fontFamily: FONTS.display,
+    fontSize: TYPE_ROLES.mainFigure.size,
+    lineHeight: Math.round(TYPE_ROLES.mainFigure.size * TYPE_ROLES.mainFigure.lineHeight),
+    ...TABULAR_NUMS,
+  },
+  text: {
+    fontFamily: FONTS.regular,
+    fontSize: TYPE_ROLES.text.size,
+    lineHeight: Math.round(TYPE_ROLES.text.size * TYPE_ROLES.text.lineHeight),
+  },
+  support: {
+    fontFamily: FONTS.regular,
+    fontSize: TYPE_ROLES.support.size,
+    lineHeight: Math.round(TYPE_ROLES.support.size * TYPE_ROLES.support.lineHeight),
+  },
+} as const

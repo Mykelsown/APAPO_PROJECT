@@ -58,19 +58,19 @@ function CategoryOverrideBody({ row, onClose, onSuccess }: Omit<Props, 'open' | 
       <div className="w-full max-w-sm space-y-4 rounded-[20px] border border-[var(--color-border-card)] bg-[var(--color-surface)] p-5">
         <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-2.5">
           <div>
-            <h2 className="text-base font-bold text-[var(--color-ink)]">Change category</h2>
-            <p className="text-xs text-[var(--color-ink-muted)]">For {merchant}</p>
+            <h2 className="type-section-title text-[var(--color-ink)]">Change category</h2>
+            <p className="type-support text-[var(--color-ink-muted)]">For {merchant}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-xs font-semibold text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer"
+            className="type-support text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer font-semibold"
           >
             Close
           </button>
         </div>
 
-        <p className="text-xs text-[var(--color-ink-muted)]">
+        <p className="type-support text-[var(--color-ink-muted)]">
           Pick a category for <strong className="text-[var(--color-ink)]">{merchant}</strong>. Apapo applies this rule to past and future transactions from this merchant.
         </p>
 
@@ -83,7 +83,7 @@ function CategoryOverrideBody({ row, onClose, onSuccess }: Omit<Props, 'open' | 
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelected(cat)}
-                className={`rounded-[10px] border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                className={`type-support rounded-[10px] border px-3 py-2 text-left font-medium transition-colors cursor-pointer ${
                   active
                     ? 'border-[#042f2e] bg-[#042f2e] text-white'
                     : 'border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] text-[var(--color-ink)] hover:bg-[var(--color-mint-soft)]'

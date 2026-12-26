@@ -78,12 +78,12 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border-card)] pb-3">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-[17px] font-bold text-[var(--color-ink)]">Connected Accounts</h2>
-            <span className="rounded-full bg-[var(--color-mint-soft)] px-2.5 py-0.5 text-[10px] font-bold text-[var(--color-teal)]">
+            <h2 className="type-section-title text-[var(--color-ink)]">Connected Accounts</h2>
+            <span className="type-support rounded-full bg-[var(--color-mint-soft)] px-2.5 py-0.5 text-[var(--color-teal)]">
               Card {safeIdx + 1} of {count}
             </span>
           </div>
-          <p className="text-xs text-[var(--color-ink-muted)]">Your connected banks and real-time balances</p>
+          <p className="type-support text-[var(--color-ink-muted)]">Your connected banks and real-time balances</p>
         </div>
 
         <div className="flex items-center gap-2.5">
@@ -109,7 +109,7 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
               </svg>
             </button>
           </div>
-          <Link to="/banks" className="text-xs font-bold text-[var(--color-teal)] hover:underline whitespace-nowrap">
+          <Link to="/banks" className="type-support text-[var(--color-teal)] hover:underline whitespace-nowrap font-semibold">
             Manage accounts →
           </Link>
         </div>
@@ -149,17 +149,19 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-sm font-bold text-[#c7f9dc]">{currentCard.bank_name}</p>
-                  <p className="text-[10px] font-semibold uppercase tracking-[1px] text-[#9fc4b8]">
-                    {currentAccount?.bank_code?.toUpperCase() ?? 'OPEN'} DIRECT
+                  <p className="type-support text-[#c7f9dc]">{currentCard.bank_name}</p>
+                  <p className="type-support text-[#9fc4b8] font-medium">
+                    {currentAccount?.bank_code
+                      ? `${currentAccount.bank_code.charAt(0).toUpperCase()}${currentAccount.bank_code.slice(1).toLowerCase()} Direct`
+                      : 'Open Direct'}
                   </p>
                 </div>
                 {currentCard.unavailable ? (
-                  <span className="rounded-full bg-[#fae8df] px-2.5 py-0.5 text-[10px] font-bold text-[#743b2e]">
+                  <span className="type-support rounded-full bg-[#fae8df] px-2.5 py-0.5 text-[#743b2e]">
                     Offline
                   </span>
                 ) : (
-                  <span className="rounded-full border border-white/20 bg-[#042f2e]/70 px-2.5 py-0.5 text-[10px] font-semibold text-[#e0f3eb]">
+                  <span className="type-support rounded-full border border-white/20 bg-[#042f2e]/70 px-2.5 py-0.5 text-[#e0f3eb] font-semibold">
                     Flip Details
                   </span>
                 )}
@@ -169,21 +171,29 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
                 <div aria-hidden="true" className="h-6 w-8 rounded-[5px] border border-[#9be3c6] bg-[#c7f9dc]/90 p-1">
                   <div className="size-full border border-[#0f766e]/40 rounded-[2px]" />
                 </div>
-                <span className="font-mono text-xs font-semibold tracking-widest text-[#e0f3eb]">{masked}</span>
+                <span className="type-support tracking-widest text-[#e0f3eb] font-semibold font-mono">{masked}</span>
               </div>
 
               <div>
                 <div className="flex items-baseline justify-between">
-                  <span className="text-[10px] text-[#b8d7ce]">Available Balance</span>
-                  <span className="inline-flex items-center gap-1 font-mono text-[10px] font-medium text-[#c7f9dc]">
-                    <span className={cx('size-1.5 rounded-full', currentCard.unavailable ? 'bg-[#f2b7a3]' : 'bg-[#c7f9dc]')} />
+                  <span className="type-support text-[#b8d7ce]">Available Balance</span>
+                  <span className="type-support inline-flex items-center gap-1 text-[#c7f9dc] font-medium">
+                    {currentCard.unavailable ? (
+                      <svg className="size-3.5 shrink-0 text-[#f2b7a3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9.303 3.376c.866 1.5-.217 3.374-1.948 3.374H4.645c-1.73 0-2.813-1.874-1.948-3.374L10.05 3.378c.866-1.5 3.032-1.5 3.898 0l7.355 12.748ZM12 15.75h.007v.008H12v-.008Z" />
+                      </svg>
+                    ) : (
+                      <svg className="size-3.5 shrink-0 text-[#c7f9dc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                      </svg>
+                    )}
                     {currentCard.unavailable ? 'Temporarily offline' : 'Verified & Active'}
                   </span>
                 </div>
                 {currentCard.unavailable ? (
-                  <p className="mt-0.5 text-sm font-semibold text-[#f4bca6]">Unavailable</p>
+                  <p className="type-support mt-0.5 text-[#f4bca6] font-semibold">Unavailable</p>
                 ) : (
-                  <p className="mt-0.5 font-mono text-xl font-bold tabular-nums text-white">
+                  <p className="type-section-title mt-0.5 tabular-nums text-white">
                     {formatKobo(currentCard.balance_kobo, hideBalance)}
                   </p>
                 )}
@@ -203,19 +213,19 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
               )}
             >
               <div className="h-8 w-full bg-[#021d1c] border-y border-[#25554e]" />
-              <div className="px-4 grid grid-cols-2 gap-3 text-xs">
+              <div className="type-support px-4 grid grid-cols-2 gap-3">
                 <div>
-                  <span className="block text-[10px] text-[#9fc4b8]">Account ID</span>
-                  <span className="font-mono font-bold text-white">{currentAccount?.account_id ?? 'LINKED'}</span>
+                  <span className="type-support block text-[#9fc4b8]">Account ID</span>
+                  <span className="text-white font-semibold tabular-nums">{currentAccount?.account_id ?? 'LINKED'}</span>
                 </div>
                 <div>
-                  <span className="block text-[10px] text-[#9fc4b8]">Settlement Rail</span>
-                  <span className="font-semibold text-white">NIBSS / Open Rail</span>
+                  <span className="type-support block text-[#9fc4b8]">Settlement Rail</span>
+                  <span className="text-white font-semibold">NIBSS / Open Rail</span>
                 </div>
               </div>
-              <div className="px-4 flex items-center justify-between border-t border-white/10 pt-2 text-[10px] text-[#b8d7ce]">
+              <div className="type-support px-4 flex items-center justify-between border-t border-white/10 pt-2 text-[#b8d7ce]">
                 <span>Open Banking Consent Active</span>
-                <span className="rounded-full border border-white/20 bg-[#042f2e]/70 px-2.5 py-0.5 font-semibold text-white">
+                <span className="rounded-full border border-white/20 bg-[#042f2e]/70 px-2.5 py-0.5 text-white font-semibold">
                   Flip to Front
                 </span>
               </div>
@@ -226,9 +236,9 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
 
       {/* Thumbnails */}
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-xs">
-          <span className="font-bold text-[var(--color-ink)]">All Linked Bank Accounts</span>
-          <span className="text-[11px] text-[var(--color-ink-muted)]">Select a thumbnail to view its card</span>
+        <div className="type-support flex items-center justify-between">
+          <span className="text-[var(--color-ink)] font-semibold">All Linked Bank Accounts</span>
+          <span className="type-support text-[var(--color-ink-muted)]">Select a thumbnail to view its card</span>
         </div>
 
         <div className="flex gap-2 overflow-x-auto pb-1">
@@ -249,8 +259,8 @@ export function BankCardShowcase({ cards, accounts = [] }: Props) {
                       : 'border-[#2c6b64] bg-[#145b54] hover:bg-[#196b63]',
                 )}
               >
-                <span className="w-full truncate text-[10px] font-semibold text-[#c7f9dc]">{c.bank_name}</span>
-                <span className="mt-1 w-full truncate font-mono text-[11px] font-bold tabular-nums text-white">
+                <span className="type-support w-full truncate text-[#c7f9dc] font-semibold">{c.bank_name}</span>
+                <span className="type-support mt-1 w-full truncate tabular-nums text-white">
                   {c.unavailable ? 'Offline' : hideBalance ? '••••' : compactNaira(c.balance_kobo)}
                 </span>
               </button>

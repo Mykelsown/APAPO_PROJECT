@@ -188,26 +188,26 @@ export function Banks() {
   if (linking) {
     const stepIdx = WIZARD_STEPS.findIndex((s) => s.keys.includes(linkStep))
     const scopes = consent?.scopes ?? [
-      { id: 'accounts', label: 'Account details · Names and masked numbers' },
-      { id: 'balances', label: 'Balances · Real-time available balance' },
-      { id: 'transactions', label: 'Transactions · Categorized inflow & outflow history' },
+      { id: 'accounts', label: 'Account details\nNames and masked numbers' },
+      { id: 'balances', label: 'Balances\nReal-time available balance' },
+      { id: 'transactions', label: 'Transactions\nCategorized inflow & outflow history' },
     ]
 
     return (
       <div className="space-y-5">
         <header className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-[34px] sm:text-[42px] font-bold leading-tight tracking-[-1.68px] text-[var(--color-ink)]">
+            <h1 className="type-page-title leading-tight text-[var(--color-ink)]">
               Link a bank
             </h1>
-            <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
+            <p className="type-support mt-1 text-[var(--color-ink-muted)]">
               Connect your account securely via Open Banking Nigeria consent rails.
             </p>
           </div>
           <button
             type="button"
             onClick={closeLinkWizard}
-            className="w-fit text-xs font-semibold text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] hover:underline cursor-pointer"
+            className="type-support w-fit text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] hover:underline cursor-pointer font-semibold"
           >
             ← Back to Linked Accounts
           </button>
@@ -222,17 +222,17 @@ export function Banks() {
               <div
                 key={s.num}
                 className={cx(
-                  'flex items-center gap-2.5 rounded-[12px] px-3 py-2 text-xs',
+                  'type-support flex items-center gap-2.5 rounded-[12px] px-3 py-2',
                   active
-                    ? 'bg-[var(--color-mint-soft)] font-bold text-[var(--color-ink)]'
+                    ? 'bg-[var(--color-mint-soft)] text-[var(--color-ink)] font-semibold'
                     : complete
-                      ? 'bg-[var(--color-surface-subtle)] font-medium text-[var(--color-ink)]'
+                      ? 'bg-[var(--color-surface-subtle)] text-[var(--color-ink)] font-medium'
                       : 'text-[var(--color-ink-muted)]',
                 )}
               >
                 <span
                   className={cx(
-                    'flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold',
+                    'type-support flex size-6 shrink-0 items-center justify-center rounded-full font-semibold tabular-nums',
                     active
                       ? 'bg-[#042f2e] text-white'
                       : complete
@@ -254,8 +254,8 @@ export function Banks() {
             {linkStep === 'choose' && (
               <>
                 <div>
-                  <h2 className="text-xl font-bold text-[var(--color-ink)]">Choose a bank</h2>
-                  <p className="mt-1 text-xs text-[var(--color-ink-muted)]">
+                  <h2 className="type-section-title text-[var(--color-ink)]">Choose a bank</h2>
+                  <p className="type-support mt-1 text-[var(--color-ink-muted)]">
                     Select one of the supported Open Banking Nigeria institutions below.
                   </p>
                 </div>
@@ -280,12 +280,12 @@ export function Banks() {
                         )}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#042f2e] font-mono text-xs font-bold text-[#bdf1db]">
+                          <span className="type-support flex size-9 shrink-0 items-center justify-center rounded-full bg-[#042f2e] text-[#bdf1db]">
                             {bankInitials(b.name)}
                           </span>
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-bold text-[var(--color-ink)]">{b.name}</p>
-                            <p className="text-[11px] text-[var(--color-ink-muted)]">
+                            <p className="type-support truncate text-[var(--color-ink)] font-semibold">{b.name}</p>
+                            <p className="type-support text-[var(--color-ink-muted)]">
                               {!b.supported ? 'Coming soon' : already ? 'Already linked' : 'Ready to link'}
                             </p>
                           </div>
@@ -308,22 +308,27 @@ export function Banks() {
             {linkStep === 'consent' && (
               <>
                 <div>
-                  <h2 className="text-xl font-bold text-[var(--color-ink)]">Review Open Banking consent</h2>
-                  <p className="mt-1 text-xs text-[var(--color-ink-muted)]">
+                  <h2 className="type-section-title text-[var(--color-ink)]">Review Open Banking consent</h2>
+                  <p className="type-support mt-1 text-[var(--color-ink-muted)]">
                     Apapo requests read access from <strong>{selectedBank}</strong> for the items below.
                   </p>
                 </div>
 
                 <div className="space-y-2">
-                  {scopes.map((s) => (
-                    <div key={s.id} className="rounded-[12px] bg-[var(--color-surface-subtle)] p-3.5 text-xs">
-                      <p className="font-bold text-[var(--color-ink)] capitalize">{s.id}</p>
-                      <p className="mt-0.5 text-[var(--color-ink-muted)]">{s.label}</p>
-                    </div>
-                  ))}
+                  {scopes.map((s) => {
+                    const parts = s.label.includes('\n') ? s.label.split('\n') : s.label.split('·')
+                    const title = parts.length > 1 ? parts[0].trim() : s.id
+                    const desc = parts.length > 1 ? parts.slice(1).join(' ').trim() : s.label
+                    return (
+                      <div key={s.id} className="type-support rounded-[12px] bg-[var(--color-surface-subtle)] p-3.5">
+                        <p className="text-[var(--color-ink)] capitalize font-semibold">{title}</p>
+                        <p className="mt-0.5 text-[var(--color-ink-muted)]">{desc}</p>
+                      </div>
+                    )
+                  })}
                 </div>
 
-                <label className="flex items-start gap-2.5 text-xs font-semibold text-[var(--color-ink)] cursor-pointer">
+                <label className="type-support flex items-start gap-2.5 text-[var(--color-ink)] cursor-pointer font-semibold">
                   <input
                     type="checkbox"
                     checked={consentAgreed}
@@ -349,14 +354,14 @@ export function Banks() {
             {linkStep === 'authorize' && (
               <>
                 <div>
-                  <h2 className="text-xl font-bold text-[var(--color-ink)]">Continue at {selectedBank}</h2>
-                  <p className="mt-1 text-xs text-[var(--color-ink-muted)]">
+                  <h2 className="type-section-title text-[var(--color-ink)]">Continue at {selectedBank}</h2>
+                  <p className="type-support mt-1 text-[var(--color-ink-muted)]">
                     Complete authorization directly with {selectedBank}. No sign-in details are collected or stored here.
                   </p>
                 </div>
 
-                <div className="rounded-[14px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-4 text-xs space-y-2">
-                  <p className="font-bold text-[var(--color-ink)]">Tokenized OAuth Handoff</p>
+                <div className="type-support rounded-[14px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-4 space-y-2">
+                  <p className="text-[var(--color-ink)] font-semibold">Tokenized OAuth Handoff</p>
                   <p className="text-[var(--color-ink-muted)]">
                     Apapo receives a scoped {consentDays}-day Open Banking token once {selectedBank} confirms your consent.
                   </p>
@@ -375,24 +380,24 @@ export function Banks() {
 
             {linkStep === 'connected' && (
               <>
-                <span className="inline-flex w-fit rounded-full bg-[var(--color-mint-soft)] px-3 py-1 text-xs font-bold text-[var(--color-teal)]">
+                <span className="type-support inline-flex w-fit rounded-full bg-[var(--color-mint-soft)] px-3 py-1 text-[var(--color-teal)]">
                   Connection active
                 </span>
                 <div>
-                  <h2 className="text-2xl font-bold text-[var(--color-ink)]">{selectedBank} is connected</h2>
-                  <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
+                  <h2 className="type-main-figure text-[var(--color-ink)]">{selectedBank} is connected</h2>
+                  <p className="type-support mt-1 text-[var(--color-ink-muted)]">
                     Your account balance and transaction history are now syncing into your Apapo workspace.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 rounded-[14px] bg-[var(--color-surface-subtle)] p-4 text-xs">
+                <div className="type-support grid grid-cols-2 gap-3 rounded-[14px] bg-[var(--color-surface-subtle)] p-4">
                   <div>
                     <p className="text-[var(--color-ink-muted)]">Account number</p>
-                    <p className="mt-0.5 font-mono font-bold text-[var(--color-ink)]">{linkedAccountNum || '••••••'}</p>
+                    <p className="mt-0.5 text-[var(--color-ink)] font-semibold tabular-nums">{linkedAccountNum || '••••••'}</p>
                   </div>
                   <div>
                     <p className="text-[var(--color-ink-muted)]">Consent window</p>
-                    <p className="mt-0.5 font-bold text-[var(--color-ink)]">{consentDays} days active</p>
+                    <p className="mt-0.5 text-[var(--color-ink)] font-semibold">{consentDays} days active</p>
                   </div>
                 </div>
 
@@ -409,12 +414,12 @@ export function Banks() {
 
             {linkStep === 'failed' && (
               <>
-                <span className="inline-flex w-fit rounded-full bg-[var(--color-peach-surface)] px-3 py-1 text-xs font-bold text-[var(--color-peach-ink)]">
+                <span className="type-support inline-flex w-fit rounded-full bg-[var(--color-peach-surface)] px-3 py-1 text-[var(--color-peach-ink)]">
                   Connection failed
                 </span>
                 <div>
-                  <h2 className="text-2xl font-bold text-[var(--color-ink)]">We couldn’t connect to {selectedBank}</h2>
-                  <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
+                  <h2 className="type-main-figure text-[var(--color-ink)]">We couldn’t connect to {selectedBank}</h2>
+                  <p className="type-support mt-1 text-[var(--color-ink-muted)]">
                     {linkError || 'The bank authorization did not complete.'}
                   </p>
                 </div>
@@ -434,24 +439,24 @@ export function Banks() {
           {/* Right Context Panel (Dark Pine, or Peach on Step 04b Failure) */}
           {linkStep === 'failed' ? (
             <div className="lg:col-span-5 rounded-[19px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-6 text-[var(--color-peach-ink)] space-y-3">
-              <p className="text-[10px] font-bold uppercase tracking-[1.2px]">NO CHANGES MADE</p>
-              <h3 className="text-xl font-bold text-[var(--color-ink)]">Your bank is not linked</h3>
-              <p className="text-xs leading-relaxed">
+              <p className="type-support">No changes made</p>
+              <h3 className="type-section-title text-[var(--color-ink)]">Your bank is not linked</h3>
+              <p className="type-support leading-relaxed">
                 No credentials were stored and no Open Banking consent was activated. You can safely retry or choose a different bank.
               </p>
             </div>
           ) : (
             <div className="lg:col-span-5 rounded-[19px] border border-[#25554e] bg-[#042f2e] p-6 text-white space-y-4">
-              <p className="text-[10px] font-bold uppercase tracking-[1.2px] text-[#bdf1db]">
+              <p className="type-support text-[#bdf1db]">
                 {linkStep === 'choose'
-                  ? 'LINK WITH CONFIDENCE'
+                  ? 'Link with confidence'
                   : linkStep === 'consent'
-                    ? 'WHAT YOU’RE APPROVING'
+                    ? 'What you’re approving'
                     : linkStep === 'authorize'
-                      ? 'YOU’RE STILL IN CONTROL'
-                      : 'WHAT’S NEXT'}
+                      ? 'You’re still in control'
+                      : 'What’s next'}
               </p>
-              <h3 className="text-xl font-bold">
+              <h3 className="type-section-title">
                 {linkStep === 'choose'
                   ? 'Protected Open Banking connections'
                   : linkStep === 'consent'
@@ -460,7 +465,7 @@ export function Banks() {
                       ? 'Revoke anytime with one tap'
                       : 'One bank, one view'}
               </h3>
-              <p className="text-xs leading-relaxed text-[#b8d7ce]">
+              <p className="type-support leading-relaxed text-[#b8d7ce]">
                 {linkStep === 'connected'
                   ? 'Your connected bank is ready for unified balances, Split-Pay funding, and Split-Receive deposit routing.'
                   : 'Apapo uses CBN Open Banking Nigeria standards. Banking passwords and debit card PINs are never shared with Apapo.'}
@@ -478,10 +483,10 @@ export function Banks() {
       <div className="space-y-6">
         <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-[34px] sm:text-[42px] font-bold leading-tight tracking-[-1.68px] text-[var(--color-ink)]">
+            <h1 className="type-page-title leading-tight text-[var(--color-ink)]">
               Linked Accounts
             </h1>
-            <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
+            <p className="type-support mt-1 text-[var(--color-ink-muted)]">
               Manage connected bank credentials and Open Banking consent.
             </p>
           </div>
@@ -493,11 +498,11 @@ export function Banks() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div className="lg:col-span-7 rounded-[20px] border border-[#25554e] bg-[#042f2e] p-7 text-white flex flex-col justify-between min-h-[280px]">
             <div className="space-y-3">
-              <span className="inline-flex rounded-[18px] bg-[#174943] px-3 py-1 text-[10px] font-bold uppercase tracking-[1.2px] text-[#bdf1db]">
-                OPEN BANKING
+              <span className="type-support inline-flex rounded-[18px] bg-[#174943] px-3 py-1 text-[#bdf1db]">
+                Open banking
               </span>
-              <h2 className="text-3xl font-bold leading-tight">No linked accounts yet</h2>
-              <p className="max-w-md text-sm text-[#b8d7ce]">
+              <h2 className="type-main-figure leading-tight">No linked accounts yet</h2>
+              <p className="type-support max-w-md text-[#b8d7ce]">
                 Link your Nigerian bank accounts to view real-time balances, orchestrate Split-Pay, and automate Split-Receive.
               </p>
             </div>
@@ -509,7 +514,7 @@ export function Banks() {
           </div>
 
           <div className="lg:col-span-5 rounded-[20px] border border-[var(--color-border-card)] bg-[var(--color-surface)] p-6 space-y-4">
-            <h2 className="text-lg font-bold text-[var(--color-ink)]">What the bank can share</h2>
+            <h2 className="type-section-title text-[var(--color-ink)]">What the bank can share</h2>
             <div className="space-y-2.5">
               {[
                 ['01', 'Account details', 'Account name and masked NUBAN'],
@@ -517,10 +522,10 @@ export function Banks() {
                 ['03', 'Transactions', 'Categorized history for Insights & Scam Shield'],
               ].map(([num, title, desc]) => (
                 <div key={num} className="flex items-start gap-3 rounded-[12px] bg-[var(--color-surface-subtle)] p-3.5">
-                  <span className="font-mono text-xs font-bold text-[var(--color-teal)]">{num}</span>
+                  <span className="type-support text-[var(--color-teal)]">{num}</span>
                   <div>
-                    <p className="text-sm font-bold text-[var(--color-ink)]">{title}</p>
-                    <p className="text-xs text-[var(--color-ink-muted)]">{desc}</p>
+                    <p className="type-support text-[var(--color-ink)]">{title}</p>
+                    <p className="type-support text-[var(--color-ink-muted)]">{desc}</p>
                   </div>
                 </div>
               ))}
@@ -530,10 +535,10 @@ export function Banks() {
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-[18px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-5">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[1.2px] text-[var(--color-teal)]">CONSENT AND PRIVACY</p>
-            <p className="mt-1 text-base font-bold text-[var(--color-ink)]">You’re in control</p>
+            <p className="type-support text-[var(--color-teal)]">Consent and privacy</p>
+            <p className="type-text mt-1 text-[var(--color-ink)]">You’re in control</p>
           </div>
-          <span className="w-fit rounded-full border border-[var(--color-border-card)] bg-[var(--color-surface)] px-3 py-1 font-mono text-xs font-semibold text-[var(--color-ink-muted)]">
+          <span className="type-support w-fit rounded-full border border-[var(--color-border-card)] bg-[var(--color-surface)] px-3 py-1 text-[var(--color-ink-muted)] font-semibold">
             0 linked accounts
           </span>
         </div>
@@ -546,10 +551,10 @@ export function Banks() {
       {/* Header */}
       <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-[34px] sm:text-[42px] font-bold leading-tight tracking-[-1.68px] text-[var(--color-ink)]">
+          <h1 className="type-page-title leading-tight text-[var(--color-ink)]">
             Linked Accounts
           </h1>
-          <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
+          <p className="type-support mt-1 text-[var(--color-ink-muted)]">
             Manage connected bank credentials and Open Banking consent.
           </p>
         </div>
@@ -566,10 +571,10 @@ export function Banks() {
           className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] px-4 py-3.5 text-[var(--color-peach-ink)]"
         >
           <div>
-            <p className="text-sm font-bold">{l.bank_name} consent expired</p>
-            <p className="text-xs">Renew your {consentDays}-day Open Banking consent to resume balance sync.</p>
+            <p className="type-support">{l.bank_name} consent expired</p>
+            <p className="type-support">Renew your {consentDays}-day Open Banking consent to resume balance sync.</p>
           </div>
-          <Button variant="secondary" onClick={() => startLinkWizard(l.bank_name, 'consent')} className="min-h-9 text-xs">
+          <Button variant="secondary" onClick={() => startLinkWizard(l.bank_name, 'consent')} className="type-support min-h-9">
             Renew consent
           </Button>
         </div>
@@ -582,10 +587,10 @@ export function Banks() {
           className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] px-4 py-3.5 text-[var(--color-peach-ink)]"
         >
           <div>
-            <p className="text-sm font-bold">{u.bank_name} is temporarily unavailable</p>
-            <p className="text-xs">Its balance cannot be refreshed right now.</p>
+            <p className="type-support">{u.bank_name} is temporarily unavailable</p>
+            <p className="type-support">Its balance cannot be refreshed right now.</p>
           </div>
-          <Button variant="secondary" onClick={reload} className="min-h-9 text-xs">
+          <Button variant="secondary" onClick={reload} className="type-support min-h-9">
             Retry sync
           </Button>
         </div>
@@ -598,10 +603,10 @@ export function Banks() {
           className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] px-4 py-3.5 text-[var(--color-peach-ink)]"
         >
           <div>
-            <p className="text-sm font-bold">{r.bank_name} connection revoked</p>
-            <p className="text-xs">Access removed for {r.masked_number}. Re-link anytime if you need it back.</p>
+            <p className="type-support">{r.bank_name} connection revoked</p>
+            <p className="type-support">Access removed for {r.masked_number}. Re-link anytime if you need it back.</p>
           </div>
-          <Button variant="secondary" onClick={() => startLinkWizard(r.bank_name, 'consent')} className="min-h-9 text-xs">
+          <Button variant="secondary" onClick={() => startLinkWizard(r.bank_name, 'consent')} className="type-support min-h-9">
             Link again
           </Button>
         </div>
@@ -609,12 +614,13 @@ export function Banks() {
 
       {/* Connections Subheader */}
       <div className="flex items-center justify-between">
-        <span className="text-[11px] font-bold uppercase tracking-[1.2px] text-[var(--color-teal)]">
-          YOUR CONNECTIONS
+        <span className="type-support text-[var(--color-teal)]">
+          Your connections
         </span>
-        <span className="font-mono text-xs font-semibold text-[var(--color-ink-muted)]">
-          {totalShown} linked · {activeCount} active
-        </span>
+        <div className="type-support text-right text-[var(--color-ink-muted)] font-semibold">
+          <p>{totalShown} linked</p>
+          <p>{activeCount} active</p>
+        </div>
       </div>
 
       {/* 2x2 Bank Cards Grid */}
@@ -630,23 +636,23 @@ export function Banks() {
               <div className={cx('rounded-[14px] border p-4 text-white space-y-4', heroStyle)}>
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-white/15 font-mono text-xs font-bold text-[#c7f9dc]">
+                    <span className="type-support flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-white/15 text-[#c7f9dc]">
                       {bankInitials(acct.bank_name)}
                     </span>
-                    <p className="truncate text-sm font-bold">{acct.bank_name}</p>
+                    <p className="type-support truncate font-semibold">{acct.bank_name}</p>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
                     {isPrimary && (
-                      <span className="rounded-full bg-[#f2b7a3] px-2.5 py-0.5 text-[10px] font-bold text-[#042f2e]">
+                      <span className="type-support rounded-full bg-[#f2b7a3] px-2.5 py-0.5 text-[#042f2e]">
                         Primary receiving
                       </span>
                     )}
                     {expired ? (
-                      <span className="rounded-full bg-[#fae8df] px-2.5 py-0.5 text-[10px] font-bold text-[#743b2e]">
+                      <span className="type-support rounded-full bg-[#fae8df] px-2.5 py-0.5 text-[#743b2e]">
                         Expired
                       </span>
                     ) : (
-                      <span className="rounded-full bg-[#c7f9dc] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#042f2e]">
+                      <span className="type-support rounded-full bg-[#c7f9dc] px-2.5 py-0.5 text-[#042f2e]">
                         {link ? `${daysLeft(link)} days left` : 'Active'}
                       </span>
                     )}
@@ -655,17 +661,17 @@ export function Banks() {
 
                 <div className="flex items-end justify-between gap-2">
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[1.1px] text-[#b8d7ce]">REAL-TIME BALANCE</p>
-                    <p className="mt-0.5 font-mono text-2xl font-bold tabular-nums">
+                    <p className="type-support text-[#b8d7ce]">Real-time balance</p>
+                    <p className="type-main-figure mt-0.5 tabular-nums">
                       {expired ? 'Unavailable' : formatKobo(acct.balance_kobo, hideBalance)}
                     </p>
                   </div>
-                  <p className="font-mono text-xs text-[#c7f9dc]">{acct.masked_number}</p>
+                  <p className="type-support text-[#c7f9dc] font-mono">{acct.masked_number}</p>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-                <span className="text-xs font-semibold text-[var(--color-ink-muted)]">
+                <span className="type-support text-[var(--color-ink-muted)] font-semibold">
                   {expired ? 'Consent expired' : 'Consent active'}
                 </span>
                 <div className="flex items-center gap-2">
@@ -674,7 +680,7 @@ export function Banks() {
                       variant="secondary"
                       onClick={() => handleSetPrimary(acct)}
                       loading={settingPrimaryId === acct.account_id}
-                      className="min-h-8 px-3 text-xs"
+                      className="type-support min-h-8 px-3"
                     >
                       Set as receiving
                     </Button>
@@ -683,7 +689,7 @@ export function Banks() {
                     <Button
                       variant="secondary"
                       onClick={() => startLinkWizard(acct.bank_name, 'consent')}
-                      className="min-h-8 px-3 text-xs"
+                      className="type-support min-h-8 px-3"
                     >
                       Renew consent
                     </Button>
@@ -691,7 +697,7 @@ export function Banks() {
                   <button
                     type="button"
                     onClick={() => setRevokingAccount(acct)}
-                    className="rounded-[9px] border border-[var(--color-danger-border)] bg-[var(--color-danger-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-danger)] hover:brightness-95 cursor-pointer"
+                    className="type-support rounded-[9px] border border-[var(--color-danger-border)] bg-[var(--color-danger-surface)] px-3 py-1.5 text-[var(--color-danger)] hover:brightness-95 cursor-pointer font-semibold"
                   >
                     Revoke
                   </button>
@@ -705,19 +711,19 @@ export function Banks() {
           <Card key={u.link_id} className="flex flex-col justify-between p-4 space-y-4">
             <div className="rounded-[14px] border border-[#5a3b34] bg-[#1a3b39] p-4 text-white space-y-4">
               <div className="flex items-center justify-between">
-                <p className="text-sm font-bold">{u.bank_name}</p>
-                <span className="rounded-full bg-[#fae8df] px-2.5 py-0.5 text-[10px] font-bold text-[#743b2e]">
+                <p className="type-support">{u.bank_name}</p>
+                <span className="type-support rounded-full bg-[#fae8df] px-2.5 py-0.5 text-[#743b2e]">
                   Unavailable
                 </span>
               </div>
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[1.1px] text-[#b8d7ce]">BALANCE ACCESS PAUSED</p>
-                <p className="mt-0.5 font-mono text-xl font-bold text-[#f4bca6]">Unavailable</p>
+                <p className="type-support text-[#b8d7ce]">Balance access paused</p>
+                <p className="type-section-title mt-0.5 text-[#f4bca6]">Unavailable</p>
               </div>
             </div>
             <div className="flex items-center justify-between px-1">
-              <span className="text-xs text-[var(--color-ink-muted)]">Waiting for bank response</span>
-              <Button variant="secondary" onClick={reload} className="min-h-8 px-3 text-xs">
+              <span className="type-support text-[var(--color-ink-muted)]">Waiting for bank response</span>
+              <Button variant="secondary" onClick={reload} className="type-support min-h-8 px-3">
                 Retry sync
               </Button>
             </div>
@@ -728,19 +734,19 @@ export function Banks() {
           <Card key={r.bank_name} className="flex flex-col justify-between p-4 space-y-4">
             <div className="rounded-[14px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-4 text-[var(--color-peach-ink)] space-y-3">
               <div className="flex items-center justify-between">
-                <p className="text-sm font-bold text-[var(--color-ink)]">{r.bank_name}</p>
-                <span className="rounded-full bg-[var(--color-surface)] px-2.5 py-0.5 text-[10px] font-bold text-[var(--color-peach-ink)]">
+                <p className="type-support text-[var(--color-ink)]">{r.bank_name}</p>
+                <span className="type-support rounded-full bg-[var(--color-surface)] px-2.5 py-0.5 text-[var(--color-peach-ink)]">
                   Revoked
                 </span>
               </div>
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[1.1px]">BANK ACCESS REMOVED</p>
-                <p className="mt-0.5 font-mono text-sm font-semibold">{r.masked_number}</p>
+                <p className="type-support">Bank access removed</p>
+                <p className="type-support mt-0.5 font-semibold font-mono">{r.masked_number}</p>
               </div>
             </div>
             <div className="flex items-center justify-between px-1">
-              <span className="text-xs text-[var(--color-ink-muted)]">Consent revoked</span>
-              <Button variant="secondary" onClick={() => startLinkWizard(r.bank_name, 'consent')} className="min-h-8 px-3 text-xs">
+              <span className="type-support text-[var(--color-ink-muted)]">Consent revoked</span>
+              <Button variant="secondary" onClick={() => startLinkWizard(r.bank_name, 'consent')} className="type-support min-h-8 px-3">
                 Link again
               </Button>
             </div>
@@ -751,38 +757,38 @@ export function Banks() {
       {/* Guidance & Permissions Bottom Cards (1026:713, 1026:923) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="rounded-[19px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-5 text-[var(--color-peach-ink)] space-y-1.5">
-          <p className="text-[10px] font-bold uppercase tracking-[1.1px]">Primary receiving account</p>
-          <p className="text-base font-bold text-[var(--color-ink)]">
+          <p className="type-support">Primary receiving account</p>
+          <p className="type-text text-[var(--color-ink)]">
             {receivingAccount
               ? `${receivingAccount.bank_name} (${receivingAccount.masked_number})`
               : 'Not set'}
           </p>
-          <p className="text-xs">
+          <p className="type-support">
             Used by default for Split-Receive rules and incoming Apapo settlements.
           </p>
         </div>
 
         <div className="rounded-[19px] border border-[var(--color-map-inset-border)] bg-[var(--color-mint-soft)] p-5 text-[var(--color-ink)] space-y-1.5">
-          <p className="text-[10px] font-bold uppercase tracking-[1.1px] text-[var(--color-teal)]">
+          <p className="type-support text-[var(--color-teal)]">
             You control bank access
           </p>
-          <p className="text-base font-bold">Instant consent revocation</p>
-          <p className="text-xs text-[var(--color-ink-muted)]">
+          <p className="type-text">Instant consent revocation</p>
+          <p className="type-support text-[var(--color-ink-muted)]">
             Revoking a bank permanently deletes stored tokens and removes it from Split-Pay immediately.
           </p>
         </div>
       </div>
 
       <Card className="p-5 space-y-3">
-        <h2 className="text-base font-bold text-[var(--color-ink)]">What linking a bank can share</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <h2 className="type-section-title text-[var(--color-ink)]">What linking a bank can share</h2>
+        <div className="type-support grid grid-cols-1 sm:grid-cols-3 gap-3">
           {[
             ['Account details', 'Your account names and masked NUBAN numbers.'],
             ['Balances', 'Real-time available balances across connected accounts.'],
             ['Transactions', 'Recent inflows and outflows for insights and Scam Shield.'],
           ].map(([title, desc]) => (
             <div key={title} className="rounded-[12px] bg-[var(--color-surface-subtle)] p-3.5">
-              <p className="font-bold text-[var(--color-ink)]">{title}</p>
+              <p className="text-[var(--color-ink)] font-semibold">{title}</p>
               <p className="mt-1 text-[var(--color-ink-muted)]">{desc}</p>
             </div>
           ))}
@@ -797,12 +803,12 @@ export function Banks() {
           className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-4 sm:items-center"
         >
           <div className="w-full max-w-sm space-y-4 rounded-[20px] border border-[var(--color-border-card)] bg-[var(--color-surface)] p-5">
-            <h2 className="text-base font-bold text-[var(--color-ink)]">
+            <h2 className="type-section-title text-[var(--color-ink)]">
               Revoke {revokingAccount.bank_name} Access?
             </h2>
-            <p className="text-xs leading-relaxed text-[var(--color-ink-muted)]">
+            <p className="type-support leading-relaxed text-[var(--color-ink-muted)]">
               This will permanently delete stored credentials for{' '}
-              <span className="font-mono font-semibold text-[var(--color-ink)]">{revokingAccount.masked_number}</span>.
+              <span className="text-[var(--color-ink)] font-semibold font-mono">{revokingAccount.masked_number}</span>.
               Apapo will no longer be able to read this account or include it in Split-Pay plans.
             </p>
             <div className="flex gap-2.5">

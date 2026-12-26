@@ -49,7 +49,7 @@ export function RulesForm({ form, isEditing, onCancelEdit }: Props) {
       {ruleNotice && (
         <div
           role="alert"
-          className="rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-xs font-medium text-[var(--color-peach-ink)]"
+          className="type-support rounded-[12px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-3.5 text-[var(--color-peach-ink)] font-medium"
         >
           {ruleNotice}
         </div>
@@ -57,8 +57,8 @@ export function RulesForm({ form, isEditing, onCancelEdit }: Props) {
 
       {/* 1. Receiving Account with Figma Bank Selector Popover (1042:483) */}
       <Card className="relative space-y-3 p-5">
-        <h2 className="text-base font-bold text-[var(--color-ink)]">1. Receiving account</h2>
-        <p className="text-xs text-[var(--color-ink-muted)]">
+        <h2 className="type-section-title text-[var(--color-ink)]">1. Receiving account</h2>
+        <p className="type-support text-[var(--color-ink-muted)]">
           Only bank-confirmed credits arriving into this account trigger automated Split-Receive rules.
         </p>
 
@@ -72,26 +72,29 @@ export function RulesForm({ form, isEditing, onCancelEdit }: Props) {
           )}
         >
           <div>
-            <p className="text-[11px] font-semibold text-[var(--color-ink-muted)]">
-              Receiving bank account · {accounts.length} linked
+            <p className="type-support text-[var(--color-ink-muted)] font-semibold">
+              Receiving bank account
             </p>
-            <p className="mt-0.5 text-sm font-bold text-[var(--color-ink)]">
+            <p className="type-support text-[var(--color-ink-muted)]">
+              {accounts.length} linked
+            </p>
+            <p className="type-support mt-0.5 text-[var(--color-ink)]">
               {selectedAccount ? `${selectedAccount.bank_name}` : 'Choose a receiving account'}{' '}
               {selectedAccount && (
-                <span className="font-mono text-xs font-normal text-[var(--color-ink-muted)]">
+                <span className="type-support font-normal text-[var(--color-ink-muted)]">
                   {selectedAccount.masked_number}
                 </span>
               )}
             </p>
           </div>
-          <span className="font-mono text-xs font-bold text-[var(--color-teal)]">
+          <span className="type-support text-[var(--color-teal)]">
             {selectedAccount ? formatKobo(selectedAccount.balance_kobo) : ''} ▾
           </span>
         </button>
 
         {pickerOpen && (
           <div className="rounded-[14px] border border-[var(--color-border-card)] bg-[var(--color-surface)] p-2 space-y-1">
-            <div className="flex items-center justify-between px-2.5 py-1 text-[10px] font-bold uppercase tracking-[1px] text-[var(--color-ink-muted)]">
+            <div className="type-support flex items-center justify-between px-2.5 py-1 text-[var(--color-ink-muted)]">
               <span>Linked banks</span>
               <span>{accounts.length} accounts</span>
             </div>
@@ -104,21 +107,21 @@ export function RulesForm({ form, isEditing, onCancelEdit }: Props) {
                   setPickerOpen(false)
                 }}
                 className={cx(
-                  'flex w-full items-center justify-between rounded-[10px] px-3 py-2.5 text-left text-xs transition-colors cursor-pointer',
+                  'type-support flex w-full items-center justify-between rounded-[10px] px-3 py-2.5 text-left transition-colors cursor-pointer',
                   a.account_id === receivingId
-                    ? 'bg-[var(--color-mint-soft)] font-bold text-[var(--color-ink)]'
+                    ? 'bg-[var(--color-mint-soft)] text-[var(--color-ink)] font-semibold'
                     : idx % 2 === 0
                       ? 'bg-[var(--color-surface-subtle)] text-[var(--color-ink)] hover:bg-[var(--color-mint-soft)]'
                       : 'bg-[var(--color-surface)] text-[var(--color-ink)] hover:bg-[var(--color-mint-soft)]',
                 )}
               >
                 <span className="flex items-center gap-2">
-                  <span className="flex size-6 items-center justify-center rounded-[7px] bg-[#042f2e] font-mono text-[10px] font-bold text-[#bdf1db]">
+                  <span className="type-support flex size-6 items-center justify-center rounded-[7px] bg-[#042f2e] text-[#bdf1db]">
                     {a.bank_name.slice(0, 2).toUpperCase()}
                   </span>
                   <span>{a.bank_name}</span>
                 </span>
-                <span className="font-mono text-[11px] text-[var(--color-ink-muted)]">{a.masked_number}</span>
+                <span className="type-support text-[var(--color-ink-muted)] font-mono">{a.masked_number}</span>
               </button>
             ))}
           </div>
@@ -129,40 +132,40 @@ export function RulesForm({ form, isEditing, onCancelEdit }: Props) {
       <Card className="space-y-4 p-5">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-[var(--color-ink)]">2. Distribution rules</h2>
-            <p className="text-xs text-[var(--color-ink-muted)]">What is not distributed stays in the receiving account.</p>
+            <h2 className="type-section-title text-[var(--color-ink)]">2. Distribution rules</h2>
+            <p className="type-support text-[var(--color-ink-muted)]">What is not distributed stays in the receiving account.</p>
           </div>
-          <Button variant="secondary" onClick={addDestination} className="min-h-9 px-3 text-xs">
+          <Button variant="secondary" onClick={addDestination} className="type-support min-h-9 px-3">
             + Add target
           </Button>
         </div>
 
         <div className="rounded-[12px] border border-[var(--color-map-inset-border)] bg-[var(--color-mint-soft)] p-3 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-[1.1px] text-[var(--color-teal)]">
+            <span className="type-support text-[var(--color-teal)]">
               Rule strategy presets
             </span>
-            <span className="text-[11px] font-medium text-[var(--color-ink-muted)]">One-tap templates</span>
+            <span className="type-support text-[var(--color-ink-muted)] font-medium">One-tap templates</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
             <button
               type="button"
               onClick={() => applyPreset('sme')}
-              className="rounded-[8px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-ink)] hover:border-[var(--color-teal)] cursor-pointer"
+              className="type-support rounded-[8px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-2.5 py-1 text-[var(--color-ink)] hover:border-[var(--color-teal)] cursor-pointer font-semibold"
             >
               SME 60/30/10
             </button>
             <button
               type="button"
               onClick={() => applyPreset('family')}
-              className="rounded-[8px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-ink)] hover:border-[var(--color-teal)] cursor-pointer"
+              className="type-support rounded-[8px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-2.5 py-1 text-[var(--color-ink)] hover:border-[var(--color-teal)] cursor-pointer font-semibold"
             >
               Family 75/25
             </button>
             <button
               type="button"
               onClick={() => applyPreset('wealth')}
-              className="rounded-[8px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-ink)] hover:border-[var(--color-teal)] cursor-pointer"
+              className="type-support rounded-[8px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-2.5 py-1 text-[var(--color-ink)] hover:border-[var(--color-teal)] cursor-pointer font-semibold"
             >
               50/30/20 Plan
             </button>
@@ -170,7 +173,7 @@ export function RulesForm({ form, isEditing, onCancelEdit }: Props) {
         </div>
 
         {destinations.length === 0 ? (
-          <div className="rounded-[12px] border border-dashed border-[var(--color-border-input)] bg-[var(--color-surface-muted)] py-6 text-center text-xs text-[var(--color-ink-muted)]">
+          <div className="type-support rounded-[12px] border border-dashed border-[var(--color-border-input)] bg-[var(--color-surface-muted)] py-6 text-center text-[var(--color-ink-muted)]">
             No destinations added. All incoming credits remain in the receiving account.
           </div>
         ) : (
@@ -180,14 +183,14 @@ export function RulesForm({ form, isEditing, onCancelEdit }: Props) {
               return (
                 <div
                   key={index}
-                  className="space-y-2.5 rounded-[12px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-3.5 text-xs"
+                  className="type-support space-y-2.5 rounded-[12px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-3.5"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-[var(--color-ink)]">Target #{index + 1}</span>
+                    <span className="text-[var(--color-ink)] font-semibold">Target #{index + 1}</span>
                     <button
                       type="button"
                       onClick={() => removeDestination(index)}
-                      className="font-semibold text-[var(--color-danger)] hover:underline cursor-pointer"
+                      className="text-[var(--color-danger)] hover:underline cursor-pointer font-semibold"
                     >
                       Remove
                     </button>
@@ -205,7 +208,7 @@ export function RulesForm({ form, isEditing, onCancelEdit }: Props) {
                                 beneficiary: { ...d.beneficiary!, bank_code: e.target.value },
                               })
                             }
-                            className="rounded-[9px] border border-[var(--color-border-input)] bg-[var(--color-surface)] p-2 text-xs text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
+                            className="type-support rounded-[9px] border border-[var(--color-border-input)] bg-[var(--color-surface)] p-2 text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
                           >
                             {!EXTERNAL_BANKS.some((b) => b.code === d.beneficiary!.bank_code) && (
                               <option value={d.beneficiary.bank_code}>{d.beneficiary.bank_code}</option>
@@ -226,7 +229,7 @@ export function RulesForm({ form, isEditing, onCancelEdit }: Props) {
                               })
                             }
                             placeholder="Beneficiary name"
-                            className="rounded-[9px] border border-[var(--color-border-input)] bg-[var(--color-surface)] p-2 text-xs text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
+                            className="type-support rounded-[9px] border border-[var(--color-border-input)] bg-[var(--color-surface)] p-2 text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
                           />
                         </div>
                         <input
@@ -244,10 +247,10 @@ export function RulesForm({ form, isEditing, onCancelEdit }: Props) {
                             })
                           }
                           placeholder="Re-enter 10-digit NUBAN"
-                          className="w-full rounded-[9px] border border-[var(--color-border-input)] bg-[var(--color-surface)] p-2 font-mono text-xs text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
+                          className="type-support w-full rounded-[9px] border border-[var(--color-border-input)] bg-[var(--color-surface)] p-2 text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
                         />
                         {!/^\d{10}$/.test(d.beneficiary.account_number) && (
-                          <p className="text-[11px] font-semibold text-[var(--color-danger)]">
+                          <p className="type-support text-[var(--color-danger)] font-semibold">
                             Re-enter 10-digit NUBAN
                           </p>
                         )}
@@ -256,7 +259,7 @@ export function RulesForm({ form, isEditing, onCancelEdit }: Props) {
                       <select
                         value={d.account_id ?? ''}
                         onChange={(e) => updateDestination(index, { account_id: e.target.value })}
-                        className="rounded-[9px] border border-[var(--color-border-input)] bg-[var(--color-surface)] p-2.5 text-xs text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
+                        className="type-support rounded-[9px] border border-[var(--color-border-input)] bg-[var(--color-surface)] p-2.5 text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
                       >
                         {accounts
                           .filter((a) => a.account_id !== receivingId || a.account_id === d.account_id)
@@ -281,7 +284,7 @@ export function RulesForm({ form, isEditing, onCancelEdit }: Props) {
                               const val = Math.max(0, Math.min(100, Number(e.target.value) || 0))
                               updateDestination(index, { percent: val, fixed_kobo: undefined })
                             }}
-                            className="w-full rounded-[9px] border border-[var(--color-border-input)] bg-[var(--color-surface)] p-2.5 font-mono text-xs text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
+                            className="type-support w-full rounded-[9px] border border-[var(--color-border-input)] bg-[var(--color-surface)] p-2.5 text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
                             placeholder="% Share"
                           />
                         ) : (
@@ -293,7 +296,7 @@ export function RulesForm({ form, isEditing, onCancelEdit }: Props) {
                               const val = Math.max(0, Math.round(Number(e.target.value) || 0))
                               updateDestination(index, { fixed_kobo: val * 100, percent: undefined })
                             }}
-                            className="w-full rounded-[9px] border border-[var(--color-border-input)] bg-[var(--color-surface)] p-2.5 font-mono text-xs text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
+                            className="type-support w-full rounded-[9px] border border-[var(--color-border-input)] bg-[var(--color-surface)] p-2.5 text-[var(--color-ink)] focus:border-[var(--color-teal)] focus:outline-hidden"
                             placeholder="Fixed Naira"
                           />
                         )}
@@ -305,7 +308,7 @@ export function RulesForm({ form, isEditing, onCancelEdit }: Props) {
                             ? updateDestination(index, { percent: undefined, fixed_kobo: 500_000 })
                             : updateDestination(index, { percent: 25, fixed_kobo: undefined })
                         }
-                        className="shrink-0 rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-3 py-2.5 font-mono font-bold text-[var(--color-ink)] hover:bg-[var(--color-mint-soft)] cursor-pointer"
+                        className="shrink-0 rounded-[9px] border border-[var(--color-border-card)] bg-[var(--color-surface)] px-3 py-2.5 text-[var(--color-ink)] hover:bg-[var(--color-mint-soft)] cursor-pointer font-semibold"
                       >
                         {isPct ? '%' : '₦'}
                       </button>
@@ -318,9 +321,9 @@ export function RulesForm({ form, isEditing, onCancelEdit }: Props) {
         )}
 
         {totalPercent > 0 && (
-          <div className="flex items-center justify-between border-t border-[var(--color-border-card)] pt-2.5 text-xs">
-            <span className="font-medium text-[var(--color-ink-muted)]">Total automated percentage:</span>
-            <span className={cx('font-mono font-bold', totalPercent > 100 ? 'text-[var(--color-danger)]' : 'text-[var(--color-ink)]')}>
+          <div className="type-support flex items-center justify-between border-t border-[var(--color-border-card)] pt-2.5">
+            <span className="text-[var(--color-ink-muted)] font-medium">Total automated percentage:</span>
+            <span className={cx('font-semibold tabular-nums', totalPercent > 100 ? 'text-[var(--color-danger)]' : 'text-[var(--color-ink)]')}>
               {totalPercent}% {totalPercent > 100 ? '(exceeds 100%)' : `(${100 - totalPercent}% stays)`}
             </span>
           </div>
@@ -329,8 +332,8 @@ export function RulesForm({ form, isEditing, onCancelEdit }: Props) {
 
       {/* 3. Standing Authorisation */}
       <Card className="space-y-4 p-5">
-        <h2 className="text-base font-bold text-[var(--color-ink)]">3. Standing authorisation</h2>
-        <label className="flex items-start gap-2.5 text-xs text-[var(--color-ink)] cursor-pointer">
+        <h2 className="type-section-title text-[var(--color-ink)]">3. Standing authorisation</h2>
+        <label className="type-support flex items-start gap-2.5 text-[var(--color-ink)] cursor-pointer">
           <input
             type="checkbox"
             checked={consent}
@@ -350,7 +353,7 @@ export function RulesForm({ form, isEditing, onCancelEdit }: Props) {
           value={pin}
           onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
           placeholder="4 to 6 digit PIN"
-          className="font-mono"
+          className=""
           hint="Required to authorise automated routing rules."
         />
 

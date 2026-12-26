@@ -89,10 +89,10 @@ function ReceiptDialog({ row, onClose }: { row: FeedRow; onClose: () => void }) 
           <div className="space-y-0.5">
             <ApapoLogo tone="auto" size="compact" />
             <div>
-              <h2 id="receipt-modal-title" className="text-sm font-bold text-[var(--color-ink)]">
+              <h2 id="receipt-modal-title" className="type-support text-[var(--color-ink)]">
                 Transaction receipt
               </h2>
-              <p className="text-[11px] text-[var(--color-ink-muted)]">
+              <p className="type-support text-[var(--color-ink-muted)]">
                 Official NIP settlement proof
               </p>
             </div>
@@ -111,11 +111,11 @@ function ReceiptDialog({ row, onClose }: { row: FeedRow; onClose: () => void }) 
 
         {/* Amount & Status Hero */}
         <div className="rounded-[14px] border border-[var(--color-border-card)] bg-[var(--color-surface-subtle)] p-4 text-center space-y-1.5">
-          <p className="text-xs font-medium text-[var(--color-ink-muted)]">
+          <p className="type-support text-[var(--color-ink-muted)] font-medium">
             {isInternal ? 'Internal Transfer Amount' : isIncoming ? 'Total Inflow' : 'Total Outflow'}
           </p>
           <p
-            className={`font-mono text-2xl sm:text-3xl font-bold tracking-tight tabular-nums ${
+            className={`type-main-figure tabular-nums ${
               isIncoming
                 ? 'text-[var(--color-teal)]'
                 : 'text-[var(--color-ink)]'
@@ -131,7 +131,7 @@ function ReceiptDialog({ row, onClose }: { row: FeedRow; onClose: () => void }) 
               <Badge tone="green">Settled & Confirmed</Badge>
             )}
             {isInternal && (
-              <span className="inline-flex items-center rounded-full border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--color-teal)]">
+              <span className="type-support inline-flex items-center rounded-full border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] px-2.5 py-0.5 text-[var(--color-teal)] font-semibold">
                 Internal Reallocation
               </span>
             )}
@@ -139,15 +139,15 @@ function ReceiptDialog({ row, onClose }: { row: FeedRow; onClose: () => void }) 
         </div>
 
         {/* Breakdown Key-Value Table */}
-        <div className="space-y-2.5 text-xs">
+        <div className="type-support space-y-2.5">
           <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-2">
-            <span className="font-medium text-[var(--color-ink-muted)]">Reference ID</span>
+            <span className="text-[var(--color-ink-muted)] font-medium">Reference ID</span>
             <div className="flex items-center gap-1.5">
-              <span className="font-mono font-bold text-[var(--color-ink)]">{reference}</span>
+              <span className="text-[var(--color-ink)] font-semibold font-mono">{reference}</span>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="text-[var(--color-teal)] hover:underline font-semibold text-[11px] cursor-pointer"
+                className="type-support text-[var(--color-teal)] hover:underline cursor-pointer font-semibold"
                 title="Copy reference"
               >
                 {copied ? 'Copied' : 'Copy'}
@@ -156,27 +156,27 @@ function ReceiptDialog({ row, onClose }: { row: FeedRow; onClose: () => void }) 
           </div>
 
           <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-2">
-            <span className="font-medium text-[var(--color-ink-muted)]">Account / Bank</span>
-            <span className="font-bold text-[var(--color-ink)]">{row.bank_name}</span>
+            <span className="text-[var(--color-ink-muted)] font-medium">Account / Bank</span>
+            <span className="text-[var(--color-ink)] font-semibold">{row.bank_name}</span>
           </div>
 
           <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-2">
-            <span className="font-medium text-[var(--color-ink-muted)]">Counterparty</span>
-            <span className="font-semibold text-[var(--color-ink)]">{row.counterparty ?? 'Self'}</span>
+            <span className="text-[var(--color-ink-muted)] font-medium">Counterparty</span>
+            <span className="text-[var(--color-ink)] font-semibold">{row.counterparty ?? 'Self'}</span>
           </div>
 
           <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-2">
-            <span className="font-medium text-[var(--color-ink-muted)]">Category</span>
-            <span className="font-semibold text-[var(--color-ink)]">{row.category}</span>
+            <span className="text-[var(--color-ink-muted)] font-medium">Category</span>
+            <span className="text-[var(--color-ink)] font-semibold">{row.category}</span>
           </div>
 
           <div className="flex items-center justify-between border-b border-[var(--color-border-card)] pb-2">
-            <span className="font-medium text-[var(--color-ink-muted)]">Timestamp</span>
-            <span className="font-medium text-[var(--color-ink-muted)]">{formattedDate}</span>
+            <span className="text-[var(--color-ink-muted)] font-medium">Timestamp</span>
+            <span className="text-[var(--color-ink-muted)] font-medium">{formattedDate}</span>
           </div>
 
           {isInternal && (
-            <p className="rounded-[12px] border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] p-2.5 text-[11px] text-[var(--color-ink)] leading-relaxed font-medium">
+            <p className="type-support rounded-[12px] border border-[var(--color-border-card)] bg-[var(--color-mint-soft)] p-2.5 text-[var(--color-ink)] leading-relaxed font-medium">
               This is an internal transfer between your own linked accounts. It redistributed funds across your banks with a net ₦0 change to your combined balance pool.
             </p>
           )}
@@ -184,21 +184,21 @@ function ReceiptDialog({ row, onClose }: { row: FeedRow; onClose: () => void }) 
 
         {/* Action Buttons */}
         <div className="flex gap-2 pt-2">
-          <Button variant="secondary" onClick={handleDownloadCSV} className="flex-1 text-xs font-bold">
+          <Button variant="secondary" onClick={handleDownloadCSV} className="type-support flex-1">
             <svg className="size-3.5 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
             </svg>
             Download CSV
           </Button>
 
-          <Button variant="secondary" onClick={handleCopy} className="flex-1 text-xs font-bold">
+          <Button variant="secondary" onClick={handleCopy} className="type-support flex-1">
             <svg className="size-3.5 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" />
             </svg>
             {copied ? 'Copied' : 'Share Receipt'}
           </Button>
 
-          <Button variant="primary" onClick={onClose} className="px-5 text-xs font-bold">
+          <Button variant="primary" onClick={onClose} className="type-support px-5">
             Done
           </Button>
         </div>

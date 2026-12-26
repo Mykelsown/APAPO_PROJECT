@@ -67,22 +67,22 @@ export function Demo() {
     <div className="mx-auto max-w-4xl space-y-6 pb-12">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <span className="inline-flex rounded-full bg-[var(--color-mint-soft)] px-3 py-1 text-xs font-bold text-[var(--color-teal)]">
-            Sandbox Toolkit · Go Backend PROVIDER=mock
+          <span className="type-support inline-flex rounded-full bg-[var(--color-mint-soft)] px-3 py-1 text-[var(--color-teal)]">
+            Sandbox Toolkit (Go Backend PROVIDER=mock)
           </span>
-          <h1 className="mt-1 text-2xl font-bold text-[var(--color-ink)]">Sandbox Demo Triggers</h1>
-          <p className="text-sm text-[var(--color-ink-muted)]">
+          <h1 className="type-page-title mt-1 text-[var(--color-ink)]">Sandbox Demo Triggers</h1>
+          <p className="type-support text-[var(--color-ink-muted)]">
             Trigger failure rollback and incoming deposit simulations directly against the Go backend.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Link to="/signin">
-            <Button variant="secondary" className="text-xs">
+            <Button variant="secondary" className="type-support">
               Sign in page
             </Button>
           </Link>
           <Link to="/">
-            <Button variant="secondary" className="text-xs">
+            <Button variant="secondary" className="type-support">
               Dashboard
             </Button>
           </Link>
@@ -98,10 +98,10 @@ export function Demo() {
       >
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <p className="font-bold text-sm">
+            <p className="type-support">
               {failureActive ? 'Simulated Failure Active (Savanna Leg Down)' : 'Normal Mode Active (All Bank Legs Succeed)'}
             </p>
-            <p className="text-xs mt-0.5">
+            <p className="type-support mt-0.5">
               {failureActive
                 ? 'The next Split-Pay will fail on the final leg and trigger atomic two-phase rollback.'
                 : 'Payments will execute across all planned bank legs and complete successfully.'}
@@ -111,7 +111,7 @@ export function Demo() {
             variant={failureActive ? 'secondary' : 'primary'}
             onClick={() => handleToggleFailure(!failureActive)}
             loading={busy}
-            className="text-xs shrink-0"
+            className="type-support shrink-0"
           >
             {failureActive ? 'Reset to Normal' : 'Force Savanna Failure'}
           </Button>
@@ -121,43 +121,43 @@ export function Demo() {
       <div className="grid gap-4 sm:grid-cols-2">
         <Card className="space-y-3 p-5 flex flex-col justify-between">
           <div>
-            <h3 className="font-bold text-base">Unified Dashboard</h3>
-            <p className="text-xs text-[var(--color-ink-muted)] mt-1">
+            <h3 className="type-text">Unified Dashboard</h3>
+            <p className="type-support text-[var(--color-ink-muted)] mt-1">
               Inspect combined liquidity, Money Map, and unverified deposit flagging.
             </p>
           </div>
-          <Button block variant="secondary" onClick={() => nav('/')} className="text-xs">
+          <Button block variant="secondary" onClick={() => nav('/')} className="type-support">
             Open Dashboard
           </Button>
         </Card>
 
         <Card className="space-y-3 p-5 flex flex-col justify-between">
           <div>
-            <h3 className="font-bold text-base">₦150,000 Split-Pay</h3>
-            <p className="text-xs text-[var(--color-ink-muted)] mt-1">
+            <h3 className="type-text">₦150,000 Split-Pay</h3>
+            <p className="type-support text-[var(--color-ink-muted)] mt-1">
               Pay across 3 linked accounts with per-leg fees and Safe Send checks.
             </p>
           </div>
-          <Button block onClick={() => nav('/pay')} className="text-xs">
+          <Button block onClick={() => nav('/pay')} className="type-support">
             Start Split-Pay
           </Button>
         </Card>
 
         <Card className="space-y-3 p-5 sm:col-span-2">
           <div>
-            <h3 className="font-bold text-base">Simulate Incoming Split-Receive Credits</h3>
-            <p className="text-xs text-[var(--color-ink-muted)] mt-1">
+            <h3 className="type-text">Simulate Incoming Split-Receive Credits</h3>
+            <p className="type-support text-[var(--color-ink-muted)] mt-1">
               Trigger a confirmed or unverified credit on the backend sandbox.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button onClick={handleSimulateSalary} loading={busy} className="text-xs flex-1">
+            <Button onClick={handleSimulateSalary} loading={busy} className="type-support flex-1">
               + ₦100,000 Confirmed Credit
             </Button>
-            <Button variant="peach" onClick={handleSimulateUnverified} loading={busy} className="text-xs flex-1">
+            <Button variant="peach" onClick={handleSimulateUnverified} loading={busy} className="type-support flex-1">
               + ₦80,000 Unverified (Scam Shield)
             </Button>
-            <Button variant="secondary" onClick={() => nav('/receive')} className="text-xs">
+            <Button variant="secondary" onClick={() => nav('/receive')} className="type-support">
               View Split-Receive →
             </Button>
           </div>
