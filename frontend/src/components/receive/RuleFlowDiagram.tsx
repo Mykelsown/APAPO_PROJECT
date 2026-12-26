@@ -105,15 +105,10 @@ export function RuleFlowDiagram({ receivingAccount, destinations, accounts, tota
           {targets.map((t, i) => (
             <div
               key={`${t.label}-${i}`}
-              className="type-support flex h-[38px] items-center justify-between gap-2 rounded-[10px] border border-[#2d6158] bg-[#104541] px-3"
+              className="type-support flex h-[38px] items-center justify-between gap-2 rounded-[10px] border border-[#2d6158] border-l-[3px] bg-[#104541] px-3"
+              style={{ borderLeftColor: BRANCH_COLORS[i % BRANCH_COLORS.length] }}
             >
-              <div className="flex items-center gap-2 min-w-0">
-                <span
-                  className="size-2 shrink-0 rounded-full"
-                  style={{ backgroundColor: BRANCH_COLORS[i % BRANCH_COLORS.length] }}
-                />
-                <span className="truncate text-[#e0f3eb] font-semibold">{t.label}</span>
-              </div>
+              <span className="truncate text-[#e0f3eb] font-semibold">{t.label}</span>
               <span className="shrink-0 text-[#bdf1db] font-semibold">{t.pct}</span>
             </div>
           ))}

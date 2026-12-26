@@ -102,8 +102,9 @@ export function HabitsAssistant({ answer }: Props) {
             >
               {msg.text}
             </div>
-            <span className="type-support mt-1 px-1 text-[var(--color-ink-muted)]">
-              {msg.sender === 'user' ? 'You' : 'Apapo Assistant'} · {msg.timestamp}
+            <span className="type-support mt-1 flex items-center gap-2 px-1 text-[var(--color-ink-muted)]">
+              <span>{msg.sender === 'user' ? 'You' : 'Apapo Assistant'}</span>
+              <span>{msg.timestamp}</span>
             </span>
           </div>
         ))}

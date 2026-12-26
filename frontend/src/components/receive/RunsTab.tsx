@@ -52,7 +52,10 @@ export function RunsTab({ runs, accounts, scanning, onScan, onRetry }: Props) {
                       : 'border-[var(--color-border-card)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:bg-[var(--color-mint-soft)]',
                   )}
                 >
-                  {r.id} · +{formatKobo(r.amount_kobo)}
+                  <span className="flex flex-col items-start">
+                    <span>{r.id}</span>
+                    <span>+{formatKobo(r.amount_kobo)}</span>
+                  </span>
                 </button>
               ))}
             </div>
@@ -146,7 +149,7 @@ export function RunsTab({ runs, accounts, scanning, onScan, onRetry }: Props) {
                             Retained in {receivingAcct?.bank_name ?? 'Source'}
                           </span>
                           <span className="text-[var(--color-teal)] font-semibold">
-                            {formatKobo(retainedKobo)} · Kept
+                            {formatKobo(retainedKobo)} kept
                           </span>
                         </div>
                       </div>

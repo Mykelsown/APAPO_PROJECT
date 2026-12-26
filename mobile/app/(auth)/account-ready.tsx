@@ -31,9 +31,14 @@ export default function AccountReadyScreen() {
       </View>
 
       <Card subtle style={{ gap: 6 }}>
-        <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }}>
-          Identity verified · PIN set
-        </Text>
+        <View style={{ gap: 2 }}>
+          <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }}>
+            Identity verified
+          </Text>
+          <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }}>
+            PIN set
+          </Text>
+        </View>
         <Text style={{ fontFamily: FONTS.regular, fontSize: 13, lineHeight: 19, color: tokens.inkMuted }}>
           Linking a bank is a separate step. You’ll review what the bank shares before granting access.
         </Text>

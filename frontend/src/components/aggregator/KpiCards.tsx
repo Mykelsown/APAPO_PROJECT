@@ -27,10 +27,7 @@ export function KpiCards({ stats, timeRange = '30d' }: { stats: SpendingStats; t
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4">
       {/* Money in (Dark Pine) */}
       <div className="rounded-[18px] border border-[#25554e] bg-[#042f2e] p-5 text-white space-y-2">
-        <div className="flex items-center justify-between">
-          <span className="type-support text-[#bdf1db]">Money in</span>
-          <span className="size-2 rounded-full bg-[#bdf1db]" />
-        </div>
+        <span className="type-support block text-[#bdf1db]">Money in</span>
         <p className="type-main-figure text-white">
           {formatKobo(totalInflowKobo, hideBalance)}
         </p>
@@ -41,10 +38,7 @@ export function KpiCards({ stats, timeRange = '30d' }: { stats: SpendingStats; t
 
       {/* Money out (Peach Surface) */}
       <div className="rounded-[18px] border border-[var(--color-peach-border)] bg-[var(--color-peach-surface)] p-5 text-[var(--color-peach-ink)] space-y-2">
-        <div className="flex items-center justify-between">
-          <span className="type-support">Money out</span>
-          <span className="size-2 rounded-full bg-[#bd6655]" />
-        </div>
+        <span className="type-support block">Money out</span>
         <p className="type-main-figure text-[var(--color-ink)]">
           {formatKobo(totalOutflowKobo, hideBalance)}
         </p>

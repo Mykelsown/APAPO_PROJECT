@@ -3,7 +3,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native'
 import { useRouter } from 'expo-router'
 import { formatKobo, toApiError, type Account, type ShieldAlert } from '@apapo/shared'
 import { api } from '../../../src/api/client.ts'
-import { getLegColor, RibbonFlow } from '../../../src/components/RibbonFlow.tsx'
+import { RibbonFlow } from '../../../src/components/RibbonFlow.tsx'
 import { AlertBanner, AppButton, Card, Eyebrow, ModalSheet, PageTitle, PineCard } from '../../../src/components/ui.tsx'
 import { useFlow } from '../../../src/context/FlowContext.tsx'
 import { useTheme } from '../../../src/context/ThemeContext.tsx'
@@ -136,32 +136,47 @@ export default function SplitPayReviewScreen() {
         <RibbonFlow legs={ribbonLegs} />
 
         <View style={{ gap: 10 }}>
-          {preview.legs.map((leg, idx) => (
-            <View
-              key={leg.account_id}
-              style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}
-            >
+          {preview.legs.map((leg) => {
+            const initials =
+              leg.bank_name
+                .split(/\s+/)
+                .slice(0, 2)
+                .map((w) => w[0])
+                .join('')
+                .toUpperCase() || '?'
+            return (
               <View
-                style={{
-                  width: 10,
-                  height: 10,
-                  borderRadius: 5,
-                  backgroundColor: getLegColor(idx),
-                }}
-              />
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: '#ffffff' }}>
-                  {leg.bank_name}
-                </Text>
-                <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }, TABULAR_NUMS]}>
-                  Includes {formatKobo(leg.fee_kobo)} transfer fee
+                key={leg.account_id}
+                style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}
+              >
+                <View
+                  style={{
+                    width: 32,
+                    height: 32,
+                    borderRadius: 8,
+                    backgroundColor: '#245e50',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.mint }}>
+                    {initials}
+                  </Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: '#ffffff' }}>
+                    {leg.bank_name}
+                  </Text>
+                  <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }, TABULAR_NUMS]}>
+                    Includes {formatKobo(leg.fee_kobo)} transfer fee
+                  </Text>
+                </View>
+                <Text style={[{ fontFamily: FONTS.semibold, fontSize: 14, color: '#ffffff' }, TABULAR_NUMS]}>
+                  {formatKobo(leg.amount_kobo + leg.fee_kobo)}
                 </Text>
               </View>
-              <Text style={[{ fontFamily: FONTS.semibold, fontSize: 14, color: '#ffffff' }, TABULAR_NUMS]}>
-                {formatKobo(leg.amount_kobo + leg.fee_kobo)}
-              </Text>
-            </View>
-          ))}
+            )
+          })}
         </View>
 
         {unusedBanks.length > 0 ? (

@@ -195,7 +195,7 @@ export function PreviewStep({ accounts, preview, shieldAlert, recipient, onBack,
                       <div>
                         <p className="text-[var(--color-ink)] font-semibold">{l.bank_name}</p>
                         <p className="type-support text-[var(--color-ink-muted)]">
-                          Fee {formatKobo(l.fee_kobo)} · {targetTotal > 0 ? Math.round((l.amount_kobo / targetTotal) * 100) : 0}%
+                          Fee {formatKobo(l.fee_kobo)} ({targetTotal > 0 ? Math.round((l.amount_kobo / targetTotal) * 100) : 0}%)
                         </p>
                       </div>
                       <p className="type-support tabular-nums text-[var(--color-ink)]">

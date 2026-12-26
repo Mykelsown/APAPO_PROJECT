@@ -68,7 +68,7 @@ export function Demo() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <span className="type-support inline-flex rounded-full bg-[var(--color-mint-soft)] px-3 py-1 text-[var(--color-teal)]">
-            Sandbox Toolkit · Go Backend PROVIDER=mock
+            Sandbox Toolkit (Go Backend PROVIDER=mock)
           </span>
           <h1 className="type-page-title mt-1 text-[var(--color-ink)]">Sandbox Demo Triggers</h1>
           <p className="type-support text-[var(--color-ink-muted)]">

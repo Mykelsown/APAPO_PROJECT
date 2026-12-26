@@ -84,10 +84,10 @@ export function RecentActivityCard({ transactions, onOpenShield, onEditCategory 
                     className="min-w-0 text-left hover:underline cursor-pointer"
                   >
                     <p className="type-support truncate text-white font-semibold">{row.counterparty || row.category}</p>
-                    <p className="type-support text-[#b8d7ce]">
-                      {row.bank_name}
-                      {row.created_at ? ` · ${timeAgo(row.created_at)}` : ''}
-                    </p>
+                    <p className="type-support text-[#b8d7ce]">{row.bank_name}</p>
+                    {row.created_at && (
+                      <p className="type-support text-[#b8d7ce]">{timeAgo(row.created_at)}</p>
+                    )}
                   </button>
 
                   <div className="text-right shrink-0">

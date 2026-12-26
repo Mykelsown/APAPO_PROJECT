@@ -73,7 +73,7 @@ export function ResultStep({ status, preview, recipient, onRetry, onNewPayment, 
             <div>
               <h2 className="type-main-figure text-[var(--color-ink)]">Payment sent</h2>
               <p className="type-support mt-1 text-[var(--color-ink-muted)]">
-                Payment successful · {formatKobo(preview.total_amount_kobo)} delivered to {recipient}.
+                Payment successful — {formatKobo(preview.total_amount_kobo)} delivered to {recipient}.
               </p>
             </div>
           </div>
@@ -87,7 +87,7 @@ export function ResultStep({ status, preview, recipient, onRetry, onNewPayment, 
                   className="type-support flex items-center justify-between rounded-[12px] border border-[var(--color-border-card)] p-3"
                 >
                   <span className="text-[var(--color-ink)] font-semibold">
-                    {l.bank_name ?? l.account_id} · <span className="tabular-nums">{formatKobo(l.amount_kobo)}</span>
+                    {l.bank_name ?? l.account_id} — <span className="tabular-nums">{formatKobo(l.amount_kobo)}</span>
                   </span>
                   <span className="rounded-full bg-[var(--color-mint-soft)] px-2.5 py-0.5 text-[var(--color-teal)] font-semibold">
                     Debited
@@ -265,7 +265,7 @@ export function ResultStep({ status, preview, recipient, onRetry, onNewPayment, 
                 className="flex items-center justify-between rounded-[12px] border border-[var(--color-border-card)] p-3"
               >
                 <span className="text-[var(--color-ink)] font-semibold">
-                  {l.bank_name ?? l.account_id} · <span className="tabular-nums">{formatKobo(l.amount_kobo)}</span>
+                  {l.bank_name ?? l.account_id} — <span className="tabular-nums">{formatKobo(l.amount_kobo)}</span>
                 </span>
                 <span
                   className={`rounded-full px-2.5 py-0.5 font-semibold ${

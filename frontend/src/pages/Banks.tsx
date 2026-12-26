@@ -188,9 +188,9 @@ export function Banks() {
   if (linking) {
     const stepIdx = WIZARD_STEPS.findIndex((s) => s.keys.includes(linkStep))
     const scopes = consent?.scopes ?? [
-      { id: 'accounts', label: 'Account details · Names and masked numbers' },
-      { id: 'balances', label: 'Balances · Real-time available balance' },
-      { id: 'transactions', label: 'Transactions · Categorized inflow & outflow history' },
+      { id: 'accounts', label: 'Account details\nNames and masked numbers' },
+      { id: 'balances', label: 'Balances\nReal-time available balance' },
+      { id: 'transactions', label: 'Transactions\nCategorized inflow & outflow history' },
     ]
 
     return (
@@ -315,12 +315,17 @@ export function Banks() {
                 </div>
 
                 <div className="space-y-2">
-                  {scopes.map((s) => (
-                    <div key={s.id} className="type-support rounded-[12px] bg-[var(--color-surface-subtle)] p-3.5">
-                      <p className="text-[var(--color-ink)] capitalize font-semibold">{s.id}</p>
-                      <p className="mt-0.5 text-[var(--color-ink-muted)]">{s.label}</p>
-                    </div>
-                  ))}
+                  {scopes.map((s) => {
+                    const parts = s.label.includes('\n') ? s.label.split('\n') : s.label.split('·')
+                    const title = parts.length > 1 ? parts[0].trim() : s.id
+                    const desc = parts.length > 1 ? parts.slice(1).join(' ').trim() : s.label
+                    return (
+                      <div key={s.id} className="type-support rounded-[12px] bg-[var(--color-surface-subtle)] p-3.5">
+                        <p className="text-[var(--color-ink)] capitalize font-semibold">{title}</p>
+                        <p className="mt-0.5 text-[var(--color-ink-muted)]">{desc}</p>
+                      </div>
+                    )
+                  })}
                 </div>
 
                 <label className="type-support flex items-start gap-2.5 text-[var(--color-ink)] cursor-pointer font-semibold">
@@ -612,9 +617,10 @@ export function Banks() {
         <span className="type-support text-[var(--color-teal)]">
           Your connections
         </span>
-        <span className="type-support text-[var(--color-ink-muted)] font-semibold">
-          {totalShown} linked · {activeCount} active
-        </span>
+        <div className="type-support text-right text-[var(--color-ink-muted)] font-semibold">
+          <p>{totalShown} linked</p>
+          <p>{activeCount} active</p>
+        </div>
       </div>
 
       {/* 2x2 Bank Cards Grid */}

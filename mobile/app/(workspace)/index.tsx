@@ -12,7 +12,7 @@ import {
   type UnavailableBank,
 } from '@apapo/shared'
 import { api } from '../../src/api/client.ts'
-import { getLegColor, RibbonFlow } from '../../src/components/RibbonFlow.tsx'
+import { RibbonFlow } from '../../src/components/RibbonFlow.tsx'
 import { AlertBanner, AppButton, Card, ModalSheet, PageTitle, PineCard } from '../../src/components/ui.tsx'
 import { usePrivacy } from '../../src/context/PrivacyContext.tsx'
 import { useTheme } from '../../src/context/ThemeContext.tsx'
@@ -245,12 +245,13 @@ export default function DashboardScreen() {
               style={{
                 fontFamily: FONTS.semibold,
                 fontSize: 13,
-
-
                 color: tokens.mint,
               }}
             >
-              {bankCards[0].bank_name.toUpperCase()} · CONSENT ACTIVE
+              {bankCards[0].bank_name}
+            </Text>
+            <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }}>
+              Consent active
             </Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
               <Text
@@ -271,9 +272,14 @@ export default function DashboardScreen() {
               </Text>
               <EyeToggle hidden={hideBalance} onToggle={toggleHideBalance} color={tokens.mint} />
             </View>
-            <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }, TABULAR_NUMS]}>
-              Available balance · Account {accounts[0]?.masked_number ?? '••••'}
-            </Text>
+            <View style={{ gap: 2 }}>
+              <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }}>
+                Available balance
+              </Text>
+              <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }, TABULAR_NUMS]}>
+                Account {accounts[0]?.masked_number ?? '••••'}
+              </Text>
+            </View>
             <View style={{ flexDirection: 'row', gap: 10, paddingTop: 6 }}>
               <AppButton
                 variant="peach"
@@ -356,9 +362,15 @@ export default function DashboardScreen() {
           />
 
           <View style={{ gap: 10 }}>
-            {bankCards.map((b, idx) => {
+            {bankCards.map((b) => {
               const pct = totalKobo > 0 ? Math.round((b.balance_kobo / totalKobo) * 100) : 0
-              const dotColor = b.unavailable || b.balance_kobo <= 0 ? '#47877d' : getLegColor(idx)
+              const initials =
+                b.bank_name
+                  .split(/\s+/)
+                  .slice(0, 2)
+                  .map((w) => w[0])
+                  .join('')
+                  .toUpperCase() || '?'
               return (
                 <View
                   key={b.bank_name}
@@ -366,12 +378,18 @@ export default function DashboardScreen() {
                 >
                   <View
                     style={{
-                      width: 10,
-                      height: 10,
-                      borderRadius: 5,
-                      backgroundColor: dotColor,
+                      width: 32,
+                      height: 32,
+                      borderRadius: 8,
+                      backgroundColor: b.unavailable ? '#1a3b39' : '#245e50',
+                      alignItems: 'center',
+                      justifyContent: 'center',
                     }}
-                  />
+                  >
+                    <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: b.unavailable ? tokens.peach : tokens.mint }}>
+                      {initials}
+                    </Text>
+                  </View>
                   <View style={{ flex: 1 }}>
                     <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: '#ffffff' }}>
                       {b.bank_name}
@@ -435,9 +453,13 @@ export default function DashboardScreen() {
                     {row.counterparty || row.category}
                   </Text>
                   <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
-                    {row.bank_name} · {row.category}
-                    {row.created_at ? ` · ${timeAgo(row.created_at)}` : ''}
+                    {row.bank_name}, {row.category}
                   </Text>
+                  {row.created_at ? (
+                    <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
+                      {timeAgo(row.created_at)}
+                    </Text>
+                  ) : null}
                 </View>
                 <Text
                   style={[
@@ -471,9 +493,17 @@ export default function DashboardScreen() {
             <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }}>
               {selectedTx.counterparty || selectedTx.category}
             </Text>
-            <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
-              Bank: {selectedTx.bank_name} · Category: {selectedTx.category} · Verification: {selectedTx.verification}
-            </Text>
+            <View style={{ gap: 4 }}>
+              <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
+                Bank: {selectedTx.bank_name}
+              </Text>
+              <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
+                Category: {selectedTx.category}
+              </Text>
+              <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
+                Verification: {selectedTx.verification}
+              </Text>
+            </View>
           </View>
         ) : null}
       </ModalSheet>

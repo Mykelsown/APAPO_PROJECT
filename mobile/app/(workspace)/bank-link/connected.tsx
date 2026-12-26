@@ -21,9 +21,14 @@ export default function BankConnectedScreen() {
       </View>
 
       <PineCard style={{ gap: 8 }}>
-        <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.mint }}>
-          {(bankLink.selectedBank || 'BANK').toUpperCase()} · CONSENT ACTIVE
-        </Text>
+        <View style={{ gap: 2 }}>
+          <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.mint }}>
+            {bankLink.selectedBank || 'Bank'}
+          </Text>
+          <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }}>
+            Consent active
+          </Text>
+        </View>
         <Text style={[{ fontFamily: FONTS.regular, fontSize: 14, color: '#ffffff' }, TABULAR_NUMS]}>
           Account {bankLink.linkedAccountNumber || '••••'}
         </Text>

@@ -87,7 +87,6 @@ export function AuthShell({
             <Pressable accessibilityRole="button" onPress={() => setLegalModal('privacy')}>
               <Text style={[styles.footerLink, { color: tokens.teal }]}>Privacy notice</Text>
             </Pressable>
-            <Text style={[styles.footerDot, { color: tokens.teal }]}>·</Text>
             <Pressable accessibilityRole="button" onPress={() => setLegalModal('terms')}>
               <Text style={[styles.footerLink, { color: tokens.teal }]}>Terms of use</Text>
             </Pressable>

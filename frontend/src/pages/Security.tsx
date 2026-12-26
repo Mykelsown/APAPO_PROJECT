@@ -432,9 +432,8 @@ export function Security() {
             ) : (
               <div className="space-y-2.5">
                 {auditEntries.slice(0, auditLimit).map((entry, idx) => (
-                  <div key={idx} className="type-support flex gap-3 rounded-[12px] bg-[var(--color-surface)] p-3">
-                    <span className="mt-1.5 size-2 shrink-0 rounded-full bg-[var(--color-teal)]" />
-                    <div className="flex-1 space-y-0.5">
+                  <div key={idx} className="type-support rounded-[12px] bg-[var(--color-surface)] p-3">
+                    <div className="space-y-0.5">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[var(--color-ink)] font-semibold">{getActionLabel(entry.action)}</span>
                         <span className="type-support text-[var(--color-ink-muted)] shrink-0">{timeAgo(entry.timestamp)}</span>
