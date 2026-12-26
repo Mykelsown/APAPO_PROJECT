@@ -21,7 +21,7 @@ export function SplitPayReviewCard({
       className={`flex shrink-0 flex-col gap-[10px] rounded-[15px] border border-[#d9e6de] bg-white p-[16px] md:gap-[14px] md:rounded-[24px] md:border-[#c4ded4] md:px-[25px] md:py-[22px] ${widthClass}`}
     >
       <div className="flex w-full items-center justify-between gap-2">
-        <p className="text-[10px] font-bold leading-[15px] tracking-[1.15px] text-[#2c7567] md:text-[12px] md:tracking-[1.44px] md:text-[#0f766e]">
+        <p className="type-support text-[#2c7567] md:text-[#0f766e]">
           {compactMobile ? (
             <>
               <span className="md:hidden">SPLIT-PAY REVIEW &nbsp;/&nbsp; ILLUSTRATIVE</span>
@@ -34,17 +34,17 @@ export function SplitPayReviewCard({
         <span
           className={`${
             compactMobile ? 'hidden md:inline-flex' : 'inline-flex'
-          } items-center rounded-[20px] bg-[#e5f4ec] px-[8px] py-[5px] text-[10px] font-semibold leading-[13px] text-[#042f2e]`}
+          } type-support items-center rounded-[20px] bg-[#e5f4ec] px-[8px] py-[5px] font-medium text-[#042f2e]`}
         >
           Illustrative data
         </span>
       </div>
 
       <div className="flex flex-col gap-[2px]">
-        <p className={`${compactMobile ? 'hidden md:block' : ''} text-[13px] font-medium leading-[16px] text-[#475569]`}>
+        <p className={`${compactMobile ? 'hidden md:block' : ''} type-support text-[#475569]`}>
           You’re sending
         </p>
-        <p className="font-mono text-[29px] font-medium leading-[35px] tracking-[-0.9px] text-[#042f2e] md:text-[39px] md:leading-[49px] md:tracking-[-1.17px]">
+        <p className="type-page-title text-[#042f2e] md:leading-[49px]">
           ₦150,000.00
         </p>
       </div>
@@ -75,11 +75,11 @@ export function SplitPayReviewCard({
                   style={{ backgroundColor: item.dotColor }}
                   className="hidden size-[8px] shrink-0 rounded-[4px] md:inline-block"
                 />
-                <span className="text-[13px] font-semibold leading-[19px] text-[#042f2e] md:text-[14px] md:leading-[18px]">
+                <span className="type-support text-[#042f2e] md:leading-[18px] font-semibold">
                   {item.bank}
                 </span>
               </div>
-              <span className="font-mono text-[13px] font-medium leading-[19px] text-[#042f2e] md:text-[14px] md:leading-[18px]">
+              <span className="type-support text-[#042f2e] md:leading-[18px] font-medium">
                 {item.amount}
               </span>
             </div>
@@ -101,7 +101,7 @@ export function SplitPayReviewCard({
             compactMobile ? 'hidden md:block' : 'block'
           } size-[17px] shrink-0 text-[#0f766e]`}
         />
-        <p className="text-[12px] font-normal leading-[18px] text-[#4c615a] md:font-medium md:leading-[15px] md:text-[#042f2e]">
+        <p className="type-support font-normal text-[#4c615a] md:font-medium md:leading-[15px] md:text-[#042f2e]">
           If a step fails, Apapo reverses earlier debits.
         </p>
       </div>

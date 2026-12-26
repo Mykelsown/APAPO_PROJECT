@@ -85,14 +85,14 @@ export function SecurityPage() {
       <section className="w-full bg-[#042f2e]">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-[24px] px-[20px] py-[28px] lg:flex-row lg:items-center lg:justify-between lg:px-[80px] lg:py-[57px]">
           <div className="flex w-full flex-col items-start gap-[14px] lg:w-[676px] lg:gap-[16px]">
-            <span className="inline-flex rounded-[18px] bg-[#164642] px-[12px] py-[7px] text-[11px] font-bold leading-[15px] tracking-[0.99px] text-[#c7f9dc]">
+            <span className="type-support inline-flex rounded-[18px] bg-[#164642] px-[12px] py-[7px] text-[#c7f9dc]">
               SECURITY
             </span>
-            <h1 className="text-[44px] font-bold leading-[48px] tracking-[-2.2px] lg:text-[66px] lg:leading-[76px] lg:tracking-[-3.3px]">
+            <h1 className="type-hero-title lg:leading-[76px]">
               <span className="block text-white">You decide what’s</span>
               <span className="block text-[#c7f9dc]">connected.</span>
             </h1>
-            <p className="max-w-[510px] text-[15px] font-normal leading-[23px] text-[#d8eae5] lg:text-[19px] lg:leading-[29px]">
+            <p className="type-section-title max-w-[510px] font-normal text-[#d8eae5] lg:leading-[29px]">
               Control which accounts Apapo can access, what it can do, and how much can move each
               day.
             </p>
@@ -101,10 +101,10 @@ export function SecurityPage() {
           {/* Security Center preview */}
           <div className="flex w-full shrink-0 flex-col gap-[16px] rounded-[20px] border border-[#2f5b55] bg-[#0b3b38] px-[20px] py-[20px] md:rounded-[25px] md:px-[28px] md:py-[25px] lg:w-[516px]">
             <div className="flex w-full items-center justify-between gap-2">
-              <h2 className="text-[20px] font-bold leading-[26px] tracking-[-0.5px] text-white md:text-[23px] md:leading-[29px] md:tracking-[-0.69px]">
+              <h2 className="type-section-title text-white md:leading-[29px]">
                 Security Center
               </h2>
-              <span className="inline-flex rounded-[18px] bg-[#c7f9dc] px-[12px] py-[7px] text-[11px] font-bold leading-[15px] tracking-[0.99px] text-[#042f2e]">
+              <span className="type-support inline-flex rounded-[18px] bg-[#c7f9dc] px-[12px] py-[7px] text-[#042f2e]">
                 PRODUCT PREVIEW
               </span>
             </div>
@@ -115,10 +115,10 @@ export function SecurityPage() {
                 className="flex w-full flex-col gap-[5px] rounded-[10px] border border-[#365f5a] bg-[#123f3b] px-[14px] py-[11px]"
               >
                 <div className="flex w-full items-start justify-between gap-2 font-semibold">
-                  <span className="text-[14px] leading-[18px] text-white">{row.title}</span>
-                  <span className="text-[12px] leading-[16px] text-[#c7f9dc]">{row.badge}</span>
+                  <span className="type-support text-white">{row.title}</span>
+                  <span className="type-support text-[#c7f9dc]">{row.badge}</span>
                 </div>
-                <p className="text-[13px] font-normal leading-[17px] text-[#d8eae5]">
+                <p className="type-support font-normal text-[#d8eae5]">
                   {row.description}
                 </p>
               </div>
@@ -132,14 +132,14 @@ export function SecurityPage() {
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-[22px] px-[20px] py-[36px] md:gap-[27px] md:px-[80px] md:py-[70px]">
           <div className="flex flex-col justify-between gap-[14px] lg:flex-row lg:items-end">
             <div className="flex flex-col gap-[8px]">
-              <p className="text-[11px] font-bold leading-[16px] tracking-[1.2px] text-[#0f766e] md:text-[12px]">
+              <p className="type-support text-[#0f766e]">
                 SECURITY CONTROLS
               </p>
-              <h2 className="text-[32px] font-bold leading-[36px] tracking-[-1.3px] text-[#042f2e] md:text-[45px] md:leading-[54px] md:tracking-[-2.25px]">
+              <h2 className="type-hero-title text-[#042f2e] md:leading-[54px]">
                 What you can control.
               </h2>
             </div>
-            <p className="max-w-[392px] text-[15px] font-normal leading-[23px] text-[#475569] md:text-[17px] md:leading-[25px]">
+            <p className="type-text max-w-[392px] font-normal text-[#475569] md:leading-[25px]">
               Security settings are built around clear consent, confirmation, and a record of what
               changed.
             </p>
@@ -151,13 +151,13 @@ export function SecurityPage() {
                 key={item.eyebrow}
                 className="flex flex-col gap-[11px] rounded-[18px] border border-[#d6e4e0] bg-[#f5faf8] px-[24px] py-[23px] md:min-h-[188px]"
               >
-                <p className="font-mono text-[12px] font-bold leading-[16px] tracking-[1.2px] text-[#0f766e]">
+                <p className="type-support text-[#0f766e]">
                   {item.eyebrow}
                 </p>
-                <h3 className="text-[22px] font-bold leading-[28px] tracking-[-0.6px] text-[#042f2e] md:text-[25px] md:leading-[32px] md:tracking-[-0.75px]">
+                <h3 className="type-main-figure text-[#042f2e] md:leading-[32px]">
                   {item.title}
                 </h3>
-                <p className="text-[15px] font-normal leading-[22px] text-[#475569] md:text-[16px] md:leading-[24px]">
+                <p className="type-text font-normal text-[#475569] md:leading-[24px]">
                   {item.description}
                 </p>
               </article>
@@ -171,14 +171,14 @@ export function SecurityPage() {
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-[22px] px-[20px] py-[36px] md:gap-[27px] md:px-[80px] md:py-[58px]">
           <div className="flex flex-col justify-between gap-[14px] lg:flex-row lg:items-end">
             <div className="flex flex-col gap-[8px]">
-              <p className="text-[11px] font-bold leading-[16px] tracking-[1.2px] text-[#0f766e] md:text-[12px]">
+              <p className="type-support text-[#0f766e]">
                 WHEN SOMETHING NEEDS ATTENTION
               </p>
-              <h2 className="text-[32px] font-bold leading-[36px] tracking-[-1.3px] text-[#042f2e] md:text-[45px] md:leading-[54px] md:tracking-[-2.25px]">
+              <h2 className="type-hero-title text-[#042f2e] md:leading-[54px]">
                 What happens next.
               </h2>
             </div>
-            <p className="max-w-[392px] text-[15px] font-normal leading-[23px] text-[#475569] md:text-[17px] md:leading-[25px]">
+            <p className="type-text max-w-[392px] font-normal text-[#475569] md:leading-[25px]">
               Know what Apapo does when a bank transfer or incoming credit needs a closer look.
             </p>
           </div>
@@ -189,13 +189,13 @@ export function SecurityPage() {
                 key={item.eyebrow}
                 className="flex flex-col gap-[11px] rounded-[18px] border border-[#d6e4e0] bg-white px-[24px] py-[23px] md:min-h-[204px]"
               >
-                <p className="font-mono text-[12px] font-bold leading-[16px] tracking-[1.2px] text-[#0f766e]">
+                <p className="type-support text-[#0f766e]">
                   {item.eyebrow}
                 </p>
-                <h3 className="text-[22px] font-bold leading-[28px] tracking-[-0.6px] text-[#042f2e] md:text-[25px] md:leading-[32px] md:tracking-[-0.75px]">
+                <h3 className="type-main-figure text-[#042f2e] md:leading-[32px]">
                   {item.title}
                 </h3>
-                <p className="text-[15px] font-normal leading-[22px] text-[#475569] md:text-[16px] md:leading-[24px]">
+                <p className="type-text font-normal text-[#475569] md:leading-[24px]">
                   {item.description}
                 </p>
               </article>

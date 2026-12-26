@@ -40,15 +40,15 @@ export function Navbar() {
         </Link>
 
         {/* Desktop navigation */}
-        <nav aria-label="Primary" className="hidden items-center gap-[36px] text-[15px] leading-[19px] md:flex">
+        <nav aria-label="Primary" className="type-text hidden items-center gap-[36px] md:flex">
           {NAV_LINKS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
                 isActive
-                  ? 'font-semibold text-[#c7f9dc] underline decoration-solid underline-offset-4'
-                  : 'font-medium text-[#e4f2ee] transition-colors hover:text-white'
+                  ? 'text-[#c7f9dc] underline decoration-solid underline-offset-4 font-semibold'
+                  : 'text-[#e4f2ee] transition-colors hover:text-white font-medium'
               }
             >
               {item.label}
@@ -60,13 +60,13 @@ export function Navbar() {
         <div className="hidden items-center gap-[24px] md:flex">
           <a
             href="/signin"
-            className="text-[15px] font-semibold leading-[19px] text-white transition-colors hover:text-[#c7f9dc]"
+            className="type-text text-white transition-colors hover:text-[#c7f9dc] font-semibold"
           >
             Log in
           </a>
           <a
             href="/onboarding"
-            className="inline-flex items-center gap-[12px] rounded-[28px] bg-[#c7f9dc] px-[21px] py-[14px] text-[15px] font-semibold leading-[19px] text-[#042f2e] transition-colors hover:bg-[#bdf1db]"
+            className="type-text inline-flex items-center gap-[12px] rounded-[28px] bg-[#c7f9dc] px-[21px] py-[14px] text-[#042f2e] transition-colors hover:bg-[#bdf1db] font-semibold"
           >
             <span>Get started</span>
             <ArrowRightIcon className="size-[17px] text-[#042f2e]" />
@@ -77,7 +77,7 @@ export function Navbar() {
         <div className="flex items-center gap-[15px] md:hidden">
           <a
             href="/signin"
-            className="text-[13px] font-semibold leading-[21px] text-white"
+            className="type-support text-white font-semibold"
           >
             Log in
           </a>
@@ -108,10 +108,10 @@ export function Navbar() {
                 to={item.to}
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
-                  `rounded-[10px] px-[12px] py-[10px] text-[15px] leading-[20px] ${
+                  `type-text rounded-[10px] px-[12px] py-[10px] ${
                     isActive
-                      ? 'bg-[#104541] font-semibold text-[#c7f9dc]'
-                      : 'font-medium text-[#e4f2ee]'
+                      ? 'bg-[#104541] text-[#c7f9dc] font-semibold'
+                      : 'text-[#e4f2ee] font-medium'
                   }`
                 }
               >
@@ -122,13 +122,13 @@ export function Navbar() {
           <div className="mt-[14px] flex flex-col gap-[10px] border-t border-[#266058] pt-[14px]">
             <a
               href="/signin"
-              className="inline-flex items-center justify-center rounded-[24px] border border-[#45776c] px-[15px] py-[11px] text-[13px] font-semibold leading-[20px] text-white"
+              className="type-support inline-flex items-center justify-center rounded-[24px] border border-[#45776c] px-[15px] py-[11px] text-white font-semibold"
             >
               Log in
             </a>
             <a
               href="/onboarding"
-              className="inline-flex items-center justify-center gap-[8px] rounded-[24px] bg-[#bdf1db] px-[15px] py-[11px] text-[13px] font-semibold leading-[20px] text-[#042f2e]"
+              className="type-support inline-flex items-center justify-center gap-[8px] rounded-[24px] bg-[#bdf1db] px-[15px] py-[11px] text-[#042f2e] font-semibold"
             >
               <span>Get started</span>
               <span aria-hidden="true">→</span>

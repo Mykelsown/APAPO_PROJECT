@@ -148,19 +148,19 @@ export function LandingPage() {
                   aria-hidden="true"
                   className="hidden size-[7px] rounded-[4px] bg-[#c7f9dc] lg:inline-block"
                 />
-                <span className="text-[10px] font-bold leading-[15px] tracking-[1.15px] text-[#bdf1db] lg:text-[11px] lg:font-semibold lg:leading-[14px] lg:tracking-[0.99px] lg:text-[#c7f9dc]">
+                <span className="type-support text-[#bdf1db] lg:font-semibold lg:leading-[14px] lg:text-[#c7f9dc]">
                   OPEN BANKING FOR NIGERIA
                 </span>
               </div>
 
-              <h1 className="text-[47px] font-bold leading-[50px] tracking-[-2.4px] lg:text-[77px] lg:leading-[88px] lg:tracking-[-4.62px]">
+              <h1 className="type-hero-title lg:leading-[88px]">
                 <span className="block text-white">All your banks.</span>
-                <span className="block leading-[48px] text-[#bdf1db] lg:leading-[88px] lg:text-[#c7f9dc]">
+                <span className="block text-[#bdf1db] lg:leading-[88px] lg:text-[#c7f9dc]">
                   One payment.
                 </span>
               </h1>
 
-              <p className="max-w-[480px] text-[15px] font-normal leading-[23px] text-[#c5e6d9] lg:text-[20px] lg:leading-[30px] lg:text-[#daeae7]">
+              <p className="type-section-title max-w-[480px] font-normal text-[#c5e6d9] lg:leading-[30px] lg:text-[#daeae7]">
                 See your linked balances, pay from multiple banks with Split-Pay, and route incoming
                 deposits with Split-Receive.
               </p>
@@ -169,7 +169,7 @@ export function LandingPage() {
             <div className="flex flex-wrap items-start gap-[8px] lg:gap-[12px]">
               <a
                 href="/onboarding"
-                className="inline-flex items-center justify-center gap-[8px] rounded-[24px] bg-[#bdf1db] px-[15px] py-[11px] text-[13px] font-semibold leading-[20px] text-[#042f2e] transition-colors hover:bg-[#c7f9dc] lg:gap-[12px] lg:rounded-[28px] lg:bg-[#c7f9dc] lg:px-[21px] lg:py-[14px] lg:text-[15px] lg:leading-[19px] lg:hover:bg-[#bdf1db]"
+                className="type-text inline-flex items-center justify-center gap-[8px] rounded-[24px] bg-[#bdf1db] px-[15px] py-[11px] text-[#042f2e] transition-colors hover:bg-[#c7f9dc] lg:gap-[12px] lg:rounded-[28px] lg:bg-[#c7f9dc] lg:px-[21px] lg:py-[14px] lg:leading-[19px] lg:hover:bg-[#bdf1db] font-semibold"
               >
                 <span>Get started</span>
                 <ArrowRightIcon className="hidden size-[17px] text-[#042f2e] lg:block" />
@@ -179,14 +179,14 @@ export function LandingPage() {
               </a>
               <Link
                 to="/features#split-pay"
-                className="inline-flex items-center justify-center gap-[12px] rounded-[24px] border border-[#45776c] bg-[#042f2e] px-[15px] py-[11px] text-[13px] font-semibold leading-[20px] text-white transition-colors hover:border-[#c7f9dc] lg:rounded-[28px] lg:border-[#54817b] lg:bg-transparent lg:px-[21px] lg:py-[14px] lg:text-[15px] lg:leading-[19px]"
+                className="type-text inline-flex items-center justify-center gap-[12px] rounded-[24px] border border-[#45776c] bg-[#042f2e] px-[15px] py-[11px] text-white transition-colors hover:border-[#c7f9dc] lg:rounded-[28px] lg:border-[#54817b] lg:bg-transparent lg:px-[21px] lg:py-[14px] lg:leading-[19px] font-semibold"
               >
                 <span>Explore Split-Pay</span>
                 <ArrowRightIcon className="hidden size-[17px] text-white lg:block" />
               </Link>
             </div>
 
-            <p className="text-[12px] font-normal leading-[18px] text-[#c5e6d9] lg:text-[14px] lg:font-medium lg:text-[#b9d9d3]">
+            <p className="type-support font-normal text-[#c5e6d9] lg:font-medium lg:text-[#b9d9d3]">
               For Nigerian businesses and individuals.
             </p>
           </div>
@@ -194,35 +194,35 @@ export function LandingPage() {
           {/* Mobile compact product preview */}
           <div className="relative flex w-full flex-col gap-[12px] overflow-hidden rounded-[16px] border border-[#266058] bg-[#104540] p-[15px] lg:hidden">
             <StaticFourBankRibbons />
-            <p className="relative text-[10px] font-bold leading-[15px] tracking-[1.15px] text-[#bdf1db]">
+            <p className="type-support relative text-[#bdf1db]">
               01 &nbsp;/&nbsp; APAPO DASHBOARD
             </p>
             <div className="relative flex w-full flex-col gap-[4px] rounded-[11px] bg-[#042f2e] p-[14px]">
-              <p className="text-[13px] font-semibold leading-[18px] text-[#c5e6d9]">
+              <p className="type-support text-[#c5e6d9] font-semibold">
                 Total combined balance
               </p>
-              <p className="font-mono text-[25px] font-medium leading-[33px] tracking-[-1px] text-white">
+              <p className="type-main-figure text-white">
                 ₦200,000.00
               </p>
-              <p className="text-[12px] font-normal leading-[17px] text-[#bdf1db]">
+              <p className="type-support font-normal text-[#bdf1db]">
                 Across 4 linked banks
               </p>
             </div>
             <div className="relative flex items-start gap-[8px]">
               <Link
                 to="/features#split-pay"
-                className="inline-flex items-center justify-center rounded-[24px] bg-[#d7f1e6] px-[15px] py-[11px] text-[13px] font-semibold leading-[20px] text-[#042f2e]"
+                className="type-support inline-flex items-center justify-center rounded-[24px] bg-[#d7f1e6] px-[15px] py-[11px] text-[#042f2e] font-semibold"
               >
                 Split-Pay
               </Link>
               <Link
                 to="/features#split-receive"
-                className="inline-flex items-center justify-center rounded-[24px] bg-[#e9f6ef] px-[15px] py-[11px] text-[13px] font-semibold leading-[20px] text-[#042f2e]"
+                className="type-support inline-flex items-center justify-center rounded-[24px] bg-[#e9f6ef] px-[15px] py-[11px] text-[#042f2e] font-semibold"
               >
                 Split-Receive
               </Link>
             </div>
-            <p className="relative text-[11px] font-normal leading-[17px] text-white">
+            <p className="type-support relative font-normal text-white">
               Illustrative data
             </p>
           </div>
@@ -255,7 +255,7 @@ export function LandingPage() {
 
             <div className="absolute left-[24px] top-[23px] flex items-center gap-[8px]">
               <span aria-hidden="true" className="size-[6px] rounded-[3px] bg-[#c7f9dc]" />
-              <p className="text-[10px] font-semibold leading-[13px] tracking-[1px] text-[#c7f9dc]">
+              <p className="type-support text-[#c7f9dc] font-semibold">
                 01 &nbsp;/&nbsp; APAPO DASHBOARD
               </p>
             </div>
@@ -264,7 +264,7 @@ export function LandingPage() {
             <div className="absolute left-[238px] top-[39px] w-[310px] rounded-[35px] border border-[#9bb8b3] bg-[#e6f2ef] p-[6px]">
               <div className="flex w-full flex-col gap-[14px] rounded-[29px] bg-[#f8fafc] px-[15px] py-[14px]">
                 <div className="flex w-full items-center justify-between">
-                  <span className="text-[10px] font-bold leading-[13px] text-[#042f2e]">9:41</span>
+                  <span className="type-support text-[#042f2e]">9:41</span>
                   <span aria-hidden="true" className="h-[12px] w-[55px] rounded-[9px] bg-[#042f2e]" />
                   <SignalIcon className="size-[16px] text-[#042f2e]" />
                 </div>
@@ -276,15 +276,15 @@ export function LandingPage() {
 
                 <div className="flex w-full flex-col gap-[7px] rounded-[13px] bg-[#042f2e] px-[13px] py-[14px]">
                   <div className="flex w-full items-center justify-between">
-                    <span className="text-[11px] font-medium leading-[14px] text-[#d2e8e2]">
+                    <span className="type-support text-[#d2e8e2] font-medium">
                       Total combined balance
                     </span>
                     <EyeIcon className="size-[15px] text-[#c7f9dc]" />
                   </div>
-                  <p className="font-mono text-[30px] font-medium leading-[38px] tracking-[-0.9px] text-white">
+                  <p className="type-main-figure text-white">
                     ₦200,000.00
                   </p>
-                  <p className="text-[10px] font-medium leading-[13px] text-[#c7f9dc]">
+                  <p className="type-support text-[#c7f9dc] font-medium">
                     Across 4 linked banks
                   </p>
                 </div>
@@ -292,13 +292,13 @@ export function LandingPage() {
                 <div className="flex w-full gap-[7px]">
                   <div className="flex flex-1 items-center gap-[5px] rounded-[8px] bg-[#eaf8f1] px-[7px] py-[8px]">
                     <ArrowUpRightShortIcon className="size-[13px] text-[#0f766e]" />
-                    <span className="text-[10px] font-semibold leading-[13px] text-[#042f2e]">
+                    <span className="type-support text-[#042f2e] font-semibold">
                       Split-Pay
                     </span>
                   </div>
                   <div className="flex flex-1 items-center gap-[5px] rounded-[8px] bg-[#eaf8f1] px-[7px] py-[8px]">
                     <ArrowDownLeftShortIcon className="size-[13px] text-[#0f766e]" />
-                    <span className="text-[10px] font-semibold leading-[13px] text-[#042f2e]">
+                    <span className="type-support text-[#042f2e] font-semibold">
                       Split-Receive
                     </span>
                   </div>
@@ -306,36 +306,36 @@ export function LandingPage() {
 
                 <div className="flex w-full flex-col gap-[7px]">
                   <div className="flex w-full items-center justify-between">
-                    <span className="text-[13px] font-bold leading-[16px] text-[#020617]">
+                    <span className="type-support text-[#020617]">
                       Recent activity
                     </span>
-                    <span className="text-[10px] font-semibold leading-[13px] text-[#0f766e]">
+                    <span className="type-support text-[#0f766e] font-semibold">
                       View all
                     </span>
                   </div>
                   <div className="flex w-full items-center justify-between rounded-[7px] border border-[#dae5e4] bg-white p-[7px]">
                     <div className="flex flex-col gap-px">
-                      <span className="text-[10px] font-semibold leading-[13px] text-[#020617]">
+                      <span className="type-support text-[#020617] font-semibold">
                         Incoming transfer
                       </span>
-                      <span className="text-[9px] font-medium leading-[11px] text-[#475569]">
+                      <span className="type-support text-[#475569] font-medium">
                         Apex Bank · Verified
                       </span>
                     </div>
-                    <span className="font-mono text-[10px] font-medium leading-[13px] text-[#0f766e]">
+                    <span className="type-support text-[#0f766e] font-medium">
                       +₦85,000
                     </span>
                   </div>
                   <div className="flex w-full items-center justify-between rounded-[7px] border border-[#dae5e4] bg-white p-[7px]">
                     <div className="flex flex-col gap-px">
-                      <span className="text-[10px] font-semibold leading-[13px] text-[#020617]">
+                      <span className="type-support text-[#020617] font-semibold">
                         Supplier payment
                       </span>
-                      <span className="text-[9px] font-medium leading-[11px] text-[#475569]">
+                      <span className="type-support text-[#475569] font-medium">
                         Delta Trust Bank · Completed
                       </span>
                     </div>
-                    <span className="font-mono text-[10px] font-medium leading-[13px] text-[#020617]">
+                    <span className="type-support text-[#020617] font-medium">
                       −₦24,500
                     </span>
                   </div>
@@ -350,10 +350,10 @@ export function LandingPage() {
             {/* Split-Pay preview overlay */}
             <div className="absolute left-[26px] top-[248px] flex w-[231px] flex-col gap-[7px] rounded-[15px] border border-[#d1e3de] bg-white p-[12px]">
               <div className="flex w-full items-center justify-between">
-                <span className="text-[13px] font-bold leading-[16px] text-[#042f2e]">
+                <span className="type-support text-[#042f2e]">
                   Split-Pay preview
                 </span>
-                <span className="font-mono text-[11px] font-medium leading-[14px] text-[#0f766e]">
+                <span className="type-support text-[#0f766e] font-medium">
                   ₦150,000
                 </span>
               </div>
@@ -367,10 +367,10 @@ export function LandingPage() {
                     style={{ backgroundColor: bank.color }}
                     className="h-[18px] w-[4px] shrink-0 rounded-[2px]"
                   />
-                  <span className="flex-1 text-[10px] font-semibold leading-[13px] text-[#020617]">
+                  <span className="type-support flex-1 text-[#020617] font-semibold">
                     {bank.name}
                   </span>
-                  <span className="font-mono text-[10px] font-medium leading-[13px] text-[#020617]">
+                  <span className="type-support text-[#020617] font-medium">
                     {bank.amount}
                   </span>
                 </div>
@@ -380,7 +380,7 @@ export function LandingPage() {
             {/* Illustrative data badge */}
             <div className="absolute left-[490px] top-[479px] inline-flex items-center gap-[6px] rounded-[20px] bg-[#c7f9dc] px-[10px] py-[6px]">
               <CheckIcon className="size-[13px] text-[#0f766e]" />
-              <span className="text-[11px] font-semibold leading-[14px] text-[#042f2e]">
+              <span className="type-support text-[#042f2e] font-semibold">
                 Illustrative data
               </span>
             </div>
@@ -393,10 +393,10 @@ export function LandingPage() {
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-[9px] px-[20px] py-[17px] md:flex-row md:flex-wrap md:items-center md:justify-between md:px-[80px] md:py-[22px]">
           {HIGHLIGHTS.map((item) => (
             <div key={item.num} className="flex items-center gap-[10px]">
-              <span className="font-mono text-[11px] font-medium leading-[17px] text-[#285e55] md:text-[12px] md:leading-[15px] md:text-[#0f766e]">
+              <span className="type-support text-[#285e55] md:leading-[15px] md:text-[#0f766e] font-medium">
                 {item.num}
               </span>
-              <span className="text-[13px] font-semibold leading-[19px] text-[#042f2e] md:text-[15px]">
+              <span className="type-text text-[#042f2e] font-semibold">
                 {item.label}
               </span>
             </div>
@@ -409,15 +409,15 @@ export function LandingPage() {
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-[14px] px-[20px] pb-[28px] pt-[31px] md:gap-[34px] md:px-[80px] md:py-[92px]">
           <div className="flex flex-col justify-between gap-[14px] lg:flex-row lg:items-end">
             <div className="flex flex-col gap-[11px]">
-              <p className="text-[10px] font-bold leading-[15px] tracking-[1.15px] text-[#2c7567] md:text-[12px] md:tracking-[1.44px] md:text-[#0f766e]">
+              <p className="type-support text-[#2c7567] md:text-[#0f766e]">
                 01 &nbsp;/&nbsp; FEATURES
               </p>
-              <h2 className="text-[30px] font-bold leading-[34px] tracking-[-1.1px] text-[#042f2e] md:text-[55px] md:leading-[58px] md:tracking-[-2.75px]">
+              <h2 className="type-hero-title text-[#042f2e] md:leading-[58px]">
                 <span className="block">See what you have.</span>
                 <span className="block">Move it where it’s needed.</span>
               </h2>
             </div>
-            <p className="max-w-[365px] text-[14px] font-normal leading-[21px] text-[#4c615a] md:text-[17px] md:leading-[26px] md:text-[#475569]">
+            <p className="type-text max-w-[365px] font-normal text-[#4c615a] md:leading-[26px] md:text-[#475569]">
               Apapo does more than show your balances. It helps you pay from multiple accounts and
               decide where incoming money goes.
             </p>
@@ -430,23 +430,23 @@ export function LandingPage() {
                 <div className="hidden size-[42px] items-center justify-center rounded-[12px] bg-[#d9efe5] md:inline-flex">
                   <BankIcon className="size-[22px] text-[#0f766e]" />
                 </div>
-                <h3 className="text-[16px] font-bold leading-[22px] text-[#042f2e] md:text-[26px] md:leading-[33px] md:tracking-[-0.78px]">
+                <h3 className="type-main-figure text-[#042f2e] md:leading-[33px]">
                   One view of your banks
                 </h3>
-                <p className="text-[13px] font-normal leading-[20px] text-[#4c615a] md:text-[15px] md:leading-[22px] md:text-[#475569]">
+                <p className="type-text font-normal text-[#4c615a] md:leading-[22px] md:text-[#475569]">
                   See your combined balance, individual accounts, and a single transaction feed.
                 </p>
               </div>
               <div className="mt-2 hidden w-full items-center justify-between rounded-[11px] border border-[#d6e4e0] bg-white px-[14px] py-[10px] md:flex">
                 <div className="flex flex-col gap-[2px]">
-                  <span className="text-[9px] font-bold leading-[11px] tracking-[0.63px] text-[#0f766e]">
-                    TOTAL COMBINED BALANCE
+                  <span className="type-support text-[#0f766e]">
+                    Total combined balance
                   </span>
-                  <span className="font-mono text-[21px] font-medium leading-[26px] text-[#042f2e]">
+                  <span className="type-section-title text-[#042f2e]">
                     ₦200,000.00
                   </span>
                 </div>
-                <span className="rounded-[18px] bg-[#eaf8f1] px-[8px] py-[5px] text-[10px] font-semibold leading-[13px] text-[#042f2e]">
+                <span className="type-support rounded-[18px] bg-[#eaf8f1] px-[8px] py-[5px] text-[#042f2e] font-semibold">
                   4 linked banks
                 </span>
               </div>
@@ -457,24 +457,24 @@ export function LandingPage() {
                 <div className="hidden size-[42px] items-center justify-center rounded-[12px] bg-[#18504a] md:inline-flex">
                   <SendDiagonalIcon className="size-[22px] text-[#c7f9dc]" />
                 </div>
-                <h3 className="text-[16px] font-bold leading-[22px] text-[#042f2e] md:text-[26px] md:leading-[33px] md:tracking-[-0.78px] md:text-white">
+                <h3 className="type-main-figure text-[#042f2e] md:leading-[33px] md:text-white">
                   Split-Pay
                 </h3>
-                <p className="text-[13px] font-normal leading-[20px] text-[#4c615a] md:text-[15px] md:leading-[22px] md:text-[#d6e9e4]">
+                <p className="type-text font-normal text-[#4c615a] md:leading-[22px] md:text-[#d6e9e4]">
                   Make one payment from several linked banks. Review each bank’s share and fees
                   before you confirm.
                 </p>
               </div>
               <div className="mt-2 hidden w-full items-center justify-between rounded-[11px] border border-[#34635d] bg-[#10413b] px-[14px] py-[10px] md:flex">
                 <div className="flex flex-col gap-[2px]">
-                  <span className="text-[9px] font-bold leading-[11px] tracking-[0.63px] text-[#c7f9dc]">
+                  <span className="type-support text-[#c7f9dc]">
                     SPLIT-PAY TOTAL
                   </span>
-                  <span className="font-mono text-[21px] font-medium leading-[26px] text-white">
+                  <span className="type-section-title text-white">
                     ₦150,000.00
                   </span>
                 </div>
-                <span className="rounded-[18px] bg-[#c7f9dc] px-[8px] py-[5px] text-[10px] font-semibold leading-[13px] text-[#042f2e]">
+                <span className="type-support rounded-[18px] bg-[#c7f9dc] px-[8px] py-[5px] text-[#042f2e] font-semibold">
                   4 source accounts
                 </span>
               </div>
@@ -491,10 +491,10 @@ export function LandingPage() {
                 <div className="hidden size-[42px] items-center justify-center rounded-[12px] bg-[#d9efe5] md:inline-flex">
                   <Icon className="size-[22px] text-[#0f766e]" />
                 </div>
-                <h3 className="text-[16px] font-bold leading-[22px] text-[#042f2e] md:text-[26px] md:leading-[33px] md:tracking-[-0.78px]">
+                <h3 className="type-main-figure text-[#042f2e] md:leading-[33px]">
                   {title}
                 </h3>
-                <p className="text-[13px] font-normal leading-[20px] text-[#4c615a] md:text-[15px] md:leading-[22px] md:text-[#475569]">
+                <p className="type-text font-normal text-[#4c615a] md:leading-[22px] md:text-[#475569]">
                   {description}
                 </p>
               </article>
@@ -511,14 +511,14 @@ export function LandingPage() {
           </div>
 
           <div className="order-1 flex w-full flex-col gap-[15px] lg:order-2 lg:w-[560px] lg:gap-[18px]">
-            <p className="text-[10px] font-bold leading-[15px] tracking-[1.15px] text-[#2c7567] md:text-[12px] md:tracking-[1.44px] md:text-[#0f766e]">
+            <p className="type-support text-[#2c7567] md:text-[#0f766e]">
               02 &nbsp;/&nbsp; HOW SPLIT-PAY WORKS
             </p>
-            <h2 className="text-[30px] font-bold leading-[34px] tracking-[-1.1px] text-[#042f2e] md:text-[51px] md:leading-[54px] md:tracking-[-2.55px]">
+            <h2 className="type-hero-title text-[#042f2e] md:leading-[54px]">
               <span className="block">One payment.</span>
               <span className="block">No manual transfers.</span>
             </h2>
-            <p className="max-w-[500px] text-[14px] font-normal leading-[21px] text-[#4c615a] md:text-[17px] md:leading-[25px] md:text-[#475569]">
+            <p className="type-text max-w-[500px] font-normal text-[#4c615a] md:leading-[25px] md:text-[#475569]">
               Pay from multiple linked accounts without moving money between them yourself.
             </p>
 
@@ -526,14 +526,14 @@ export function LandingPage() {
             <div className="hidden flex-col gap-[11px] lg:flex">
               {SPLIT_PAY_STEPS.map((step) => (
                 <div key={step.num} className="flex items-start gap-[12px]">
-                  <span className="shrink-0 rounded-[16px] bg-[#042f2e] px-[9px] py-[7px] font-mono text-[12px] font-medium leading-[15px] text-white">
+                  <span className="type-support shrink-0 rounded-[16px] bg-[#042f2e] px-[9px] py-[7px] text-white font-medium">
                     {step.num}
                   </span>
                   <div className="flex flex-col gap-[4px]">
-                    <p className="text-[15px] font-bold leading-[19px] text-[#042f2e]">
+                    <p className="type-text text-[#042f2e]">
                       {step.title}
                     </p>
-                    <p className="text-[14px] font-normal leading-[20px] text-[#475569]">
+                    <p className="type-support font-normal text-[#475569]">
                       {step.description}
                     </p>
                   </div>
@@ -546,14 +546,14 @@ export function LandingPage() {
           <div className="order-3 flex flex-col gap-[15px] lg:hidden">
             {SPLIT_PAY_STEPS.map((step) => (
               <div key={step.num} className="flex items-start gap-[12px]">
-                <span className="shrink-0 rounded-[14px] bg-[#042f2e] p-[7px] font-mono text-[11px] font-medium leading-[16px] text-[#bdf1db]">
+                <span className="type-support shrink-0 rounded-[14px] bg-[#042f2e] p-[7px] text-[#bdf1db] font-medium">
                   {step.num}
                 </span>
                 <div className="flex flex-1 flex-col gap-[3px]">
-                  <p className="text-[14px] font-semibold leading-[20px] text-[#042f2e]">
+                  <p className="type-support text-[#042f2e] font-semibold">
                     {step.title}
                   </p>
-                  <p className="text-[13px] font-normal leading-[19px] text-[#4c615a]">
+                  <p className="type-support font-normal text-[#4c615a]">
                     {step.description}
                   </p>
                 </div>
@@ -568,14 +568,14 @@ export function LandingPage() {
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-[14px] px-[20px] pb-[28px] pt-[30px] md:gap-[30px] md:p-[80px]">
           <div className="flex flex-col justify-between gap-[14px] lg:flex-row lg:items-end">
             <div className="flex flex-col gap-[11px]">
-              <p className="text-[10px] font-bold leading-[15px] tracking-[1.15px] text-[#2c7567] md:text-[12px] md:tracking-[1.44px] md:text-[#0f766e]">
+              <p className="type-support text-[#2c7567] md:text-[#0f766e]">
                 03 &nbsp;/&nbsp; SECURITY
               </p>
-              <h2 className="text-[30px] font-bold leading-[34px] tracking-[-1.1px] text-[#042f2e] md:text-[52px] md:leading-[62px] md:tracking-[-2.6px]">
+              <h2 className="type-hero-title text-[#042f2e] md:leading-[62px]">
                 You stay in control.
               </h2>
             </div>
-            <p className="max-w-[410px] text-[14px] font-normal leading-[21px] text-[#4c615a] md:text-[17px] md:leading-[25px] md:text-[#475569]">
+            <p className="type-text max-w-[410px] font-normal text-[#4c615a] md:leading-[25px] md:text-[#475569]">
               Decide which accounts to link, what you authorize, and how much can move each day.
             </p>
           </div>
@@ -589,10 +589,10 @@ export function LandingPage() {
                 <div className="hidden size-[38px] items-center justify-center rounded-[10px] bg-[#dbefe7] md:inline-flex">
                   <Icon className="size-[20px] text-[#0f766e]" />
                 </div>
-                <h3 className="text-[16px] font-bold leading-[22px] text-[#042f2e] md:text-[19px] md:leading-[24px] md:tracking-[-0.38px]">
+                <h3 className="type-section-title text-[#042f2e] md:leading-[24px]">
                   {title}
                 </h3>
-                <p className="text-[13px] font-normal leading-[20px] text-[#4c615a] md:text-[14px] md:leading-[21px] md:text-[#475569]">
+                <p className="type-support font-normal text-[#4c615a] md:leading-[21px] md:text-[#475569]">
                   {description}
                 </p>
               </article>
@@ -605,13 +605,13 @@ export function LandingPage() {
       <section className="w-full bg-[#eef5f0] md:bg-[#f8fafc]">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-[14px] px-[20px] pb-[28px] pt-[29px] lg:flex-row lg:items-start lg:justify-between lg:px-[80px] lg:py-[81px]">
           <div className="flex flex-col gap-[12px]">
-            <p className="text-[10px] font-bold leading-[15px] tracking-[1.15px] text-[#2c7567] md:text-[12px] md:tracking-[1.44px] md:text-[#0f766e]">
+            <p className="type-support text-[#2c7567] md:text-[#0f766e]">
               04 &nbsp;/&nbsp; FAQ
             </p>
-            <h2 className="text-[30px] font-bold leading-[34px] tracking-[-1.1px] text-[#042f2e] md:text-[49px] md:leading-[54px] md:tracking-[-2.45px]">
+            <h2 className="type-hero-title text-[#042f2e] md:leading-[54px]">
               Good to know.
             </h2>
-            <p className="max-w-[310px] text-[14px] font-normal leading-[21px] text-[#4c615a] md:text-[16px] md:leading-[24px] md:text-[#475569]">
+            <p className="type-text max-w-[310px] font-normal text-[#4c615a] md:leading-[24px] md:text-[#475569]">
               A few things to know before linking your banks.
             </p>
           </div>
@@ -621,10 +621,10 @@ export function LandingPage() {
             {LANDING_FAQS.map((item) => (
               <div key={item.question} className="w-full">
                 <div className="flex flex-col gap-[6px] rounded-[14px] border border-[#d9e6de] bg-white p-[15px] md:gap-[8px] md:rounded-none md:border-0 md:bg-transparent md:px-0 md:py-[17px]">
-                  <h3 className="text-[16px] font-bold leading-[22px] text-[#042f2e] md:text-[18px] md:leading-[23px] md:tracking-[-0.36px]">
+                  <h3 className="type-text text-[#042f2e] md:leading-[23px]">
                     {item.question}
                   </h3>
-                  <p className="text-[13px] font-normal leading-[20px] text-[#4c615a] md:text-[15px] md:leading-[23px] md:text-[#475569]">
+                  <p className="type-text font-normal text-[#4c615a] md:leading-[23px] md:text-[#475569]">
                     {item.answer}
                   </p>
                 </div>

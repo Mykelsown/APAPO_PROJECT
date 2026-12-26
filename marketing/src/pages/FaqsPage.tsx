@@ -79,14 +79,14 @@ export function FaqsPage() {
       <section className="w-full bg-[#042f2e]">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-[24px] px-[20px] py-[28px] lg:flex-row lg:items-center lg:justify-between lg:px-[80px] lg:py-[57px]">
           <div className="flex w-full flex-col items-start gap-[14px] lg:w-[676px] lg:gap-[16px]">
-            <span className="inline-flex rounded-[18px] bg-[#164642] px-[12px] py-[7px] text-[11px] font-bold leading-[15px] tracking-[0.99px] text-[#c7f9dc]">
+            <span className="type-support inline-flex rounded-[18px] bg-[#164642] px-[12px] py-[7px] text-[#c7f9dc]">
               FAQS
             </span>
-            <h1 className="text-[44px] font-bold leading-[48px] tracking-[-2.2px] lg:text-[66px] lg:leading-[76px] lg:tracking-[-3.3px]">
+            <h1 className="type-hero-title lg:leading-[76px]">
               <span className="block text-white">Answers before</span>
               <span className="block text-[#c7f9dc]">you get started.</span>
             </h1>
-            <p className="max-w-[510px] text-[15px] font-normal leading-[23px] text-[#d8eae5] lg:text-[19px] lg:leading-[29px]">
+            <p className="type-section-title max-w-[510px] font-normal text-[#d8eae5] lg:leading-[29px]">
               What to expect when you link a bank, make a payment, or set rules for incoming money.
             </p>
           </div>
@@ -96,7 +96,7 @@ export function FaqsPage() {
             aria-label="FAQ categories"
             className="flex w-full shrink-0 flex-col gap-[16px] rounded-[20px] border border-[#2f5b55] bg-[#0b3b38] px-[20px] py-[20px] md:rounded-[25px] md:px-[28px] md:py-[25px] lg:w-[516px]"
           >
-            <p className="text-[11px] font-bold leading-[16px] tracking-[1.1px] text-[#c7f9dc]">
+            <p className="type-support text-[#c7f9dc]">
               IN THIS GUIDE
             </p>
             {FAQ_CATEGORIES.map((category) => (
@@ -105,10 +105,10 @@ export function FaqsPage() {
                 href={`#${category.id}`}
                 className="flex w-full items-start gap-[15px] rounded-[9px] border border-[#365f5a] bg-[#123f3b] p-[14px] transition-colors hover:border-[#c7f9dc]"
               >
-                <span className="font-mono text-[13px] font-bold leading-[17px] text-[#c7f9dc]">
+                <span className="type-support text-[#c7f9dc]">
                   {category.num}
                 </span>
-                <span className="text-[15px] font-semibold leading-[21px] text-white md:text-[16px]">
+                <span className="type-text text-white font-semibold">
                   {category.title}
                 </span>
               </a>
@@ -127,10 +127,10 @@ export function FaqsPage() {
               className="flex scroll-mt-8 flex-col justify-between gap-[16px] lg:flex-row lg:items-start"
             >
               <div className="flex w-full flex-col gap-[9px] lg:w-[340px]">
-                <p className="font-mono text-[12px] font-bold leading-[16px] tracking-[1.2px] text-[#0f766e]">
+                <p className="type-support text-[#0f766e]">
                   {category.eyebrow}
                 </p>
-                <h2 className="text-[26px] font-bold leading-[32px] tracking-[-0.9px] text-[#042f2e] md:text-[31px] md:leading-[38px] md:tracking-[-1.24px]">
+                <h2 className="type-page-title text-[#042f2e] md:leading-[38px]">
                   {category.title}
                 </h2>
               </div>
@@ -140,10 +140,10 @@ export function FaqsPage() {
                   <div key={item.question} className="w-full">
                     {idx > 0 && <div className="h-px w-full bg-[#d6e4e0]" />}
                     <div className="flex flex-col gap-[7px] py-[17px]">
-                      <h3 className="text-[16px] font-bold leading-[22px] tracking-[-0.18px] text-[#042f2e] md:text-[18px] md:leading-[24px]">
+                      <h3 className="type-text text-[#042f2e] md:leading-[24px]">
                         {item.question}
                       </h3>
-                      <p className="text-[14px] font-normal leading-[21px] text-[#475569] md:text-[15px] md:leading-[23px]">
+                      <p className="type-text font-normal text-[#475569] md:leading-[23px]">
                         {item.answer}
                       </p>
                     </div>
