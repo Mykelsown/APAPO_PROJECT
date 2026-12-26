@@ -198,10 +198,10 @@ export default function SplitReceiveScreen() {
           subtitle="Set rules to route bank-confirmed deposits automatically."
         />
         <PineCard style={{ gap: 12 }}>
-          <Text style={{ fontFamily: FONTS.bold, fontSize: 10, letterSpacing: 1.1, color: tokens.mint }}>
+          <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.mint }}>
             SPLIT-RECEIVE
           </Text>
-          <Text style={{ fontFamily: FONTS.bold, fontSize: 24, lineHeight: 30, color: '#ffffff' }}>
+          <Text style={{ fontFamily: FONTS.display, fontSize: 28, lineHeight: 30, color: '#ffffff' }}>
             No receiving account yet
           </Text>
           <Text style={{ fontFamily: FONTS.regular, fontSize: 14, lineHeight: 20, color: tokens.inkOnDarkMuted }}>
@@ -544,7 +544,7 @@ export default function SplitReceiveScreen() {
                 alignItems: 'center',
               }}
             >
-              <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: active ? '#ffffff' : tokens.ink }}>
+              <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: active ? '#ffffff' : tokens.ink }}>
                 {item.label}
               </Text>
             </Pressable>
@@ -570,7 +570,7 @@ export default function SplitReceiveScreen() {
 
           {/* 1. Receiving account */}
           <Card style={{ gap: 10 }}>
-            <Text style={{ fontFamily: FONTS.bold, fontSize: 16, color: tokens.ink }}>1. Receiving account</Text>
+            <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>1. Receiving account</Text>
             <Text style={{ fontFamily: FONTS.regular, fontSize: 13, lineHeight: 19, color: tokens.inkMuted }}>
               Only confirmed credits arriving in this account are eligible.
             </Text>
@@ -596,7 +596,7 @@ export default function SplitReceiveScreen() {
 
           {/* 2. Distribution rules */}
           <Card style={{ gap: 12 }}>
-            <Text style={{ fontFamily: FONTS.bold, fontSize: 16, color: tokens.ink }}>2. Distribution rules</Text>
+            <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>2. Distribution rules</Text>
             <Text style={{ fontFamily: FONTS.regular, fontSize: 13, lineHeight: 19, color: tokens.inkMuted }}>
               {destinations.length === 0
                 ? 'No destinations added. Confirmed deposits remain in the receiving account.'
@@ -623,7 +623,7 @@ export default function SplitReceiveScreen() {
                     paddingVertical: 5,
                   }}
                 >
-                  <Text style={{ fontFamily: FONTS.semibold, fontSize: 11, color: tokens.teal }}>{p.label}</Text>
+                  <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.teal }}>{p.label}</Text>
                 </Pressable>
               ))}
             </View>
@@ -646,7 +646,7 @@ export default function SplitReceiveScreen() {
                   <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }}>
                     {destLabel(d, true)}
                   </Text>
-                  <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 12, color: tokens.teal }, TABULAR_NUMS]}>
+                  <Text style={[{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.teal }, TABULAR_NUMS]}>
                     {d.percent !== undefined ? `${d.percent}% of credit` : formatKobo(d.fixed_kobo ?? 0)}
                   </Text>
                 </View>
@@ -656,7 +656,7 @@ export default function SplitReceiveScreen() {
                   onPress={() => openDestEditor(idx)}
                   style={{ paddingHorizontal: 8, paddingVertical: 4 }}
                 >
-                  <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: tokens.teal }}>Edit</Text>
+                  <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.teal }}>Edit</Text>
                 </Pressable>
                 <Pressable
                   testID={`receive-remove-target-${idx}`}
@@ -664,7 +664,7 @@ export default function SplitReceiveScreen() {
                   onPress={() => setDestinations(destinations.filter((_, i) => i !== idx))}
                   style={{ paddingHorizontal: 6, paddingVertical: 4 }}
                 >
-                  <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: tokens.danger }}>Remove</Text>
+                  <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.danger }}>Remove</Text>
                 </Pressable>
               </View>
             ))}
@@ -687,7 +687,7 @@ export default function SplitReceiveScreen() {
           {/* Routing map */}
           <PineCard style={{ gap: 10 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Text style={{ fontFamily: FONTS.bold, fontSize: 18, color: '#ffffff' }}>Routing map</Text>
+              <Text style={{ fontFamily: FONTS.display, fontSize: 20, color: '#ffffff' }}>Routing map</Text>
               <View
                 style={{
                   backgroundColor: tokens.pineTile,
@@ -696,7 +696,7 @@ export default function SplitReceiveScreen() {
                   paddingVertical: 4,
                 }}
               >
-                <Text style={{ fontFamily: FONTS.semibold, fontSize: 11, color: tokens.mint }}>
+                <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.mint }}>
                   {rules?.active ? 'Rule active' : 'Simulation only'}
                 </Text>
               </View>
@@ -709,7 +709,7 @@ export default function SplitReceiveScreen() {
 
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingTop: 4 }}>
               <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: '#ffffff' }}>Example deposit</Text>
-              <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 14, color: '#ffffff' }, TABULAR_NUMS]}>
+              <Text style={[{ fontFamily: FONTS.semibold, fontSize: 14, color: '#ffffff' }, TABULAR_NUMS]}>
                 {formatKobo(testKobo)}
               </Text>
             </View>
@@ -717,17 +717,17 @@ export default function SplitReceiveScreen() {
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
               <View>
                 <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: '#ffffff' }}>Retained in account</Text>
-                <Text style={[{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkOnDarkMuted }, TABULAR_NUMS]}>
+                <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }, TABULAR_NUMS]}>
                   {destinations.length === 0 ? '100% · no destinations configured' : `${retainedPct}% retained`}
                 </Text>
               </View>
-              <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 14, color: '#ffffff' }, TABULAR_NUMS]}>
+              <Text style={[{ fontFamily: FONTS.semibold, fontSize: 14, color: '#ffffff' }, TABULAR_NUMS]}>
                 {formatKobo(retainedKobo)}
               </Text>
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
               <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: '#ffffff' }}>Amount routed</Text>
-              <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 14, color: tokens.mint }, TABULAR_NUMS]}>
+              <Text style={[{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.mint }, TABULAR_NUMS]}>
                 {formatKobo(routedKobo)}
               </Text>
             </View>
@@ -735,7 +735,7 @@ export default function SplitReceiveScreen() {
 
           {/* Rule simulator */}
           <Card style={{ backgroundColor: tokens.peachSurface, borderColor: tokens.peachBorder, gap: 10 }}>
-            <Text style={{ fontFamily: FONTS.bold, fontSize: 14, color: tokens.peachInk }}>Rule simulator</Text>
+            <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.peachInk }}>Rule simulator</Text>
             <FieldInput
               label="Test deposit amount (NGN)"
               prefix="₦"
@@ -748,7 +748,7 @@ export default function SplitReceiveScreen() {
 
           {/* 3. Standing authorisation */}
           <Card style={{ gap: 12 }}>
-            <Text style={{ fontFamily: FONTS.bold, fontSize: 16, color: tokens.ink }}>
+            <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>
               3. Standing authorisation
             </Text>
             <Pressable
@@ -772,7 +772,7 @@ export default function SplitReceiveScreen() {
                   marginTop: 2,
                 }}
               >
-                {consent ? <Text style={{ color: '#ffffff', fontSize: 12 }}>✓</Text> : null}
+                {consent ? <Text style={{ color: '#ffffff', fontSize: 13 }}>✓</Text> : null}
               </View>
               <Text style={{ flex: 1, fontFamily: FONTS.regular, fontSize: 13, lineHeight: 19, color: tokens.inkMuted }}>
                 I authorize Apapo to distribute confirmed deposits according to these rules. I can turn this off at any time.
@@ -824,7 +824,7 @@ export default function SplitReceiveScreen() {
 
           {runs.length === 0 ? (
             <Card style={{ gap: 6 }}>
-              <Text style={{ fontFamily: FONTS.bold, fontSize: 15, color: tokens.ink }}>No split runs yet</Text>
+              <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>No split runs yet</Text>
               <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
                 Confirmed incoming credits will appear here once detected by your Split-Receive rule.
               </Text>
@@ -836,14 +836,14 @@ export default function SplitReceiveScreen() {
                 <Card key={run.id} style={{ gap: 10 }}>
                   <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                     <View>
-                      <Text style={[{ fontFamily: FONTS.monoBold, fontSize: 16, color: tokens.ink }, TABULAR_NUMS]}>
+                      <Text style={[{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }, TABULAR_NUMS]}>
                         {formatKobo(run.amount_kobo)}
                       </Text>
-                      <Text style={{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkMuted }}>
+                      <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
                         {run.state} · {timeAgo(run.received_at)}
                       </Text>
                     </View>
-                    <Text style={[{ fontFamily: FONTS.monoRegular, fontSize: 11, color: tokens.teal }, TABULAR_NUMS]}>
+                    <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.teal }, TABULAR_NUMS]}>
                       {run.id}
                     </Text>
                   </View>
@@ -852,10 +852,10 @@ export default function SplitReceiveScreen() {
                       key={leg.id}
                       style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}
                     >
-                      <Text style={{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkMuted }}>
+                      <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
                         {destLabel(leg.destination)}
                       </Text>
-                      <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 12, color: tokens.ink }, TABULAR_NUMS]}>
+                      <Text style={[{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }, TABULAR_NUMS]}>
                         {formatKobo(leg.amount_kobo)} ({leg.state})
                       </Text>
                     </View>
@@ -872,24 +872,24 @@ export default function SplitReceiveScreen() {
         /* Ledger Tab */
         <View style={{ gap: 14 }}>
           <PineCard style={{ gap: 8 }}>
-            <Text style={{ fontFamily: FONTS.bold, fontSize: 11, letterSpacing: 1.1, color: tokens.mint }}>
+            <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.mint }}>
               RECONCILIATION SUMMARY
             </Text>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
               <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }}>Credits matched</Text>
-              <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 14, color: '#ffffff' }, TABULAR_NUMS]}>
+              <Text style={[{ fontFamily: FONTS.semibold, fontSize: 14, color: '#ffffff' }, TABULAR_NUMS]}>
                 {reconciliation?.totals.credits ?? 0}
               </Text>
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
               <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }}>Total routed</Text>
-              <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 14, color: tokens.mint }, TABULAR_NUMS]}>
+              <Text style={[{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.mint }, TABULAR_NUMS]}>
                 {formatKobo(reconciliation?.totals.sent_kobo ?? 0)}
               </Text>
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
               <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }}>Total retained</Text>
-              <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 14, color: '#ffffff' }, TABULAR_NUMS]}>
+              <Text style={[{ fontFamily: FONTS.semibold, fontSize: 14, color: '#ffffff' }, TABULAR_NUMS]}>
                 {formatKobo(reconciliation?.totals.kept_kobo ?? 0)}
               </Text>
             </View>
@@ -905,14 +905,14 @@ export default function SplitReceiveScreen() {
             reconciliation?.credits.map((c) => (
               <Card key={c.run_id} style={{ gap: 6 }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                  <Text style={[{ fontFamily: FONTS.monoBold, fontSize: 14, color: tokens.ink }, TABULAR_NUMS]}>
+                  <Text style={[{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }, TABULAR_NUMS]}>
                     {formatKobo(c.amount_kobo)}
                   </Text>
-                  <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: c.balanced ? tokens.teal : tokens.peachInk }}>
+                  <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: c.balanced ? tokens.teal : tokens.peachInk }}>
                     {c.balanced ? 'Balanced' : c.run_state}
                   </Text>
                 </View>
-                <Text style={[{ fontFamily: FONTS.monoRegular, fontSize: 11, color: tokens.inkMuted }, TABULAR_NUMS]}>
+                <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }, TABULAR_NUMS]}>
                   Sent {formatKobo(c.sent_kobo)} · Kept {formatKobo(c.kept_kobo)} · Held {formatKobo(c.held_kobo)}
                 </Text>
               </Card>
@@ -948,7 +948,7 @@ export default function SplitReceiveScreen() {
             }}
           >
             <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }}>{a.bank_name}</Text>
-            <Text style={[{ fontFamily: FONTS.monoRegular, fontSize: 12, color: tokens.teal }, TABULAR_NUMS]}>
+            <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.teal }, TABULAR_NUMS]}>
               {a.masked_number}
             </Text>
           </Pressable>
@@ -969,7 +969,7 @@ export default function SplitReceiveScreen() {
                 </Text>
                 {supportedBanks.length > 0 ? (
                   <View style={{ gap: 6 }}>
-                    <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: tokens.inkMuted }}>Bank</Text>
+                    <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.inkMuted }}>Bank</Text>
                     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
                       {supportedBanks.map((b) => {
                         const selected = extBankCode === b.code
@@ -992,7 +992,7 @@ export default function SplitReceiveScreen() {
                               paddingVertical: 6,
                             }}
                           >
-                            <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: tokens.ink }}>
+                            <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }}>
                               {b.name}
                             </Text>
                           </Pressable>

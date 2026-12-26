@@ -115,7 +115,7 @@ export default function SplitPayResultScreen() {
               <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }}>
                 {l.bank_name ?? l.account_id}
               </Text>
-              <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: tokens.peachInk }}>
+              <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.peachInk }}>
                 {l.state === 'reversed' ? 'Returned' : l.state === 'failed' ? 'Not debited' : 'Refund pending'}
               </Text>
             </View>
@@ -163,7 +163,7 @@ export default function SplitPayResultScreen() {
               <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }}>
                 {l.bank_name ?? l.account_id}
               </Text>
-              <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: tokens.teal }}>
+              <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.teal }}>
                 {l.state === 'reversed' ? 'Returned' : 'Not debited'}
               </Text>
             </View>
@@ -202,27 +202,27 @@ export default function SplitPayResultScreen() {
         </View>
 
         <PineCard style={{ gap: 8 }}>
-          <Text style={{ fontFamily: FONTS.bold, fontSize: 10, letterSpacing: 1.1, color: tokens.inkOnDarkMuted }}>
+          <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.inkOnDarkMuted }}>
             RECIPIENT
           </Text>
-          <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 15, color: tokens.inkOnDark }, TABULAR_NUMS]}>
+          <Text style={[{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.inkOnDark }, TABULAR_NUMS]}>
             {splitPay.recipientLabel}
           </Text>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingTop: 4 }}>
             <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }}>Recipient receives</Text>
-            <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 13, color: tokens.inkOnDark }, TABULAR_NUMS]}>
+            <Text style={[{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.inkOnDark }, TABULAR_NUMS]}>
               {formatKobo(preview.total_amount_kobo)}
             </Text>
           </View>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }}>Transfer fee</Text>
-            <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 13, color: tokens.inkOnDark }, TABULAR_NUMS]}>
+            <Text style={[{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.inkOnDark }, TABULAR_NUMS]}>
               {formatKobo(preview.total_fee_kobo)}
             </Text>
           </View>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: 6 }}>
             <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.inkOnDark }}>Total debited</Text>
-            <Text style={[{ fontFamily: FONTS.monoBold, fontSize: 20, color: tokens.mint }, TABULAR_NUMS]}>
+            <Text style={[{ fontFamily: FONTS.display, fontSize: 20, color: tokens.mint }, TABULAR_NUMS]}>
               {formatKobo(totalDebited)}
             </Text>
           </View>
@@ -238,7 +238,7 @@ export default function SplitPayResultScreen() {
               <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }}>
                 {l.bank_name ?? l.account_id}
               </Text>
-              <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 14, color: tokens.ink }, TABULAR_NUMS]}>
+              <Text style={[{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }, TABULAR_NUMS]}>
                 {formatKobo(l.amount_kobo)}
               </Text>
             </View>
@@ -246,7 +246,7 @@ export default function SplitPayResultScreen() {
           <Text
             testID="receipt-reference"
             style={[
-              { fontFamily: FONTS.monoRegular, fontSize: 12, color: tokens.inkMuted, paddingTop: 6 },
+              { fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted, paddingTop: 6 },
               TABULAR_NUMS,
             ]}
           >
@@ -317,7 +317,7 @@ export default function SplitPayResultScreen() {
             }}
           >
             <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }}>{step.label}</Text>
-            <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: tokens.teal }}>{step.badge}</Text>
+            <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.teal }}>{step.badge}</Text>
           </View>
         ))}
       </Card>

@@ -155,7 +155,7 @@ export default function AnalyticsScreen() {
                 paddingVertical: 7,
               }}
             >
-              <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: active ? '#ffffff' : tokens.ink }}>
+              <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: active ? '#ffffff' : tokens.ink }}>
                 {r === '7d' ? '7 days' : r === '30d' ? '30 days' : 'All time'}
               </Text>
             </Pressable>
@@ -172,10 +172,10 @@ export default function AnalyticsScreen() {
           { label: 'DAILY SPENDING', value: formatKobo(stats.dailyBurnKobo, hideBalance), accent: tokens.ink },
         ].map((kpi) => (
           <Card key={kpi.label} style={{ width: '48%', gap: 4 }}>
-            <Text style={{ fontFamily: FONTS.bold, fontSize: 10, letterSpacing: 1, color: tokens.inkMuted }}>
+            <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.inkMuted }}>
               {kpi.label}
             </Text>
-            <Text style={[{ fontFamily: FONTS.monoBold, fontSize: 15, color: kpi.accent }, TABULAR_NUMS]}>
+            <Text style={[{ fontFamily: FONTS.semibold, fontSize: 16, color: kpi.accent }, TABULAR_NUMS]}>
               {kpi.value}
             </Text>
           </Card>
@@ -205,7 +205,7 @@ export default function AnalyticsScreen() {
                   alignItems: 'center',
                 }}
               >
-                <Text style={{ fontFamily: FONTS.semibold, fontSize: 11, color: active ? '#ffffff' : tokens.ink }}>
+                <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: active ? '#ffffff' : tokens.ink }}>
                   {t.label}
                 </Text>
               </Pressable>
@@ -248,7 +248,7 @@ export default function AnalyticsScreen() {
                 <View key={cat.category} style={{ gap: 4 }}>
                   <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                     <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }}>{cat.category}</Text>
-                    <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 12, color: tokens.inkMuted }, TABULAR_NUMS]}>
+                    <Text style={[{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.inkMuted }, TABULAR_NUMS]}>
                       {formatKobo(cat.totalKobo, hideBalance)} ({cat.percent}%)
                     </Text>
                   </View>
@@ -283,7 +283,7 @@ export default function AnalyticsScreen() {
                 )
               })}
             </Svg>
-            <Text style={{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkMuted }}>
+            <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
               14-day daily outflow trend ({stats.dailySeries.series.filter((b) => b.count > 0).length} active day(s)).
             </Text>
           </View>
@@ -295,7 +295,7 @@ export default function AnalyticsScreen() {
               stats.bankComparisonStats.map((b) => (
                 <View key={b.bankName} style={{ gap: 4 }}>
                   <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }}>{b.bankName}</Text>
-                  <Text style={[{ fontFamily: FONTS.monoRegular, fontSize: 12, color: tokens.inkMuted }, TABULAR_NUMS]}>
+                  <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }, TABULAR_NUMS]}>
                     In {formatKobo(b.inflowKobo, hideBalance)} · Out {formatKobo(b.outflowKobo, hideBalance)}
                   </Text>
                 </View>
@@ -308,11 +308,11 @@ export default function AnalyticsScreen() {
       {/* Shifts & Top destinations */}
       {shifts.length > 0 ? (
         <Card style={{ gap: 8 }}>
-          <Text style={{ fontFamily: FONTS.bold, fontSize: 15, color: tokens.ink }}>Category shifts</Text>
+          <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>Category shifts</Text>
           {shifts.slice(0, 3).map((s) => (
             <View key={s.category} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
               <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }}>{s.category}</Text>
-              <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 13, color: tokens.teal }, TABULAR_NUMS]}>
+              <Text style={[{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.teal }, TABULAR_NUMS]}>
                 {s.percent_change >= 0 ? '+' : ''}
                 {Math.round(s.percent_change)}%
               </Text>
@@ -323,13 +323,13 @@ export default function AnalyticsScreen() {
 
       {stats.merchantStats.length > 0 ? (
         <Card style={{ gap: 8 }}>
-          <Text style={{ fontFamily: FONTS.bold, fontSize: 15, color: tokens.ink }}>Top destinations</Text>
+          <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>Top destinations</Text>
           {stats.merchantStats.slice(0, 5).map((m) => (
             <View key={m.merchant} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
               <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.ink }}>
                 {m.merchant} ({m.count}x)
               </Text>
-              <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 13, color: tokens.ink }, TABULAR_NUMS]}>
+              <Text style={[{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }, TABULAR_NUMS]}>
                 {formatKobo(m.totalKobo, hideBalance)}
               </Text>
             </View>
@@ -339,7 +339,7 @@ export default function AnalyticsScreen() {
 
       {/* Habits & recurring */}
       <Card style={{ gap: 8 }}>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 15, color: tokens.ink }}>Spending habits</Text>
+        <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>Spending habits</Text>
         <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
           Weekend share: {stats.weekendVsWeekday.weekendPercent}% · Weekday share: {stats.weekendVsWeekday.weekdayPercent}%
         </Text>
@@ -348,7 +348,7 @@ export default function AnalyticsScreen() {
             <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.ink }}>
               {r.name} ({r.count} charges)
             </Text>
-            <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 13, color: tokens.ink }, TABULAR_NUMS]}>
+            <Text style={[{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }, TABULAR_NUMS]}>
               {formatKobo(r.amountKobo, hideBalance)} total
             </Text>
           </View>
@@ -357,7 +357,7 @@ export default function AnalyticsScreen() {
 
       {/* Habits Assistant */}
       <PineCard style={{ gap: 10 }}>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 16, color: '#ffffff' }}>Habits Assistant</Text>
+        <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: '#ffffff' }}>Habits Assistant</Text>
         <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }}>
           Ask questions grounded in your real transaction history.
         </Text>
@@ -374,7 +374,7 @@ export default function AnalyticsScreen() {
                 paddingVertical: 6,
               }}
             >
-              <Text style={{ fontFamily: FONTS.semibold, fontSize: 11, color: tokens.mint }}>{q}</Text>
+              <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.mint }}>{q}</Text>
             </Pressable>
           ))}
         </View>
@@ -397,7 +397,7 @@ export default function AnalyticsScreen() {
 
       {/* Transaction ledger w/ category override */}
       <Card style={{ gap: 10 }}>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 15, color: tokens.ink }}>
+        <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>
           Transaction ledger (tap to recategorize)
         </Text>
         {feed.slice(0, 12).map((row, idx) => (
@@ -418,11 +418,11 @@ export default function AnalyticsScreen() {
               <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }}>
                 {row.counterparty || row.category}
               </Text>
-              <Text style={{ fontFamily: FONTS.regular, fontSize: 11, color: tokens.teal }}>
+              <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.teal }}>
                 {row.category} · {row.bank_name}
               </Text>
             </View>
-            <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 13, color: tokens.ink }, TABULAR_NUMS]}>
+            <Text style={[{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }, TABULAR_NUMS]}>
               {formatKobo(row.amount_kobo, hideBalance)}
             </Text>
           </Pressable>

@@ -44,8 +44,8 @@ export default function ReviewConsentScreen() {
       </View>
 
       <PineCard style={{ gap: 6 }}>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 20, color: '#ffffff' }}>{bankLink.selectedBank}</Text>
-        <Text style={[{ fontFamily: FONTS.monoRegular, fontSize: 13, color: tokens.mint }, TABULAR_NUMS]}>
+        <Text style={{ fontFamily: FONTS.display, fontSize: 20, color: '#ffffff' }}>{bankLink.selectedBank}</Text>
+        <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.mint }, TABULAR_NUMS]}>
           Open Banking Nigeria consent
         </Text>
         <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }}>
@@ -58,7 +58,7 @@ export default function ReviewConsentScreen() {
           const [title, desc] = s.label.includes('·') ? s.label.split('·').map((x) => x.trim()) : [s.id, s.label]
           return (
             <Card key={s.id} style={{ gap: 4 }}>
-              <Text style={{ fontFamily: FONTS.bold, fontSize: 15, color: tokens.ink }}>{title}</Text>
+              <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>{title}</Text>
               <Text style={{ fontFamily: FONTS.regular, fontSize: 13, lineHeight: 19, color: tokens.inkMuted }}>
                 {desc}
               </Text>

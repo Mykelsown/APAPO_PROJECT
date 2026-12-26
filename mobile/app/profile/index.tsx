@@ -81,21 +81,21 @@ export default function ProfileHubScreen() {
       <PageTitle title="Profile" subtitle="Account preferences, security controls, and spending analytics." />
 
       <PineCard style={{ gap: 8 }}>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 10, letterSpacing: 1.1, color: tokens.mint }}>
+        <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.mint }}>
           APAPO ACCOUNT
         </Text>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 22, color: '#ffffff' }}>{resolvedName}</Text>
-        <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 13, color: tokens.inkOnDarkMuted }, TABULAR_NUMS]}>
+        <Text style={{ fontFamily: FONTS.display, fontSize: 20, color: '#ffffff' }}>{resolvedName}</Text>
+        <Text style={[{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.inkOnDarkMuted }, TABULAR_NUMS]}>
           {me?.user.phone ?? '—'}
         </Text>
         <View style={{ flexDirection: 'row', gap: 8, paddingTop: 4 }}>
           <View style={{ backgroundColor: tokens.pineTile, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4 }}>
-            <Text style={{ fontFamily: FONTS.semibold, fontSize: 11, color: tokens.mint }}>
+            <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.mint }}>
               {me?.onboarding.bvn_verified ? 'BVN verified' : 'BVN pending'}
             </Text>
           </View>
           <View style={{ backgroundColor: tokens.pineTile, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4 }}>
-            <Text style={{ fontFamily: FONTS.semibold, fontSize: 11, color: tokens.mint }}>
+            <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.mint }}>
               {me?.onboarding.pin_set ? 'PIN active' : 'PIN unset'}
             </Text>
           </View>
@@ -104,7 +104,7 @@ export default function ProfileHubScreen() {
 
       <Card style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Text style={{ fontFamily: FONTS.bold, fontSize: 15, color: tokens.ink }}>Display name</Text>
+          <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>Display name</Text>
           {!editingName ? (
             <Pressable accessibilityRole="button" onPress={() => setEditingName(true)}>
               <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.teal }}>Edit</Text>
@@ -133,8 +133,8 @@ export default function ProfileHubScreen() {
       <Card style={{ gap: 14 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <View style={{ flex: 1, paddingRight: 12 }}>
-            <Text style={{ fontFamily: FONTS.bold, fontSize: 15, color: tokens.ink }}>Dark mode</Text>
-            <Text style={{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkMuted }}>
+            <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>Dark mode</Text>
+            <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
               Deep forest-pine appearance
             </Text>
           </View>
@@ -153,8 +153,8 @@ export default function ProfileHubScreen() {
 
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <View style={{ flex: 1, paddingRight: 12 }}>
-            <Text style={{ fontFamily: FONTS.bold, fontSize: 15, color: tokens.ink }}>Hide balances</Text>
-            <Text style={{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkMuted }}>
+            <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>Hide balances</Text>
+            <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
               Mask ₦ figures across Dashboard and Accounts
             </Text>
           </View>
@@ -186,12 +186,12 @@ export default function ProfileHubScreen() {
         }}
       >
         <View style={{ flex: 1, paddingRight: 10, gap: 2 }}>
-          <Text style={{ fontFamily: FONTS.bold, fontSize: 15, color: tokens.ink }}>Security & Privacy</Text>
-          <Text style={{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkMuted }}>
+          <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>Security & Privacy</Text>
+          <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
             Daily transfer limits, active sessions, audit log
           </Text>
         </View>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 16, color: tokens.teal }}>→</Text>
+        <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.teal }}>→</Text>
       </Pressable>
 
       <Pressable
@@ -210,12 +210,12 @@ export default function ProfileHubScreen() {
         }}
       >
         <View style={{ flex: 1, paddingRight: 10, gap: 2 }}>
-          <Text style={{ fontFamily: FONTS.bold, fontSize: 15, color: tokens.ink }}>Spending Analytics</Text>
-          <Text style={{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkMuted }}>
+          <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>Spending Analytics</Text>
+          <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
             Cash flow KPIs, charts, category override, Habits Assistant
           </Text>
         </View>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 16, color: tokens.teal }}>→</Text>
+        <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.teal }}>→</Text>
       </Pressable>
 
       <AppButton testID="profile-sign-out-btn" variant="danger" label="Sign out" onPress={handleSignOut} />

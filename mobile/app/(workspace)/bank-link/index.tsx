@@ -94,7 +94,7 @@ export default function ChooseBankScreen() {
                 opacity: disabled ? 0.55 : 1,
               }}
             >
-              <Text style={{ fontFamily: FONTS.bold, fontSize: 15, color: tokens.ink }}>{b.name}</Text>
+              <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>{b.name}</Text>
               <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.teal }}>
                 {!b.supported
                   ? 'Coming soon'
@@ -119,7 +119,7 @@ export default function ChooseBankScreen() {
 
       {selected ? (
         <Card subtle style={{ gap: 4 }}>
-          <Text style={{ fontFamily: FONTS.bold, fontSize: 14, color: tokens.ink }}>Open Banking consent</Text>
+          <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }}>Open Banking consent</Text>
           <Text style={{ fontFamily: FONTS.regular, fontSize: 13, lineHeight: 19, color: tokens.inkMuted }}>
             You’ll review what {selected} can share before you agree.
           </Text>

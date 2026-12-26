@@ -108,7 +108,7 @@ export default function SplitPayReviewScreen() {
 
       <PineCard style={{ gap: 14 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Text style={{ fontFamily: FONTS.bold, fontSize: 19, color: '#ffffff' }}>Funding map</Text>
+          <Text style={{ fontFamily: FONTS.display, fontSize: 20, color: '#ffffff' }}>Funding map</Text>
           <View
             style={{
               backgroundColor: high ? tokens.peach : tokens.pineTile,
@@ -120,7 +120,7 @@ export default function SplitPayReviewScreen() {
             <Text
               style={{
                 fontFamily: FONTS.semibold,
-                fontSize: 11,
+                fontSize: 13,
                 color: high ? '#042f2e' : tokens.mint,
               }}
             >
@@ -153,11 +153,11 @@ export default function SplitPayReviewScreen() {
                 <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: '#ffffff' }}>
                   {leg.bank_name}
                 </Text>
-                <Text style={[{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkOnDarkMuted }, TABULAR_NUMS]}>
+                <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }, TABULAR_NUMS]}>
                   Includes {formatKobo(leg.fee_kobo)} transfer fee
                 </Text>
               </View>
-              <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 14, color: '#ffffff' }, TABULAR_NUMS]}>
+              <Text style={[{ fontFamily: FONTS.semibold, fontSize: 14, color: '#ffffff' }, TABULAR_NUMS]}>
                 {formatKobo(leg.amount_kobo + leg.fee_kobo)}
               </Text>
             </View>
@@ -165,7 +165,7 @@ export default function SplitPayReviewScreen() {
         </View>
 
         {unusedBanks.length > 0 ? (
-          <Text style={{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkOnDarkMuted }}>
+          <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }}>
             {unusedBanks.join(' and ')} {unusedBanks.length === 1 ? 'is' : 'are'} not used.
           </Text>
         ) : null}
@@ -202,9 +202,9 @@ export default function SplitPayReviewScreen() {
                 justifyContent: 'center',
               }}
             >
-              {ackRisk ? <Text style={{ color: '#ffffff', fontSize: 12 }}>✓</Text> : null}
+              {ackRisk ? <Text style={{ color: '#ffffff', fontSize: 13 }}>✓</Text> : null}
             </View>
-            <Text style={{ flex: 1, fontFamily: FONTS.semibold, fontSize: 12, color: tokens.peachInk }}>
+            <Text style={{ flex: 1, fontFamily: FONTS.semibold, fontSize: 13, color: tokens.peachInk }}>
               I accept personal liability for continuing this transfer.
             </Text>
           </Pressable>
@@ -245,9 +245,9 @@ export default function SplitPayReviewScreen() {
                 justifyContent: 'center',
               }}
             >
-              {ackDuplicate ? <Text style={{ color: '#ffffff', fontSize: 12 }}>✓</Text> : null}
+              {ackDuplicate ? <Text style={{ color: '#ffffff', fontSize: 13 }}>✓</Text> : null}
             </View>
-            <Text style={{ flex: 1, fontFamily: FONTS.semibold, fontSize: 12, color: tokens.peachInk }}>
+            <Text style={{ flex: 1, fontFamily: FONTS.semibold, fontSize: 13, color: tokens.peachInk }}>
               This is an intentional second payment.
             </Text>
           </Pressable>
@@ -257,10 +257,10 @@ export default function SplitPayReviewScreen() {
       <Card style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           <View style={{ flex: 1 }}>
-            <Text style={{ fontFamily: FONTS.bold, fontSize: 15, color: tokens.ink }}>
+            <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>
               {splitPay.recipientLabel}
             </Text>
-            <Text style={{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkMuted }}>
+            <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
               {splitPay.recipient?.apapo_phone ? 'Apapo P2P' : 'Bank account'}
             </Text>
           </View>
@@ -268,13 +268,13 @@ export default function SplitPayReviewScreen() {
         <View style={{ borderTopWidth: 1, borderTopColor: tokens.borderCard, paddingTop: 10, gap: 8 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>Recipient receives</Text>
-            <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 13, color: tokens.ink }, TABULAR_NUMS]}>
+            <Text style={[{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }, TABULAR_NUMS]}>
               {formatKobo(preview.total_amount_kobo)}
             </Text>
           </View>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>Transfer fee</Text>
-            <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 13, color: tokens.ink }, TABULAR_NUMS]}>
+            <Text style={[{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }, TABULAR_NUMS]}>
               {formatKobo(preview.total_fee_kobo)}
             </Text>
           </View>
@@ -287,8 +287,8 @@ export default function SplitPayReviewScreen() {
               paddingTop: 8,
             }}
           >
-            <Text style={{ fontFamily: FONTS.bold, fontSize: 14, color: tokens.ink }}>Total to be debited</Text>
-            <Text style={[{ fontFamily: FONTS.monoBold, fontSize: 15, color: tokens.ink }, TABULAR_NUMS]}>
+            <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }}>Total to be debited</Text>
+            <Text style={[{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }, TABULAR_NUMS]}>
               {formatKobo(grandTotal)}
             </Text>
           </View>

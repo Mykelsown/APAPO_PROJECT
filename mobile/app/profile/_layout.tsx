@@ -23,7 +23,7 @@ export default function ProfileLayout() {
             {isRoot ? '← Workspace' : '← Back'}
           </Text>
         </Pressable>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 15, color: tokens.ink }}>
+        <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>
           {pathname.includes('security')
             ? 'Security & Privacy'
             : pathname.includes('analytics')

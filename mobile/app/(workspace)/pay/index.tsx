@@ -153,10 +153,10 @@ export default function SplitPayEntryScreen() {
       <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32, gap: 16 }}>
         <PageTitle title="Split-Pay" subtitle="Make one payment using funds from multiple linked banks." />
         <PineCard style={{ gap: 12 }}>
-          <Text style={{ fontFamily: FONTS.bold, fontSize: 10, letterSpacing: 1.1, color: tokens.mint }}>
+          <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.mint }}>
             SPLIT-PAY
           </Text>
-          <Text style={{ fontFamily: FONTS.bold, fontSize: 24, lineHeight: 30, color: '#ffffff' }}>
+          <Text style={{ fontFamily: FONTS.display, fontSize: 28, lineHeight: 30, color: '#ffffff' }}>
             No banks available to fund a payment
           </Text>
           <Text style={{ fontFamily: FONTS.regular, fontSize: 14, lineHeight: 20, color: tokens.inkOnDarkMuted }}>
@@ -299,7 +299,7 @@ export default function SplitPayEntryScreen() {
                 paddingVertical: 5,
               }}
             >
-              <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 12, color: tokens.ink }, TABULAR_NUMS]}>
+              <Text style={[{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }, TABULAR_NUMS]}>
                 ₦{p}
               </Text>
             </Pressable>
@@ -323,10 +323,10 @@ export default function SplitPayEntryScreen() {
               alignItems: 'center',
             }}
           >
-            <Text style={{ fontFamily: FONTS.regular, fontSize: 15, color: tokens.ink }}>
+            <Text style={{ fontFamily: FONTS.regular, fontSize: 16, color: tokens.ink }}>
               {mode === 'bank' ? 'Bank account' : 'Apapo phone (P2P)'}
             </Text>
-            <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: tokens.teal }}>Change</Text>
+            <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.teal }}>Change</Text>
           </Pressable>
         </View>
 
@@ -352,13 +352,13 @@ export default function SplitPayEntryScreen() {
                 <Text
                   style={{
                     fontFamily: FONTS.regular,
-                    fontSize: 15,
+                    fontSize: 16,
                     color: selectedBank ? tokens.ink : tokens.inkMuted,
                   }}
                 >
                   {selectedBank ? selectedBank.name : 'Choose a bank'}
                 </Text>
-                <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: tokens.teal }}>Select</Text>
+                <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.teal }}>Select</Text>
               </Pressable>
             </View>
 
@@ -404,7 +404,7 @@ export default function SplitPayEntryScreen() {
             />
             {recentHint ? <AlertBanner testID="splitpay-recent-hint" title="Complete recipient details" body={recentHint} /> : null}
             {lookupLoading ? (
-              <Text style={{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkMuted }}>
+              <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
                 Looking up Apapo handle…
               </Text>
             ) : lookupResult ? (
@@ -434,7 +434,7 @@ export default function SplitPayEntryScreen() {
                   paddingVertical: 7,
                 }}
               >
-                <Text style={{ fontFamily: FONTS.semibold, fontSize: 12, color: tokens.ink }}>
+                <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }}>
                   {r.masked_display_name || r.account_name || r.apapo_phone || r.account_number}
                 </Text>
               </Pressable>
@@ -444,7 +444,7 @@ export default function SplitPayEntryScreen() {
       ) : null}
 
       <Card style={{ gap: 4 }}>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 14, color: tokens.ink }}>Before you confirm</Text>
+        <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }}>Before you confirm</Text>
         <Text style={{ fontFamily: FONTS.regular, fontSize: 13, lineHeight: 19, color: tokens.inkMuted }}>
           Review how much each bank will debit, plus any fees. Available across {accounts.length} linked accounts:{' '}
           {formatKobo(totalAvailable)}.
@@ -483,8 +483,8 @@ export default function SplitPayEntryScreen() {
               gap: 3,
             }}
           >
-            <Text style={{ fontFamily: FONTS.bold, fontSize: 14, color: tokens.ink }}>{item.title}</Text>
-            <Text style={{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkMuted }}>{item.desc}</Text>
+            <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }}>{item.title}</Text>
+            <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>{item.desc}</Text>
           </Pressable>
         ))}
       </ModalSheet>
@@ -510,7 +510,7 @@ export default function SplitPayEntryScreen() {
             }}
           >
             <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }}>{b.name}</Text>
-            <Text style={{ fontFamily: FONTS.monoRegular, fontSize: 12, color: tokens.teal }}>{b.code}</Text>
+            <Text style={{ fontFamily: FONTS.monoRegular, fontSize: 13, color: tokens.teal }}>{b.code}</Text>
           </Pressable>
         ))}
       </ModalSheet>

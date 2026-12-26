@@ -79,10 +79,10 @@ export default function SplitPayConfirmPinScreen() {
       </View>
 
       <PineCard style={{ gap: 8 }}>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 10, letterSpacing: 1.1, color: tokens.inkOnDarkMuted }}>
+        <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.inkOnDarkMuted }}>
           RECIPIENT
         </Text>
-        <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 15, color: tokens.inkOnDark }, TABULAR_NUMS]}>
+        <Text style={[{ fontFamily: FONTS.monoMedium, fontSize: 16, color: tokens.inkOnDark }, TABULAR_NUMS]}>
           {splitPay.recipientLabel}
         </Text>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingTop: 4 }}>

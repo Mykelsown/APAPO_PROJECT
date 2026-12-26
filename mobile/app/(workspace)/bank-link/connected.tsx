@@ -21,16 +21,16 @@ export default function BankConnectedScreen() {
       </View>
 
       <PineCard style={{ gap: 8 }}>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 11, letterSpacing: 1.1, color: tokens.mint }}>
+        <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.mint }}>
           {(bankLink.selectedBank || 'BANK').toUpperCase()} · CONSENT ACTIVE
         </Text>
-        <Text style={[{ fontFamily: FONTS.monoRegular, fontSize: 14, color: '#ffffff' }, TABULAR_NUMS]}>
+        <Text style={[{ fontFamily: FONTS.regular, fontSize: 14, color: '#ffffff' }, TABULAR_NUMS]}>
           Account {bankLink.linkedAccountNumber || '••••'}
         </Text>
       </PineCard>
 
       <Card subtle style={{ gap: 4 }}>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 14, color: tokens.ink }}>Your bank is ready</Text>
+        <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }}>Your bank is ready</Text>
         <Text style={{ fontFamily: FONTS.regular, fontSize: 13, lineHeight: 19, color: tokens.inkMuted }}>
           From the dashboard you can check balances and activity or link another bank.
         </Text>

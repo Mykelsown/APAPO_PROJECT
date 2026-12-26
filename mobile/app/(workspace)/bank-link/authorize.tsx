@@ -56,7 +56,7 @@ export default function AuthorizeBankScreen() {
       </View>
 
       <Card subtle style={{ gap: 6 }}>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 15, color: tokens.ink }}>
+        <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>
           Secure Open Banking authorization
         </Text>
         <Text style={{ fontFamily: FONTS.regular, fontSize: 13, lineHeight: 19, color: tokens.inkMuted }}>

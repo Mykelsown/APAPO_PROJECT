@@ -190,11 +190,11 @@ export default function DashboardScreen() {
                 paddingVertical: 4,
               }}
             >
-              <Text style={{ fontFamily: FONTS.bold, fontSize: 10, letterSpacing: 1.1, color: tokens.mint }}>
+              <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.mint }}>
                 GET STARTED
               </Text>
             </View>
-            <Text style={{ fontFamily: FONTS.bold, fontSize: 26, lineHeight: 31, color: '#ffffff' }}>
+            <Text style={{ fontFamily: FONTS.display, fontSize: 28, lineHeight: 31, color: '#ffffff' }}>
               Link your first bank
             </Text>
             <Text style={{ fontFamily: FONTS.regular, fontSize: 14, lineHeight: 20, color: tokens.inkOnDarkMuted }}>
@@ -210,7 +210,7 @@ export default function DashboardScreen() {
           </PineCard>
 
           <Card style={{ gap: 12 }}>
-            <Text style={{ fontFamily: FONTS.bold, fontSize: 16, color: tokens.ink }}>How Apapo works</Text>
+            <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>How Apapo works</Text>
             {[
               ['01', 'Link banks', 'Read-only Open Banking consent revocable anytime'],
               ['02', 'Split-Pay', 'Combine balances across multiple banks in one transfer'],
@@ -226,12 +226,12 @@ export default function DashboardScreen() {
                   padding: 12,
                 }}
               >
-                <Text style={[{ fontFamily: FONTS.monoBold, fontSize: 12, color: tokens.teal }, TABULAR_NUMS]}>
+                <Text style={[{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.teal }, TABULAR_NUMS]}>
                   {num}
                 </Text>
                 <View style={{ flex: 1, gap: 2 }}>
-                  <Text style={{ fontFamily: FONTS.bold, fontSize: 13, color: tokens.ink }}>{title}</Text>
-                  <Text style={{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkMuted }}>{desc}</Text>
+                  <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }}>{title}</Text>
+                  <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>{desc}</Text>
                 </View>
               </View>
             ))}
@@ -243,10 +243,10 @@ export default function DashboardScreen() {
           <PineCard style={{ gap: 10 }}>
             <Text
               style={{
-                fontFamily: FONTS.bold,
-                fontSize: 11,
-                letterSpacing: 1.1,
-                textTransform: 'uppercase',
+                fontFamily: FONTS.semibold,
+                fontSize: 13,
+
+
                 color: tokens.mint,
               }}
             >
@@ -257,8 +257,8 @@ export default function DashboardScreen() {
                 testID="dashboard-single-balance"
                 style={[
                   {
-                    fontFamily: FONTS.monoMedium,
-                    fontSize: 34,
+                    fontFamily: FONTS.semibold,
+                    fontSize: 32,
                     lineHeight: 41,
                     letterSpacing: -1,
                     color: '#ffffff',
@@ -296,7 +296,7 @@ export default function DashboardScreen() {
         /* Multi-Bank Money Map (1052:718) */
         <PineCard style={{ gap: 14 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-            <Text style={{ fontFamily: FONTS.bold, fontSize: 20, color: '#ffffff' }}>Money Map</Text>
+            <Text style={{ fontFamily: FONTS.display, fontSize: 20, color: '#ffffff' }}>Money Map</Text>
             <View
               style={{
                 backgroundColor: tokens.pineTile,
@@ -305,7 +305,7 @@ export default function DashboardScreen() {
                 paddingVertical: 4,
               }}
             >
-              <Text style={[{ fontFamily: FONTS.semibold, fontSize: 11, color: tokens.mint }, TABULAR_NUMS]}>
+              <Text style={[{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.mint }, TABULAR_NUMS]}>
                 {syncedPct}% synced
               </Text>
             </View>
@@ -314,10 +314,10 @@ export default function DashboardScreen() {
           <View style={{ gap: 4 }}>
             <Text
               style={{
-                fontFamily: FONTS.bold,
-                fontSize: 10,
-                letterSpacing: 1.1,
-                textTransform: 'uppercase',
+                fontFamily: FONTS.semibold,
+                fontSize: 13,
+
+
                 color: tokens.inkOnDarkMuted,
               }}
             >
@@ -328,7 +328,7 @@ export default function DashboardScreen() {
                 testID="dashboard-total-balance"
                 style={[
                   {
-                    fontFamily: FONTS.monoMedium,
+                    fontFamily: FONTS.semibold,
                     fontSize: 32,
                     lineHeight: 38,
                     letterSpacing: -1.15,
@@ -376,13 +376,13 @@ export default function DashboardScreen() {
                     <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: '#ffffff' }}>
                       {b.bank_name}
                     </Text>
-                    <Text style={[{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkOnDarkMuted }, TABULAR_NUMS]}>
+                    <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }, TABULAR_NUMS]}>
                       {b.unavailable ? 'Temporarily unavailable' : `${pct}% of linked balances`}
                     </Text>
                   </View>
                   <Text
                     style={[
-                      { fontFamily: FONTS.monoMedium, fontSize: 14, color: '#ffffff' },
+                      { fontFamily: FONTS.semibold, fontSize: 14, color: '#ffffff' },
                       TABULAR_NUMS,
                     ]}
                   >
@@ -405,7 +405,7 @@ export default function DashboardScreen() {
 
       {/* Recent Activity */}
       <Card style={{ gap: 10 }}>
-        <Text style={{ fontFamily: FONTS.bold, fontSize: 17, color: tokens.ink }}>Recent activity</Text>
+        <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>Recent activity</Text>
         {feed.length === 0 ? (
           <Text style={{ fontFamily: FONTS.regular, fontSize: 14, lineHeight: 20, color: tokens.inkMuted }}>
             {bankCards.length === 1
@@ -434,7 +434,7 @@ export default function DashboardScreen() {
                   <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }} numberOfLines={1}>
                     {row.counterparty || row.category}
                   </Text>
-                  <Text style={{ fontFamily: FONTS.regular, fontSize: 12, color: tokens.inkMuted }}>
+                  <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
                     {row.bank_name} · {row.category}
                     {row.created_at ? ` · ${timeAgo(row.created_at)}` : ''}
                   </Text>
@@ -442,7 +442,7 @@ export default function DashboardScreen() {
                 <Text
                   style={[
                     {
-                      fontFamily: FONTS.monoMedium,
+                      fontFamily: FONTS.semibold,
                       fontSize: 14,
                       color: incoming ? tokens.teal : tokens.ink,
                     },
@@ -465,7 +465,7 @@ export default function DashboardScreen() {
       >
         {selectedTx ? (
           <View style={{ gap: 10 }}>
-            <Text style={[{ fontFamily: FONTS.monoBold, fontSize: 22, color: tokens.ink }, TABULAR_NUMS]}>
+            <Text style={[{ fontFamily: FONTS.display, fontSize: 20, color: tokens.ink }, TABULAR_NUMS]}>
               {formatKobo(selectedTx.amount_kobo, hideBalance)}
             </Text>
             <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: tokens.ink }}>
