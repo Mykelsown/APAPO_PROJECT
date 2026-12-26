@@ -548,5 +548,20 @@ describe('createRealApi', () => {
     expect(fetchFn).toHaveBeenCalledTimes(1)
     expect(onUnauthorized).not.toHaveBeenCalled()
   })
+
+  it('clears storage and invokes onUnauthorized on 401 invalid_token when no refresh token is stored', async () => {
+    const storage = makeStorage({ access: 'expired_tok' })
+    const onUnauthorized = vi.fn()
+    const fetchFn = vi.fn(async () =>
+      jsonResponse(401, { error: { code: 'invalid_token', message: 'Your session has expired.' } }),
+    )
+    const api = createRealApi({ baseUrl: 'http://localhost:8080', storage, fetchFn, onUnauthorized })
+
+    await expect(api.accounts.list()).rejects.toMatchObject({ code: 'UNAUTHORIZED', status: 401 })
+    expect(fetchFn).toHaveBeenCalledTimes(1)
+    expect(storage.clears).toBe(1)
+    expect(storage.get()).toBeNull()
+    expect(onUnauthorized).toHaveBeenCalledTimes(1)
+  })
 })
 

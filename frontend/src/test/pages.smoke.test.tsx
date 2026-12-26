@@ -125,6 +125,20 @@ describe('Dashboard', () => {
     expect(screen.getByText('Showing 1 of 1')).toBeInTheDocument()
     expect(screen.getByText('Split-Receive to Delta Trust Bank')).toBeInTheDocument()
   })
+
+  it('redirects to sign-in when unauthenticated or when the session expires', async () => {
+    session.clear()
+    const first = renderApp('/')
+    expect(await screen.findByRole('heading', { name: /welcome back/i }, SLOW)).toBeInTheDocument()
+    expect(screen.queryByText(/your session has ended/i)).not.toBeInTheDocument()
+    first.unmount()
+
+    session.set('test-token')
+    renderApp('/')
+    expect(await screen.findByText(/money map/i, {}, SLOW)).toBeInTheDocument()
+    window.dispatchEvent(new CustomEvent('apapo:unauthorized'))
+    expect(await screen.findByRole('heading', { name: /welcome back/i }, SLOW)).toBeInTheDocument()
+  })
 })
 
 describe('Analytics (spending charts)', () => {

@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
-import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import { useTheme } from '../context/useTheme'
 import { ApapoLogo } from './ApapoLogo'
@@ -119,6 +119,16 @@ export function Layout() {
       return location.pathname === '/' || Boolean(item.aliases?.includes(location.pathname))
     }
     return location.pathname === item.to || Boolean(item.aliases?.some((a) => location.pathname.startsWith(a)))
+  }
+
+  const isPublicLayoutRoute =
+    location.pathname === '/demo' ||
+    location.pathname.startsWith('/demo/') ||
+    location.pathname === '/dev' ||
+    location.pathname.startsWith('/dev/')
+
+  if (!isAuthenticated && !isPublicLayoutRoute) {
+    return <Navigate to="/signin" replace />
   }
 
   return (
