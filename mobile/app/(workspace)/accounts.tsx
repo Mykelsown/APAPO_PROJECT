@@ -255,9 +255,14 @@ export default function LinkedAccountsScreen() {
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
             <View>
               <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>{r.bank_name}</Text>
-              <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }, TABULAR_NUMS]}>
-                Account {r.masked_number} · Consent revoked
-              </Text>
+              <View style={{ gap: 2 }}>
+                <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }, TABULAR_NUMS]}>
+                  Account {r.masked_number}
+                </Text>
+                <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
+                  Consent revoked
+                </Text>
+              </View>
             </View>
             <Pressable
               accessibilityRole="button"

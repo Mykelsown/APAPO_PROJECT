@@ -295,9 +295,14 @@ export default function AnalyticsScreen() {
               stats.bankComparisonStats.map((b) => (
                 <View key={b.bankName} style={{ gap: 4 }}>
                   <Text style={{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }}>{b.bankName}</Text>
-                  <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }, TABULAR_NUMS]}>
-                    In {formatKobo(b.inflowKobo, hideBalance)} · Out {formatKobo(b.outflowKobo, hideBalance)}
-                  </Text>
+                  <View style={{ flexDirection: 'row', gap: 16 }}>
+                    <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }, TABULAR_NUMS]}>
+                      In {formatKobo(b.inflowKobo, hideBalance)}
+                    </Text>
+                    <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }, TABULAR_NUMS]}>
+                      Out {formatKobo(b.outflowKobo, hideBalance)}
+                    </Text>
+                  </View>
                 </View>
               ))
             )}
@@ -340,9 +345,14 @@ export default function AnalyticsScreen() {
       {/* Habits & recurring */}
       <Card style={{ gap: 8 }}>
         <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>Spending habits</Text>
-        <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
-          Weekend share: {stats.weekendVsWeekday.weekendPercent}% · Weekday share: {stats.weekendVsWeekday.weekdayPercent}%
-        </Text>
+        <View style={{ gap: 2 }}>
+          <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
+            Weekend share: {stats.weekendVsWeekday.weekendPercent}%
+          </Text>
+          <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
+            Weekday share: {stats.weekendVsWeekday.weekdayPercent}%
+          </Text>
+        </View>
         {stats.recurringCharges.map((r) => (
           <View key={r.name} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.ink }}>
@@ -419,7 +429,10 @@ export default function AnalyticsScreen() {
                 {row.counterparty || row.category}
               </Text>
               <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.teal }}>
-                {row.category} · {row.bank_name}
+                {row.category}
+              </Text>
+              <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
+                {row.bank_name}
               </Text>
             </View>
             <Text style={[{ fontFamily: FONTS.semibold, fontSize: 13, color: tokens.ink }, TABULAR_NUMS]}>

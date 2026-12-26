@@ -151,7 +151,7 @@ export default function SplitPayResultScreen() {
           testID="reversal-complete-banner"
           tone="mint"
           title="Reversal complete"
-          body={`Total refunded: ${formatKobo(totalRefunded)} · Net debit after reversal: ₦0.00`}
+          body={`Total refunded: ${formatKobo(totalRefunded)}\nNet debit after reversal: ₦0.00`}
         />
 
         <Card style={{ gap: 10 }}>
@@ -250,7 +250,7 @@ export default function SplitPayResultScreen() {
               TABULAR_NUMS,
             ]}
           >
-            Receipt · {paymentId}
+            Receipt reference: {paymentId}
           </Text>
         </Card>
 

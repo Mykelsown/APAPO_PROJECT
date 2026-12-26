@@ -372,7 +372,7 @@ describe('Split-Pay & Split-Receive advanced states', () => {
 
     // Cached target shows clean label; uncached masked target shows re-enter NUBAN prompt
     expect(await findByText('Reserve Alpha (harbor)')).toBeTruthy()
-    expect(await findByText(/Reserve Beta \(savanna\) · \*\*\*\*\*\*0022 \(re-enter NUBAN\)/)).toBeTruthy()
+    expect(await findByText(/Reserve Beta \(savanna\) — \*\*\*\*\*\*0022 \(re-enter NUBAN\)/)).toBeTruthy()
 
     // Trying to save while uncached masked target exists is blocked before calling PUT
     await fireEvent.changeText(getByTestId('receive-pin-input'), '4821')

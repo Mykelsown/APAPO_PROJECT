@@ -232,7 +232,7 @@ export default function SplitReceiveScreen() {
     if (!d.beneficiary) return 'External account'
     const isMasked = !/^\d{10}$/.test(d.beneficiary.account_number)
     return showMaskedHint && isMasked
-      ? `${d.beneficiary.account_name} (${d.beneficiary.bank_code}) · ${d.beneficiary.account_number} (re-enter NUBAN)`
+      ? `${d.beneficiary.account_name} (${d.beneficiary.bank_code}) — ${d.beneficiary.account_number} (re-enter NUBAN)`
       : `${d.beneficiary.account_name} (${d.beneficiary.bank_code})`
   }
 
@@ -718,7 +718,7 @@ export default function SplitReceiveScreen() {
               <View>
                 <Text style={{ fontFamily: FONTS.semibold, fontSize: 14, color: '#ffffff' }}>Retained in account</Text>
                 <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }, TABULAR_NUMS]}>
-                  {destinations.length === 0 ? '100% · no destinations configured' : `${retainedPct}% retained`}
+                  {destinations.length === 0 ? '100% (no destinations configured)' : `${retainedPct}% retained`}
                 </Text>
               </View>
               <Text style={[{ fontFamily: FONTS.semibold, fontSize: 14, color: '#ffffff' }, TABULAR_NUMS]}>
@@ -839,9 +839,14 @@ export default function SplitReceiveScreen() {
                       <Text style={[{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }, TABULAR_NUMS]}>
                         {formatKobo(run.amount_kobo)}
                       </Text>
-                      <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
-                        {run.state} · {timeAgo(run.received_at)}
-                      </Text>
+                      <View style={{ gap: 1 }}>
+                        <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
+                          {run.state}
+                        </Text>
+                        <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }}>
+                          {timeAgo(run.received_at)}
+                        </Text>
+                      </View>
                     </View>
                     <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.teal }, TABULAR_NUMS]}>
                       {run.id}
@@ -912,9 +917,14 @@ export default function SplitReceiveScreen() {
                     {c.balanced ? 'Balanced' : c.run_state}
                   </Text>
                 </View>
-                <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }, TABULAR_NUMS]}>
-                  Sent {formatKobo(c.sent_kobo)} · Kept {formatKobo(c.kept_kobo)} · Held {formatKobo(c.held_kobo)}
-                </Text>
+                <View style={{ gap: 2 }}>
+                  <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }, TABULAR_NUMS]}>
+                    Sent {formatKobo(c.sent_kobo)}
+                  </Text>
+                  <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkMuted }, TABULAR_NUMS]}>
+                    Kept {formatKobo(c.kept_kobo)}  Held {formatKobo(c.held_kobo)}
+                  </Text>
+                </View>
               </Card>
             ))
           )}

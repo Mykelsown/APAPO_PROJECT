@@ -9,9 +9,9 @@ import { useTheme } from '../../../src/context/ThemeContext.tsx'
 import { FONTS, TABULAR_NUMS } from '../../../src/theme/tokens.ts'
 
 const DEFAULT_SCOPES = [
-  { id: 'accounts', label: 'Account details · Identify the account you choose.' },
-  { id: 'balances', label: 'Balances · See available funds in Apapo.' },
-  { id: 'transactions', label: 'Transactions · Show activity from the linked account.' },
+  { id: 'accounts', label: 'Account details\nIdentify the account you choose.' },
+  { id: 'balances', label: 'Balances\nSee available funds in Apapo.' },
+  { id: 'transactions', label: 'Transactions\nShow activity from the linked account.' },
 ]
 
 export default function ReviewConsentScreen() {
@@ -48,14 +48,20 @@ export default function ReviewConsentScreen() {
         <Text style={[{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.mint }, TABULAR_NUMS]}>
           Open Banking Nigeria consent
         </Text>
-        <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }}>
-          {durationDays}-day consent · Revocable at any time
-        </Text>
+        <View style={{ gap: 2 }}>
+          <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }}>
+            {durationDays}-day consent
+          </Text>
+          <Text style={{ fontFamily: FONTS.regular, fontSize: 13, color: tokens.inkOnDarkMuted }}>
+            Revocable at any time
+          </Text>
+        </View>
       </PineCard>
 
       <View style={{ gap: 10 }}>
         {scopes.map((s) => {
-          const [title, desc] = s.label.includes('·') ? s.label.split('·').map((x) => x.trim()) : [s.id, s.label]
+          const parts = s.label.includes('\n') ? s.label.split('\n') : s.label.split('·')
+          const [title, desc] = parts.length > 1 ? [parts[0].trim(), parts.slice(1).join(' ').trim()] : [s.id, s.label]
           return (
             <Card key={s.id} style={{ gap: 4 }}>
               <Text style={{ fontFamily: FONTS.semibold, fontSize: 16, color: tokens.ink }}>{title}</Text>
