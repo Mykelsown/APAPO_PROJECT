@@ -79,7 +79,8 @@ interface WirePayment {
   id: string
   state: PaymentState
   message: string
-  legs: { account_id: string; bank_code: string; amount_kobo: number; fee_kobo: number; state: PaymentLeg['state'] }[]
+  total_fee_kobo?: number
+  legs: { account_id: string; bank_code: string; amount_kobo: number; fee_kobo?: number; state: PaymentLeg['state'] }[]
 }
 interface WireShift {
   category: string
@@ -439,12 +440,14 @@ export function createRealApi(config: ApiClientConfig): Api {
             account_id: l.account_id,
             bank_name: await bankName(l.bank_code),
             amount_kobo: l.amount_kobo,
+            ...(l.fee_kobo !== undefined ? { fee_kobo: l.fee_kobo } : {}),
             state: l.state,
           })),
         )
         return {
           payment_id: r.id,
           state: r.state,
+          ...(r.total_fee_kobo !== undefined ? { total_fee_kobo: r.total_fee_kobo } : {}),
           legs,
           message: r.message,
           reversal_attempt_count: r.reversal_attempt_count,

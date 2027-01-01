@@ -63,7 +63,16 @@ export function installMockBackendFetch(opts: MockFetchOptions = {}) {
     active: true,
   }
 
-  const payments = new Map<string, { amount_kobo: number; failed: boolean }>()
+  const bankFeeKobo: Record<string, number> = { apex: 1_000, delta: 500, savanna: 1_000, harbor: 2_500 }
+
+  interface StoredLeg {
+    account_id: string
+    bank_code: string
+    bank_name: string
+    amount_kobo: number
+    fee_kobo: number
+  }
+  const payments = new Map<string, { amount_kobo: number; total_fee_kobo: number; legs: StoredLeg[]; failed: boolean }>()
 
   const accounts = [
     { id: 'acc_apex_1', link_id: 'lnk_1', bank_code: 'apex', bank_name: 'Apex Bank', account_number: '******3241', balance_kobo: 7_000_000 },
@@ -71,6 +80,76 @@ export function installMockBackendFetch(opts: MockFetchOptions = {}) {
     { id: 'acc_savanna_1', link_id: 'lnk_3', bank_code: 'savanna', bank_name: 'Savanna Bank', account_number: '******4190', balance_kobo: 4_000_000 },
     { id: 'acc_harbor_1', link_id: 'lnk_4', bank_code: 'harbor', bank_name: 'Harbor MFB', account_number: '******7734', balance_kobo: 3_000_000 },
   ]
+
+  function planLegs(
+    amount: number,
+    customLegs?: { account_id?: string; amount_kobo?: number }[],
+  ): { legs: StoredLeg[]; error?: Response } {
+    if (customLegs !== undefined) {
+      if (!Array.isArray(customLegs) || customLegs.length === 0) {
+        return { legs: [], error: json({ error: { code: 'invalid_legs', message: 'Provide at least one funding leg.' } }, 400) }
+      }
+      const seen = new Set<string>()
+      let sum = 0
+      const out: StoredLeg[] = []
+      for (const reqLeg of customLegs) {
+        const id = String(reqLeg.account_id ?? '')
+        const amt = Number(reqLeg.amount_kobo ?? 0)
+        if (!id || amt <= 0 || seen.has(id)) {
+          return { legs: [], error: json({ error: { code: 'invalid_legs', message: 'Each leg must be a unique linked account with a positive amount.' } }, 400) }
+        }
+        seen.add(id)
+        sum += amt
+        const acct = accounts.find((a) => a.id === id)
+        if (!acct) {
+          return { legs: [], error: json({ error: { code: 'invalid_account', message: 'Every chosen account must belong to you and have an active bank link.' } }, 422) }
+        }
+        const fee = bankFeeKobo[acct.bank_code] ?? 1_000
+        const spendable = Math.max(0, acct.balance_kobo - fee)
+        if (amt > spendable) {
+          return {
+            legs: [],
+            error: json(
+              {
+                error: {
+                  code: 'insufficient_funds',
+                  message: `${acct.bank_name} cannot cover its chosen share plus the transfer fee.`,
+                  details: { account_id: acct.id, spendable_kobo: spendable, shortfall_kobo: amt - spendable },
+                },
+              },
+              422,
+            ),
+          }
+        }
+        out.push({ account_id: acct.id, bank_code: acct.bank_code, bank_name: acct.bank_name, amount_kobo: amt, fee_kobo: fee })
+      }
+      if (sum !== amount) {
+        return { legs: [], error: json({ error: { code: 'invalid_legs', message: 'The split shares must add up to the exact payment amount.' } }, 400) }
+      }
+      return { legs: out }
+    }
+
+    const available = accounts.reduce((s, a) => s + a.balance_kobo, 0)
+    if (amount > available) {
+      return { legs: [], error: json({ error: { code: 'INSUFFICIENT_FUNDS', message: 'Combined balance is too low for this transfer.' } }, 422) }
+    }
+    const auto: StoredLeg[] = []
+    let left = amount
+    for (const a of accounts) {
+      if (left <= 0) break
+      const fee = bankFeeKobo[a.bank_code] ?? 1_000
+      const spendable = Math.max(0, a.balance_kobo - fee)
+      const take = Math.min(spendable, left)
+      if (take > 0) {
+        auto.push({ account_id: a.id, bank_code: a.bank_code, bank_name: a.bank_name, amount_kobo: take, fee_kobo: fee })
+        left -= take
+      }
+    }
+    if (left > 0) {
+      return { legs: [], error: json({ error: { code: 'INSUFFICIENT_FUNDS', message: 'Combined balance is too low for this transfer.' } }, 422) }
+    }
+    return { legs: auto }
+  }
 
   const feedItems = [
     {
@@ -201,24 +280,17 @@ export function installMockBackendFetch(opts: MockFetchOptions = {}) {
     if (pathname === '/api/splitpay/preview') {
       const amount = Number(body.amount_kobo ?? 0)
       const recipient = (body.recipient ?? {}) as { account_number?: string }
-      const available = accounts.reduce((s, a) => s + a.balance_kobo, 0)
-      if (amount > available) {
-        return json({ error: { code: 'INSUFFICIENT_FUNDS', message: 'Combined balance is too low for this transfer.' } }, 422)
-      }
+      const customLegs = body.legs as { account_id?: string; amount_kobo?: number }[] | undefined
+      const { legs, error } = planLegs(amount, customLegs)
+      if (error) return error
       const isHigh = recipient.account_number === '9000000001'
-      const legs =
-        amount >= 14_000_000
-          ? [
-              { account_id: 'acc_apex_1', bank_name: 'Apex Bank', amount_kobo: 7_000_000, fee_kobo: 5_000 },
-              { account_id: 'acc_delta_1', bank_name: 'Delta Trust Bank', amount_kobo: 6_000_000, fee_kobo: 5_000 },
-              { account_id: 'acc_savanna_1', bank_name: 'Savanna Bank', amount_kobo: amount - 13_000_000, fee_kobo: 5_000 },
-            ]
-          : [{ account_id: 'acc_apex_1', bank_name: 'Apex Bank', amount_kobo: amount, fee_kobo: 2_500 }]
+      const totalFee = legs.reduce((s, l) => s + l.fee_kobo, 0)
       return json({
         flags: [],
-        legs,
+        legs: legs.map((l) => ({ account_id: l.account_id, bank_name: l.bank_name, amount_kobo: l.amount_kobo, fee_kobo: l.fee_kobo })),
         amount_kobo: amount,
-        total_fee_kobo: legs.reduce((s, l) => s + l.fee_kobo, 0),
+        total_fee_kobo: totalFee,
+        total_debit_kobo: amount + totalFee,
         risk: {
           tier: isHigh ? 'high' : 'low',
           reasons: isHigh ? ['reported_by_multiple_people'] : ['no_reports_and_no_warning_signs'],
@@ -228,35 +300,51 @@ export function installMockBackendFetch(opts: MockFetchOptions = {}) {
 
     if (pathname === '/api/splitpay/execute') {
       const amount = Number(body.amount_kobo ?? 0)
+      const customLegs = body.legs as { account_id?: string; amount_kobo?: number }[] | undefined
+      const { legs, error } = planLegs(amount, customLegs)
+      if (error) return error
+      const totalFee = legs.reduce((s, l) => s + l.fee_kobo, 0)
       const id = `PAY-${payments.size + 1}`
-      payments.set(id, { amount_kobo: amount, failed: failureMode })
-      return json({ id, state: 'planned', message: 'Starting payment', legs: [] })
+      payments.set(id, { amount_kobo: amount, total_fee_kobo: totalFee, legs, failed: failureMode })
+      return json({ id, state: 'planned', total_fee_kobo: totalFee, message: 'Starting payment', legs: [] })
     }
 
     if (pathname.startsWith('/api/splitpay/')) {
       const id = pathname.split('/').pop()!
-      const p = payments.get(id) ?? { amount_kobo: 15_000_000, failed: failureMode }
+      const fallback = planLegs(15_000_000).legs
+      const p = payments.get(id) ?? {
+        amount_kobo: 15_000_000,
+        total_fee_kobo: fallback.reduce((s, l) => s + l.fee_kobo, 0),
+        legs: fallback,
+        failed: failureMode,
+      }
       if (p.failed) {
         return json({
           id,
           state: 'rolled_back',
+          total_fee_kobo: p.total_fee_kobo,
           message: 'We reversed the earlier steps. Your money is back.',
-          legs: [
-            { account_id: 'acc_apex_1', bank_code: 'apex', amount_kobo: 7_000_000, fee_kobo: 5_000, state: 'reversed' },
-            { account_id: 'acc_delta_1', bank_code: 'delta', amount_kobo: 6_000_000, fee_kobo: 5_000, state: 'reversed' },
-            { account_id: 'acc_savanna_1', bank_code: 'savanna', amount_kobo: p.amount_kobo - 13_000_000, fee_kobo: 5_000, state: 'failed' },
-          ],
+          legs: p.legs.map((l, i) => ({
+            account_id: l.account_id,
+            bank_code: l.bank_code,
+            amount_kobo: l.amount_kobo,
+            fee_kobo: l.fee_kobo,
+            state: i === p.legs.length - 1 ? 'failed' : 'reversed',
+          })),
         })
       }
       return json({
         id,
         state: 'completed',
+        total_fee_kobo: p.total_fee_kobo,
         message: 'Payment sent.',
-        legs: [
-          { account_id: 'acc_apex_1', bank_code: 'apex', amount_kobo: 7_000_000, fee_kobo: 5_000, state: 'collected' },
-          { account_id: 'acc_delta_1', bank_code: 'delta', amount_kobo: 6_000_000, fee_kobo: 5_000, state: 'collected' },
-          { account_id: 'acc_savanna_1', bank_code: 'savanna', amount_kobo: p.amount_kobo - 13_000_000, fee_kobo: 5_000, state: 'collected' },
-        ],
+        legs: p.legs.map((l) => ({
+          account_id: l.account_id,
+          bank_code: l.bank_code,
+          amount_kobo: l.amount_kobo,
+          fee_kobo: l.fee_kobo,
+          state: 'collected',
+        })),
       })
     }
 

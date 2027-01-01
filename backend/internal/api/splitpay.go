@@ -21,6 +21,11 @@ var defaultFeeKobo = map[string]int64{"apex": 1000, "delta": 500, "savanna": 100
 
 const defaultFee = 1000
 
+type shareRequest struct {
+	AccountID  string `json:"account_id"`
+	AmountKobo int64  `json:"amount_kobo"`
+}
+
 type previewRequest struct {
 	AmountKobo int64 `json:"amount_kobo"`
 	Recipient  struct {
@@ -34,10 +39,11 @@ type previewRequest struct {
 		RecipientType     string `json:"recipient_type,omitempty"`
 		MaskedDisplayName string `json:"masked_display_name,omitempty"`
 	} `json:"recipient"`
-	Strategy       string `json:"strategy"`
-	MinBalanceKobo int64  `json:"min_balance_kobo"`
-	MaxLegs        int    `json:"max_legs"`
-	PIN            string `json:"pin,omitempty"`
+	Legs           []shareRequest `json:"legs,omitempty"`
+	Strategy       string         `json:"strategy"`
+	MinBalanceKobo int64          `json:"min_balance_kobo"`
+	MaxLegs        int            `json:"max_legs"`
+	PIN            string         `json:"pin,omitempty"`
 }
 
 type previewLeg struct {
@@ -130,6 +136,38 @@ func parseRequest(w http.ResponseWriter, r *http.Request) (previewRequest, bool)
 		writeError(w, http.StatusBadRequest, "invalid_rules", "Minimum balance or leg limit is out of range.", nil)
 		return req, false
 	}
+	if req.Legs != nil {
+		if len(req.Legs) == 0 {
+			writeError(w, http.StatusBadRequest, "invalid_legs", "Provide at least one funding leg.", nil)
+			return req, false
+		}
+		seen := map[string]bool{}
+		var sum int64
+		for _, l := range req.Legs {
+			if l.AccountID == "" {
+				writeError(w, http.StatusBadRequest, "invalid_legs", "Each leg must name a linked account.", nil)
+				return req, false
+			}
+			if l.AmountKobo <= 0 {
+				writeError(w, http.StatusBadRequest, "invalid_legs", "Each leg amount must be greater than zero.", nil)
+				return req, false
+			}
+			if seen[l.AccountID] {
+				writeError(w, http.StatusBadRequest, "invalid_legs", "Each account can appear only once in a split.", nil)
+				return req, false
+			}
+			seen[l.AccountID] = true
+			if l.AmountKobo > req.AmountKobo-sum {
+				writeError(w, http.StatusBadRequest, "invalid_legs", "The split shares must add up to the exact payment amount.", nil)
+				return req, false
+			}
+			sum += l.AmountKobo
+		}
+		if sum != req.AmountKobo {
+			writeError(w, http.StatusBadRequest, "invalid_legs", "The split shares must add up to the exact payment amount.", nil)
+			return req, false
+		}
+	}
 	return req, true
 }
 
@@ -152,6 +190,45 @@ func (s *Server) planFor(w http.ResponseWriter, r *http.Request, req previewRequ
 			fee = defaultFee
 		}
 		in = append(in, planner.Account{ID: a.ID, BankCode: a.BankCode, BalanceKobo: a.BalanceKobo, FeeKobo: fee})
+	}
+
+	if len(req.Legs) > 0 {
+		maxLegs := req.MaxLegs
+		if maxLegs <= 0 {
+			maxLegs = planner.DefaultMaxLegs
+		}
+		if len(req.Legs) > maxLegs {
+			writeError(w, http.StatusUnprocessableEntity, "too_many_legs", "This payment needs more accounts than the leg limit allows.", nil)
+			return req, planner.Plan{}, nil, false
+		}
+		plan := planner.Plan{AmountKobo: req.AmountKobo}
+		for _, l := range req.Legs {
+			a, ok := byID[l.AccountID]
+			if !ok {
+				writeError(w, http.StatusUnprocessableEntity, "invalid_account",
+					"Every chosen account must belong to you and have an active bank link.",
+					map[string]any{"account_id": l.AccountID})
+				return req, planner.Plan{}, nil, false
+			}
+			fee, ok := defaultFeeKobo[a.BankCode]
+			if !ok {
+				fee = defaultFee
+			}
+			spendable := a.BalanceKobo - req.MinBalanceKobo - fee
+			if spendable < 0 {
+				spendable = 0
+			}
+			if l.AmountKobo > spendable {
+				writeError(w, http.StatusUnprocessableEntity, "insufficient_funds",
+					a.BankName+" cannot cover its chosen share plus the transfer fee.",
+					map[string]any{"account_id": a.ID, "spendable_kobo": spendable, "shortfall_kobo": l.AmountKobo - spendable})
+				return req, planner.Plan{}, nil, false
+			}
+			plan.Legs = append(plan.Legs, planner.Leg{AccountID: a.ID, BankCode: a.BankCode, AmountKobo: l.AmountKobo, FeeKobo: fee})
+			plan.TotalFeeKobo += fee
+		}
+		plan.TotalDebitKobo = plan.AmountKobo + plan.TotalFeeKobo
+		return req, plan, byID, true
 	}
 
 	plan, err := planner.Make(req.AmountKobo, in, planner.Rules{
@@ -263,6 +340,26 @@ func paymentJSON(p *payments.Payment) map[string]any {
 	}
 }
 
+func samePaymentRequest(prev *payments.Payment, req previewRequest) bool {
+	if prev.AmountKobo != req.AmountKobo ||
+		prev.Recipient.AccountNumber != req.Recipient.AccountNumber ||
+		prev.Recipient.BankCode != req.Recipient.BankCode ||
+		prev.Recipient.ApapoPhone != req.Recipient.ApapoPhone {
+		return false
+	}
+	if len(req.Legs) > 0 {
+		if len(prev.Legs) != len(req.Legs) {
+			return false
+		}
+		for i, l := range req.Legs {
+			if prev.Legs[i].AccountID != l.AccountID || prev.Legs[i].AmountKobo != l.AmountKobo {
+				return false
+			}
+		}
+	}
+	return true
+}
+
 func (s *Server) splitPayExecute(w http.ResponseWriter, r *http.Request) {
 	key := r.Header.Get("Idempotency-Key")
 	if len(key) < 8 || len(key) > 100 {
@@ -285,8 +382,7 @@ func (s *Server) splitPayExecute(w http.ResponseWriter, r *http.Request) {
 	// A retry of a known key is answered before planning, because balances have
 	// moved since the first attempt and the plan would no longer fit.
 	if prev, err := s.deps.Store.GetByKey(r.Context(), uid, key); err == nil {
-		if prev.AmountKobo != req.AmountKobo || prev.Recipient.AccountNumber != req.Recipient.AccountNumber || prev.Recipient.BankCode != req.Recipient.BankCode ||
-			prev.Recipient.ApapoPhone != req.Recipient.ApapoPhone {
+		if !samePaymentRequest(prev, req) {
 			writeError(w, http.StatusConflict, "idempotency_conflict", "This key was already used for a different payment.", nil)
 			return
 		}
@@ -319,7 +415,7 @@ func (s *Server) splitPayExecute(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		p, created, err = s.deps.Executor.Start(ctx, payments.StartInput{
-			UserID: uid, IdempotencyKey: key, Plan: plan,
+			UserID: uid, IdempotencyKey: key, Plan: plan, CustomLegs: len(req.Legs) > 0,
 			Recipient: payments.Recipient{
 				BankCode: req.Recipient.BankCode, AccountNumber: req.Recipient.AccountNumber,
 				AccountName: req.Recipient.AccountName, ApapoPhone: apapoPhone,
@@ -339,8 +435,7 @@ func (s *Server) splitPayExecute(w http.ResponseWriter, r *http.Request) {
 			// A twin request with the same key may have won the race; answer with its payment.
 			if prev, gerr := s.deps.Store.GetByKey(r.Context(), uid, key); gerr == nil {
 				p, created, err = prev, false, nil
-				if prev.AmountKobo != req.AmountKobo || prev.Recipient.AccountNumber != req.Recipient.AccountNumber || prev.Recipient.BankCode != req.Recipient.BankCode ||
-					prev.Recipient.ApapoPhone != req.Recipient.ApapoPhone {
+				if !samePaymentRequest(prev, req) {
 					err = payments.ErrIdempotencyConflict
 				}
 			} else {

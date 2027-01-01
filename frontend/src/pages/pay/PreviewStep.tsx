@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import type { Account, PreviewLeg, PreviewResponse, ShieldAlert } from '../../api/types'
+import { useEffect, useState } from 'react'
+import type { Account, PreviewLeg, PreviewResponse, ShareInput, ShieldAlert } from '../../api/types'
 import { FundingMapCard } from '../../components/pay/FundingMapCard'
 import { ScamShieldModal } from '../../components/safesend/ScamShieldModal'
 import { Button, Card, RiskBadge } from '../../components/ui'
@@ -10,67 +10,144 @@ interface Props {
   preview: PreviewResponse
   shieldAlert?: ShieldAlert | null
   recipient: string
+  isCustomized?: boolean
+  repricing?: boolean
+  repriceError?: string
+  onReprice?: (legs: ShareInput[]) => void
+  onResetAuto?: () => void
   onBack: () => void
   onShieldResolved?: () => void
-  onContinue: (updatedPreview?: PreviewResponse) => void
+  onContinue: () => void
 }
 
-function calculateNipFee(amountKobo: number): number {
-  if (amountKobo <= 0) return 0
-  if (amountKobo <= 500_000) return 1_000
-  if (amountKobo <= 5_000_000) return 2_500
-  return 5_000
-}
-
-export function PreviewStep({ accounts, preview, shieldAlert, recipient, onBack, onShieldResolved, onContinue }: Props) {
+export function PreviewStep({
+  accounts,
+  preview,
+  shieldAlert,
+  recipient,
+  isCustomized = false,
+  repricing = false,
+  repriceError,
+  onReprice,
+  onResetAuto,
+  onBack,
+  onShieldResolved,
+  onContinue,
+}: Props) {
   const [ackDuplicate, setAckDuplicate] = useState(false)
   const [ackRisk, setAckRisk] = useState(false)
   const [showShield, setShowShield] = useState(false)
   const [isWaterfall, setIsWaterfall] = useState(false)
-  const [legs, setLegs] = useState<PreviewLeg[]>(() => preview.legs.map((l) => ({ ...l })))
+  const [draftAmounts, setDraftAmounts] = useState<Record<string, number>>(() =>
+    Object.fromEntries(preview.legs.map((l) => [l.account_id, l.amount_kobo])),
+  )
 
   const high = preview.risk_tier === 'high'
   const unknown = preview.risk_tier === 'unknown'
   const targetTotal = preview.total_amount_kobo
+  const stepSize = targetTotal % 100 === 0 ? 100 : 1
 
-  const currentTotal = legs.reduce((s, l) => s + l.amount_kobo, 0)
-  const currentFee = legs.reduce((s, l) => s + l.fee_kobo, 0)
-  const isBalanced = currentTotal === targetTotal
-  const blocked = (preview.duplicate_warning && !ackDuplicate) || (high && !ackRisk) || !isBalanced
-  const grand = currentTotal + currentFee
+  const previewLegById = new Map(preview.legs.map((l) => [l.account_id, l]))
+  const accountById = new Map(accounts.map((a) => [a.account_id, a]))
 
-  function handleSlider(index: number, newKobo: number) {
-    if (legs.length === 2) {
-      const otherIndex = index === 0 ? 1 : 0
-      const clampedNew = Math.max(0, Math.min(targetTotal, newKobo))
-      const complementary = Math.max(0, targetTotal - clampedNew)
-      setLegs((prev) => {
-        const next = [...prev]
-        next[index] = { ...next[index], amount_kobo: clampedNew, fee_kobo: calculateNipFee(clampedNew) }
-        next[otherIndex] = { ...next[otherIndex], amount_kobo: complementary, fee_kobo: calculateNipFee(complementary) }
-        return next
-      })
-    } else {
-      setLegs((prev) =>
-        prev.map((l, i) => (i === index ? { ...l, amount_kobo: newKobo, fee_kobo: calculateNipFee(newKobo) } : l)),
-      )
+  // Keep preview.legs order first (preserves collector order), then any unused linked accounts.
+  const allRows: { account_id: string; bank_name: string }[] = [
+    ...preview.legs.map((l) => ({ account_id: l.account_id, bank_name: l.bank_name })),
+    ...accounts
+      .filter((a) => !previewLegById.has(a.account_id))
+      .map((a) => ({ account_id: a.account_id, bank_name: a.bank_name })),
+  ]
+
+  const displayedRows = isWaterfall
+    ? allRows
+    : preview.legs.map((l) => ({ account_id: l.account_id, bank_name: l.bank_name }))
+
+  const amountOf = (accountId: string) =>
+    isWaterfall ? (draftAmounts[accountId] ?? 0) : (previewLegById.get(accountId)?.amount_kobo ?? 0)
+
+  const draftTotal = allRows.reduce((s, r) => s + (draftAmounts[r.account_id] ?? 0), 0)
+  const nonZeroDraft: ShareInput[] = allRows
+    .map((r) => ({ account_id: r.account_id, amount_kobo: draftAmounts[r.account_id] ?? 0 }))
+    .filter((l) => l.amount_kobo > 0)
+
+  const isBalanced = !isWaterfall || draftTotal === targetTotal
+  const matchesPreview =
+    nonZeroDraft.length === preview.legs.length &&
+    nonZeroDraft.every((l, i) => preview.legs[i].account_id === l.account_id && preview.legs[i].amount_kobo === l.amount_kobo)
+
+  const staleQuote = isWaterfall && (!isBalanced || !matchesPreview)
+  const blocked =
+    (preview.duplicate_warning && !ackDuplicate) ||
+    (high && !ackRisk) ||
+    staleQuote ||
+    Boolean(repricing) ||
+    Boolean(repriceError)
+
+  const feePending = Boolean(repricing) || staleQuote
+  const grand = preview.total_amount_kobo + preview.total_fee_kobo
+  const activeLegCount = isWaterfall ? nonZeroDraft.length : preview.legs.length
+  const canAdjust = accounts.length > 1 || preview.legs.length > 1
+
+  const draftKey = nonZeroDraft.map((l) => `${l.account_id}:${l.amount_kobo}`).join('|')
+
+  useEffect(() => {
+    if (!isWaterfall || !isBalanced || matchesPreview || !onReprice) return
+    const timer = setTimeout(() => {
+      onReprice(nonZeroDraft)
+    }, 150)
+    return () => clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isWaterfall, isBalanced, matchesPreview, draftKey, onReprice])
+
+  function maxFor(accountId: string): number {
+    const bal = accountById.get(accountId)?.balance_kobo
+    return bal !== undefined ? Math.min(targetTotal, Math.max(0, bal)) : targetTotal
+  }
+
+  function handleSlider(accountId: string, newKobo: number) {
+    const clamped = Math.max(0, Math.min(maxFor(accountId), newKobo))
+    setDraftAmounts((prev) => {
+      if (allRows.length === 2) {
+        const otherId = allRows.find((r) => r.account_id !== accountId)?.account_id
+        if (otherId) {
+          const complementary = Math.max(0, Math.min(maxFor(otherId), targetTotal - clamped))
+          return { ...prev, [accountId]: clamped, [otherId]: complementary }
+        }
+      }
+      return { ...prev, [accountId]: clamped }
+    })
+  }
+
+  function handleToggleWaterfall() {
+    if (!isWaterfall) {
+      const next: Record<string, number> = {}
+      for (const r of allRows) next[r.account_id] = previewLegById.get(r.account_id)?.amount_kobo ?? 0
+      setDraftAmounts(next)
+      setIsWaterfall(true)
+      return
     }
+    handleResetAuto()
   }
 
   function handleResetAuto() {
-    setLegs(preview.legs.map((l) => ({ ...l })))
     setIsWaterfall(false)
+    onResetAuto?.()
+    setDraftAmounts(Object.fromEntries(preview.legs.map((l) => [l.account_id, l.amount_kobo])))
   }
 
   function handleProceed() {
     if (blocked) return
-    onContinue({
-      ...preview,
-      legs,
-      total_amount_kobo: currentTotal,
-      total_fee_kobo: currentFee,
-    })
+    onContinue()
   }
+
+  const mapLegs: PreviewLeg[] = isWaterfall
+    ? nonZeroDraft.map((l) => ({
+        account_id: l.account_id,
+        bank_name: accountById.get(l.account_id)?.bank_name ?? previewLegById.get(l.account_id)?.bank_name ?? l.account_id,
+        amount_kobo: l.amount_kobo,
+        fee_kobo: previewLegById.get(l.account_id)?.fee_kobo ?? 0,
+      }))
+    : preview.legs
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -168,18 +245,29 @@ export function PreviewStep({ accounts, preview, shieldAlert, recipient, onBack,
 
           {/* Funding Breakdown Table */}
           <div className="space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <h3 className="type-support text-[var(--color-ink)]">
-                Paid from {legs.length} {legs.length === 1 ? 'account' : 'accounts'}
+                Paid from {activeLegCount} {activeLegCount === 1 ? 'account' : 'accounts'}
               </h3>
-              {legs.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() => (isWaterfall ? handleResetAuto() : setIsWaterfall(true))}
-                  className="type-support text-[var(--color-teal)] hover:underline cursor-pointer"
-                >
-                  {isWaterfall ? 'Reset to Auto' : 'Adjust Waterfall'}
-                </button>
+              {canAdjust && (
+                <div className="flex items-center gap-3">
+                  {!isWaterfall && isCustomized && (
+                    <button
+                      type="button"
+                      onClick={handleResetAuto}
+                      className="type-support text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] hover:underline cursor-pointer"
+                    >
+                      Reset to Auto
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleToggleWaterfall}
+                    className="type-support text-[var(--color-teal)] hover:underline cursor-pointer"
+                  >
+                    {isWaterfall ? 'Reset to Auto' : 'Adjust Waterfall'}
+                  </button>
+                </div>
               )}
             </div>
 
@@ -189,38 +277,61 @@ export function PreviewStep({ accounts, preview, shieldAlert, recipient, onBack,
                 <span className="text-right">Planned debit</span>
               </div>
               <div className="divide-y divide-[var(--color-border-card)]">
-                {legs.map((l, idx) => (
-                  <div key={l.account_id} className="px-3.5 py-3 space-y-2">
-                    <div className="type-support flex items-center justify-between">
-                      <div>
-                        <p className="text-[var(--color-ink)] font-semibold">{l.bank_name}</p>
-                        <p className="type-support text-[var(--color-ink-muted)]">
-                          Fee {formatKobo(l.fee_kobo)} ({targetTotal > 0 ? Math.round((l.amount_kobo / targetTotal) * 100) : 0}%)
+                {displayedRows.map((row) => {
+                  const amount = amountOf(row.account_id)
+                  const backendLeg = previewLegById.get(row.account_id)
+                  const pct = targetTotal > 0 ? Math.round((amount / targetTotal) * 100) : 0
+                  const feeText =
+                    amount === 0
+                      ? formatKobo(0)
+                      : backendLeg && backendLeg.amount_kobo === amount && !repricing
+                        ? formatKobo(backendLeg.fee_kobo)
+                        : backendLeg && !feePending
+                          ? formatKobo(backendLeg.fee_kobo)
+                          : 'Updating fee…'
+                  return (
+                    <div key={row.account_id} className="px-3.5 py-3 space-y-2">
+                      <div className="type-support flex items-center justify-between">
+                        <div>
+                          <p className="text-[var(--color-ink)] font-semibold">{row.bank_name}</p>
+                          <p className="type-support text-[var(--color-ink-muted)]">
+                            {amount === 0
+                              ? 'Not used'
+                              : feeText === 'Updating fee…'
+                                ? `${feeText} (${pct}%)`
+                                : `Fee ${feeText} (${pct}%)`}
+                          </p>
+                        </div>
+                        <p className="type-support tabular-nums text-[var(--color-ink)]">
+                          {formatKobo(amount)}
                         </p>
                       </div>
-                      <p className="type-support tabular-nums text-[var(--color-ink)]">
-                        {formatKobo(l.amount_kobo)}
-                      </p>
+                      {isWaterfall && canAdjust && (
+                        <input
+                          type="range"
+                          aria-label={`${row.bank_name} share`}
+                          min={0}
+                          max={maxFor(row.account_id)}
+                          step={stepSize}
+                          value={amount}
+                          onChange={(e) => handleSlider(row.account_id, Number(e.target.value))}
+                          className="w-full accent-[#0f766e] h-2 cursor-pointer"
+                        />
+                      )}
                     </div>
-                    {isWaterfall && legs.length > 1 && (
-                      <input
-                        type="range"
-                        min={0}
-                        max={targetTotal}
-                        step={100_000}
-                        value={l.amount_kobo}
-                        onChange={(e) => handleSlider(idx, Number(e.target.value))}
-                        className="w-full accent-[#0f766e] h-2 cursor-pointer"
-                      />
-                    )}
-                  </div>
-                ))}
+                  )
+                })}
               </div>
             </div>
 
             {!isBalanced && (
               <p role="alert" className="type-support text-[var(--color-danger)] font-semibold">
-                Split legs must equal {formatKobo(targetTotal)} (currently {formatKobo(currentTotal)}).
+                Split legs must equal {formatKobo(targetTotal)} (currently {formatKobo(draftTotal)}).
+              </p>
+            )}
+            {repriceError && (
+              <p role="alert" className="type-support text-[var(--color-danger)] font-semibold">
+                {repriceError}
               </p>
             )}
           </div>
@@ -229,15 +340,17 @@ export function PreviewStep({ accounts, preview, shieldAlert, recipient, onBack,
           <dl className="type-support space-y-1.5 rounded-[12px] bg-[var(--color-surface-subtle)] p-4">
             <div className="flex justify-between">
               <dt className="text-[var(--color-ink-muted)] font-medium">Recipient receives</dt>
-              <dd className="text-[var(--color-ink)] font-semibold tabular-nums">{formatKobo(currentTotal)}</dd>
+              <dd className="text-[var(--color-ink)] font-semibold tabular-nums">{formatKobo(targetTotal)}</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-[var(--color-ink-muted)] font-medium">Transfer fee</dt>
-              <dd className="text-[var(--color-ink)] font-semibold tabular-nums">{formatKobo(currentFee)}</dd>
+              <dd className="text-[var(--color-ink)] font-semibold tabular-nums">
+                {feePending ? 'Updating…' : formatKobo(preview.total_fee_kobo)}
+              </dd>
             </div>
             <div className="type-support flex justify-between border-t border-[var(--color-border-card)] pt-2 text-[var(--color-ink)]">
               <dt>Total to be debited</dt>
-              <dd className="tabular-nums">{formatKobo(grand)}</dd>
+              <dd className="tabular-nums">{feePending ? 'Updating…' : formatKobo(grand)}</dd>
             </div>
           </dl>
 
@@ -255,9 +368,9 @@ export function PreviewStep({ accounts, preview, shieldAlert, recipient, onBack,
       <div className="lg:col-span-5 space-y-4">
         <FundingMapCard
           accounts={accounts}
-          legs={legs}
-          totalAmountKobo={currentTotal}
-          totalFeeKobo={currentFee}
+          legs={mapLegs}
+          totalAmountKobo={targetTotal}
+          totalFeeKobo={preview.total_fee_kobo}
           mode="review"
         />
 

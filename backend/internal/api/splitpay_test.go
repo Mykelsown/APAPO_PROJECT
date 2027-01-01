@@ -547,3 +547,157 @@ func TestDemoReversalDownHoldsPaymentThenRetrySucceeds(t *testing.T) {
 		t.Fatalf("retry should finish the rollback: %v", got)
 	}
 }
+
+func TestCustomLegsPreviewExecuteAndIdempotency(t *testing.T) {
+	h, p := handler()
+	legs := `[{"account_id":"acc_delta_1","amount_kobo":5000000},{"account_id":"acc_savanna_1","amount_kobo":3500000},{"account_id":"acc_harbor_1","amount_kobo":1500000}]`
+	body := `{"amount_kobo":10000000,"legs":` + legs + `,` + recipient + `}`
+
+	rec := post(h, body)
+	if rec.Code != 200 {
+		t.Fatalf("preview status %d body %s", rec.Code, rec.Body)
+	}
+	var pv struct {
+		Legs []struct {
+			AccountID  string `json:"account_id"`
+			AmountKobo int64  `json:"amount_kobo"`
+			FeeKobo    int64  `json:"fee_kobo"`
+		} `json:"legs"`
+		TotalFee   int64 `json:"total_fee_kobo"`
+		TotalDebit int64 `json:"total_debit_kobo"`
+	}
+	json.Unmarshal(rec.Body.Bytes(), &pv)
+	if len(pv.Legs) != 3 || pv.TotalFee != 4000 || pv.TotalDebit != 10_004_000 {
+		t.Fatalf("unexpected preview: %+v", pv)
+	}
+	wantLegs := []struct {
+		id  string
+		amt int64
+		fee int64
+	}{
+		{"acc_delta_1", 5_000_000, 500},
+		{"acc_savanna_1", 3_500_000, 1000},
+		{"acc_harbor_1", 1_500_000, 2500},
+	}
+	for i, w := range wantLegs {
+		if pv.Legs[i].AccountID != w.id || pv.Legs[i].AmountKobo != w.amt || pv.Legs[i].FeeKobo != w.fee {
+			t.Fatalf("leg %d: got %+v want %+v", i, pv.Legs[i], w)
+		}
+	}
+
+	exec := execute(h, "key-custom-1", body)
+	if exec.Code != 202 {
+		t.Fatalf("execute status %d body %s", exec.Code, exec.Body)
+	}
+	var created map[string]any
+	json.Unmarshal(exec.Body.Bytes(), &created)
+	got := status(h, created["id"].(string))
+	if got["state"] != "completed" || int64(got["total_fee_kobo"].(float64)) != 4000 {
+		t.Fatalf("completed status mismatch: %v", got)
+	}
+	gotLegs := got["legs"].([]any)
+	if len(gotLegs) != 3 {
+		t.Fatalf("expected 3 legs, got %v", gotLegs)
+	}
+	for i, w := range wantLegs {
+		l := gotLegs[i].(map[string]any)
+		if l["account_id"] != w.id || int64(l["amount_kobo"].(float64)) != w.amt || int64(l["fee_kobo"].(float64)) != w.fee {
+			t.Fatalf("status leg %d: got %v want %+v", i, l, w)
+		}
+	}
+
+	wantBal := map[string]int64{
+		"acc_apex_1":    7_000_000,
+		"acc_delta_1":   1_000_000,
+		"acc_savanna_1": 1_000_000,
+		"acc_harbor_1":  500_000,
+	}
+	for id, want := range wantBal {
+		bal, err := p.GetBalance(context.Background(), id)
+		if err != nil || bal != want {
+			t.Fatalf("balance %s: got %d err %v want %d", id, bal, err, want)
+		}
+	}
+
+	// Same key and same legs returns 200 and does not move money again.
+	again := execute(h, "key-custom-1", body)
+	var dup map[string]any
+	json.Unmarshal(again.Body.Bytes(), &dup)
+	if again.Code != 200 || dup["id"] != created["id"] {
+		t.Fatalf("repeat same legs: %d %v", again.Code, dup)
+	}
+	for id, want := range wantBal {
+		bal, _ := p.GetBalance(context.Background(), id)
+		if bal != want {
+			t.Fatalf("balance changed on repeat %s: got %d want %d", id, bal, want)
+		}
+	}
+
+	// Same key with different legs (same total amount) conflicts.
+	diffLegs := `[{"account_id":"acc_delta_1","amount_kobo":4000000},{"account_id":"acc_savanna_1","amount_kobo":4500000},{"account_id":"acc_harbor_1","amount_kobo":1500000}]`
+	diffBody := `{"amount_kobo":10000000,"legs":` + diffLegs + `,` + recipient + `}`
+	if rec := execute(h, "key-custom-1", diffBody); rec.Code != 409 {
+		t.Fatalf("same key with different legs should be 409, got %d %s", rec.Code, rec.Body)
+	}
+
+	// Auto-planned execute followed by repeat with same key + different custom legs conflicts.
+	autoBody := `{"amount_kobo":5000000,` + recipient + `}`
+	if rec := execute(h, "key-auto-vs-custom", autoBody); rec.Code != 202 {
+		t.Fatalf("auto execute failed: %d %s", rec.Code, rec.Body)
+	}
+	conflictBody := `{"amount_kobo":5000000,"legs":[{"account_id":"acc_delta_1","amount_kobo":5000000}],` + recipient + `}`
+	if rec := execute(h, "key-auto-vs-custom", conflictBody); rec.Code != 409 {
+		t.Fatalf("auto key reused with different custom legs should be 409, got %d %s", rec.Code, rec.Body)
+	}
+}
+
+func TestCustomLegsValidation(t *testing.T) {
+	h, _ := handler()
+	otherToken := onboard(h, "08099990041", "22222222222", "5912")
+	send(h, "POST", "/api/banks/link", otherToken, `{"bank_code":"apex","consent":{"accepted":true,"scopes":["accounts","balances","transactions"]}}`)
+	_, otherAccts := send(h, "GET", "/api/accounts", otherToken, "")
+	otherAcctID := otherAccts["accounts"].([]any)[0].(map[string]any)["id"].(string)
+
+	tests := []struct {
+		name, body string
+		status     int
+		code       string
+	}{
+		{"empty legs", `{"amount_kobo":100000,"legs":[],` + recipient + `}`, 400, "invalid_legs"},
+		{"sum mismatch", `{"amount_kobo":100000,"legs":[{"account_id":"acc_apex_1","amount_kobo":50000}],` + recipient + `}`, 400, "invalid_legs"},
+		{"zero amount", `{"amount_kobo":100000,"legs":[{"account_id":"acc_apex_1","amount_kobo":0},{"account_id":"acc_delta_1","amount_kobo":100000}],` + recipient + `}`, 400, "invalid_legs"},
+		{"negative amount", `{"amount_kobo":100000,"legs":[{"account_id":"acc_apex_1","amount_kobo":-1000},{"account_id":"acc_delta_1","amount_kobo":101000}],` + recipient + `}`, 400, "invalid_legs"},
+		{"duplicate account", `{"amount_kobo":100000,"legs":[{"account_id":"acc_apex_1","amount_kobo":50000},{"account_id":"acc_apex_1","amount_kobo":50000}],` + recipient + `}`, 400, "invalid_legs"},
+		{"client fee rejected", `{"amount_kobo":100000,"legs":[{"account_id":"acc_apex_1","amount_kobo":100000,"fee_kobo":0}],` + recipient + `}`, 400, "invalid_json"},
+		{"other user account", `{"amount_kobo":100000,"legs":[{"account_id":"` + otherAcctID + `","amount_kobo":100000}],` + recipient + `}`, 422, "invalid_account"},
+		{"share exceeds balance plus fee", `{"amount_kobo":7000000,"legs":[{"account_id":"acc_apex_1","amount_kobo":7000000}],` + recipient + `}`, 422, "insufficient_funds"},
+		{"exceeds max legs", `{"amount_kobo":300000,"max_legs":2,"legs":[{"account_id":"acc_apex_1","amount_kobo":100000},{"account_id":"acc_delta_1","amount_kobo":100000},{"account_id":"acc_savanna_1","amount_kobo":100000}],` + recipient + `}`, 422, "too_many_legs"},
+	}
+	for _, tc := range tests {
+		rec := post(h, tc.body)
+		var e struct{ Error struct{ Code string } }
+		json.Unmarshal(rec.Body.Bytes(), &e)
+		if rec.Code != tc.status || e.Error.Code != tc.code {
+			t.Errorf("%s: got %d %s (want %d %s)", tc.name, rec.Code, rec.Body, tc.status, tc.code)
+		}
+	}
+
+	// Revoking a bank link invalidates custom legs referencing its account.
+	_, linked := send(h, "GET", "/api/banks/linked", testToken, "")
+	var harborLinkID string
+	for _, l := range linked["links"].([]any) {
+		m := l.(map[string]any)
+		if m["bank_code"] == "harbor" {
+			harborLinkID = m["id"].(string)
+		}
+	}
+	if code, _ := send(h, "DELETE", "/api/banks/"+harborLinkID, testToken, ""); code != 200 {
+		t.Fatalf("revoke harbor: %d", code)
+	}
+	rec := post(h, `{"amount_kobo":100000,"legs":[{"account_id":"acc_harbor_1","amount_kobo":100000}],`+recipient+`}`)
+	var e struct{ Error struct{ Code string } }
+	json.Unmarshal(rec.Body.Bytes(), &e)
+	if rec.Code != 422 || e.Error.Code != "invalid_account" {
+		t.Fatalf("revoked link account: got %d %s", rec.Code, rec.Body)
+	}
+}

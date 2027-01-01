@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { session } from '../api/session'
@@ -89,4 +89,56 @@ describe('demo path (stubbed wire backend)', () => {
     expect(screen.getByText(/your money is back/i)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /try again/i })).toBeInTheDocument()
   }, 60_000)
+
+  it('sends adjusted waterfall shares and shows matching backend fees on PIN and receipt', async () => {
+    const user = userEvent.setup()
+    renderApp('/pay')
+    await startPayment(user, '100000', /ada n\./i)
+
+    await user.click(screen.getByRole('button', { name: /adjust waterfall/i }))
+
+    fireEvent.change(screen.getByRole('slider', { name: /apex bank share/i }), { target: { value: '0' } })
+    fireEvent.change(screen.getByRole('slider', { name: /delta trust bank share/i }), { target: { value: '5100000' } })
+    fireEvent.change(screen.getByRole('slider', { name: /savanna bank share/i }), { target: { value: '3000000' } })
+    fireEvent.change(screen.getByRole('slider', { name: /harbor mfb share/i }), { target: { value: '1900000' } })
+
+    const confirm = screen.getByRole('button', { name: /confirm with pin/i })
+    await waitFor(() => expect(screen.getByText('₦40.00')).toBeInTheDocument(), { timeout: 5_000 })
+    await waitFor(() => expect(confirm).toBeEnabled(), { timeout: 5_000 })
+    expect(screen.getAllByText('₦100,040.00').length).toBe(2)
+
+    await user.click(confirm)
+    expect(await screen.findByRole('heading', { name: /confirm with your pin/i })).toBeInTheDocument()
+    expect(screen.getByText('₦40.00')).toBeInTheDocument()
+    expect(screen.getByText('₦100,040.00')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /use keyboard/i }))
+    await user.type(screen.getByLabelText(/security pin/i), '4821')
+    await user.click(screen.getByRole('button', { name: /pay now/i }))
+    expect(await screen.findByRole('heading', { name: 'Payment sent' }, { timeout: 30_000 })).toBeInTheDocument()
+
+    const receiptCard = screen.getByRole('heading', { name: 'Receipt' }).closest('div')!.parentElement!
+    expect(within(receiptCard).getByText('Delta Trust Bank')).toBeInTheDocument()
+    expect(within(receiptCard).getByText('₦51,000.00')).toBeInTheDocument()
+    expect(within(receiptCard).getByText('Savanna Bank')).toBeInTheDocument()
+    expect(within(receiptCard).getByText('₦30,000.00')).toBeInTheDocument()
+    expect(within(receiptCard).getByText('Harbor MFB')).toBeInTheDocument()
+    expect(within(receiptCard).getByText('₦19,000.00')).toBeInTheDocument()
+    expect(within(receiptCard).queryByText('Apex Bank')).not.toBeInTheDocument()
+    expect(within(receiptCard).getByText('₦40.00')).toBeInTheDocument()
+    expect(within(receiptCard).getAllByText('₦100,040.00').length).toBeGreaterThan(0)
+  }, 60_000)
+
+  it('blocks confirming when a custom share leaves no room for the bank fee', async () => {
+    const user = userEvent.setup()
+    renderApp('/pay')
+    await startPayment(user, '100000', /ada n\./i)
+
+    await user.click(screen.getByRole('button', { name: /adjust waterfall/i }))
+
+    fireEvent.change(screen.getByRole('slider', { name: /apex bank share/i }), { target: { value: '7000000' } })
+    fireEvent.change(screen.getByRole('slider', { name: /delta trust bank share/i }), { target: { value: '3000000' } })
+
+    expect(await screen.findByText(/cannot cover its chosen share plus the transfer fee/i, {}, { timeout: 5_000 })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /confirm with pin/i })).toBeDisabled()
+  }, 45_000)
 })

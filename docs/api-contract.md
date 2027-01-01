@@ -122,17 +122,19 @@ Split-Pay now plans only from accounts at active links. A bank that is down is s
 
 ## Split-Pay preview in detail
 
-Request fields: amount in kobo, recipient (bank code, 10 digit account number, optional account name), and optional strategy (largest_first or lowest_fee), minimum balance to keep per account in kobo, and a leg limit (default 4, maximum 8). Unknown fields are rejected.
+Request fields: amount in kobo, recipient (bank code, 10 digit account number, optional account name), and optional `legs` (`[{account_id, amount_kobo}]` to pick custom shares instead of auto-planning), strategy (largest_first or lowest_fee), minimum balance to keep per account in kobo, and a leg limit (default 4, maximum 8). Unknown fields (including client-supplied `fee_kobo`) are rejected.
+
+When `legs` is supplied, every leg must name a unique active linked account owned by the caller with a positive `amount_kobo`, the shares must sum to the exact `amount_kobo`, the leg count must fit `max_legs`, and each account must cover its share plus the server-computed bank fee and `min_balance_kobo`. Fees are always calculated by the server.
 
 Response fields: the legs (account id, bank code, bank name, masked account number, amount, fee), the amount, total fee, total debit (amount plus fees, what leaves the user's accounts), the risk result, and a flags list.
 
-Preview error codes: invalid_json, invalid_amount, invalid_recipient, invalid_rules, invalid_strategy (all 400); insufficient_funds (422, details carry spendable and shortfall in kobo); too_many_legs (422); bank_unavailable (502).
+Preview error codes: invalid_json, invalid_amount, invalid_recipient, invalid_legs, invalid_rules, invalid_strategy (all 400); invalid_account (422); insufficient_funds (422, details carry spendable and shortfall in kobo, plus account_id for custom legs); too_many_legs (422); bank_unavailable (502).
 
 ## Split-Pay execute and status in detail
 
-**Execute** takes the same body as preview plus a required Idempotency-Key header (8 to 100 characters). The backend plans again itself and never trusts legs sent by the client. It answers 202 with the payment straight away and finishes the work in the background, so the frontend polls the status endpoint every 1 to 2 seconds until the state is completed, rolled_back or needs_attention.
+**Execute** takes the same body as preview (including optional `legs`) plus a required Idempotency-Key header (8 to 100 characters). When `legs` is omitted, the backend plans the split itself. When `legs` is supplied, the backend validates ownership, active link, share sum, leg limit, and balance plus server-computed fee per account, and executes those exact shares with server-computed fees (client-supplied fees are rejected). It answers 202 with the payment straight away and finishes the work in the background, so the frontend polls the status endpoint every 1 to 2 seconds until the state is completed, rolled_back or needs_attention.
 
-Repeating a key with the same payment returns 200 and the original payment, even after it has finished and balances have moved. Reusing a key for a different amount or recipient returns 409 idempotency_conflict. A missing key returns 400 missing_idempotency_key.
+Repeating a key with the same payment (including the same custom legs when supplied) returns 200 and the original payment, even after it has finished and balances have moved. Reusing a key for a different amount, recipient, or leg shares returns 409 idempotency_conflict. A missing key returns 400 missing_idempotency_key.
 
 **Status** returns the payment id, state, amount, total fee, masked recipient, a message, the legs and timestamps. Each leg has account id, bank code, amount, fee and state; a leg carries an error word (insufficient_funds, bank_unavailable, timeout or bank_error) only when something went wrong. Unknown payments, and payments belonging to someone else, return 404.
 

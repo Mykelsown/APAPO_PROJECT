@@ -59,7 +59,8 @@ export function ResultStep({ status, preview, recipient, onRetry, onNewPayment, 
 
   // Payment Successful (1052:178)
   if (currentStatus.state === 'completed') {
-    const totalDebited = preview.total_amount_kobo + preview.total_fee_kobo
+    const feeKobo = currentStatus.total_fee_kobo ?? preview.total_fee_kobo
+    const totalDebited = preview.total_amount_kobo + feeKobo
     return (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <Card className="lg:col-span-7 space-y-5 p-5 sm:p-6">
@@ -134,7 +135,7 @@ export function ResultStep({ status, preview, recipient, onRetry, onNewPayment, 
             {currentStatus.legs.map((l) => (
               <Row key={l.account_id} k={l.bank_name ?? l.account_id} v={formatKobo(l.amount_kobo)} />
             ))}
-            <Row k="Fees" v={formatKobo(preview.total_fee_kobo)} />
+            <Row k="Fees" v={formatKobo(feeKobo)} />
             <Row k="Total charged" v={formatKobo(totalDebited)} bold />
           </dl>
         </Card>

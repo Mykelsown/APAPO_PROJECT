@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api } from '../../api/client'
 import { toApiError } from '../../api/errors'
-import type { PaymentStatus, PreviewResponse, Recipient, ShieldAlert } from '../../api/types'
+import type { PaymentStatus, PreviewResponse, Recipient, ShareInput, ShieldAlert } from '../../api/types'
 import { ErrorState } from '../../components/ErrorState'
 import { cx, Skeleton, useToast } from '../../components/ui'
 import { describeRecipient } from '../../lib/demoPayees'
@@ -40,7 +40,11 @@ export function SplitPay() {
   const toast = useToast()
   const [step, setStep] = useState<Step>('form')
   const [draft, setDraft] = useState<Draft>({ amountText: '' })
+  const [initialPreview, setInitialPreview] = useState<PreviewResponse | null>(null)
   const [preview, setPreview] = useState<PreviewResponse | null>(null)
+  const [customLegs, setCustomLegs] = useState<ShareInput[] | null>(null)
+  const [repricing, setRepricing] = useState(false)
+  const [repriceError, setRepriceError] = useState<string | undefined>()
   const [shieldAlert, setShieldAlert] = useState<ShieldAlert | null>(null)
   const [paymentId, setPaymentId] = useState<string | null>(null)
   const [result, setResult] = useState<PaymentStatus | null>(null)
@@ -52,11 +56,17 @@ export function SplitPay() {
 
   // One key per confirmed plan. Retries after a network error reuse it so the backend cannot double charge.
   const idemKey = useRef<string | null>(null)
+  const repriceSeq = useRef(0)
 
   function reset() {
+    repriceSeq.current += 1
     setStep('form')
     setDraft({ amountText: '' })
+    setInitialPreview(null)
     setPreview(null)
+    setCustomLegs(null)
+    setRepricing(false)
+    setRepriceError(undefined)
     setShieldAlert(null)
     setPaymentId(null)
     setResult(null)
@@ -79,12 +89,18 @@ export function SplitPay() {
         api.safeSend.shieldCheck(amountKobo).catch(() => null),
       ])
       const alert = shieldRes?.alert ?? null
-      setDraft({ amountText, recipient })
-      setShieldAlert(alert)
-      setPreview({
+      const nextPreview = {
         ...p,
         shield_warning: p.shield_warning || Boolean(alert),
-      })
+      }
+      repriceSeq.current += 1
+      setDraft({ amountText, recipient })
+      setShieldAlert(alert)
+      setInitialPreview(nextPreview)
+      setPreview(nextPreview)
+      setCustomLegs(null)
+      setRepricing(false)
+      setRepriceError(undefined)
       idemKey.current = null
       setStep('preview')
     } catch (e) {
@@ -94,6 +110,46 @@ export function SplitPay() {
     }
   }
 
+  async function reprice(legs: ShareInput[]) {
+    if (!preview || !draft.recipient) return
+    const seq = ++repriceSeq.current
+    setRepricing(true)
+    setRepriceError(undefined)
+    try {
+      const p = await api.splitPay.preview({
+        amount_kobo: preview.total_amount_kobo,
+        recipient: draft.recipient,
+        legs,
+      })
+      if (seq !== repriceSeq.current) return
+      setPreview((prev) => ({
+        ...p,
+        shield_warning: p.shield_warning || Boolean(prev?.shield_warning),
+      }))
+      setCustomLegs(legs)
+      idemKey.current = null
+    } catch (e) {
+      if (seq !== repriceSeq.current) return
+      setRepriceError(fail(e))
+    } finally {
+      if (seq === repriceSeq.current) setRepricing(false)
+    }
+  }
+
+  function resetAuto() {
+    repriceSeq.current += 1
+    setRepricing(false)
+    setRepriceError(undefined)
+    setCustomLegs(null)
+    if (initialPreview) {
+      setPreview((prev) => ({
+        ...initialPreview,
+        shield_warning: initialPreview.shield_warning || Boolean(prev?.shield_warning),
+      }))
+    }
+    idemKey.current = null
+  }
+
   async function execute(pin: string) {
     if (!preview || !draft.recipient) return
     setBusy(true)
@@ -101,7 +157,12 @@ export function SplitPay() {
     idemKey.current ??= crypto.randomUUID()
     try {
       const res = await api.splitPay.execute(
-        { amount_kobo: preview.total_amount_kobo, recipient: draft.recipient, pin },
+        {
+          amount_kobo: preview.total_amount_kobo,
+          recipient: draft.recipient,
+          pin,
+          ...(customLegs ? { legs: customLegs } : {}),
+        },
         idemKey.current,
       )
       setPaymentId(res.payment_id)
@@ -270,15 +331,18 @@ export function SplitPay() {
           preview={preview}
           shieldAlert={shieldAlert}
           recipient={recipientLabel}
+          isCustomized={Boolean(customLegs)}
+          repricing={repricing}
+          repriceError={repriceError}
+          onReprice={reprice}
+          onResetAuto={resetAuto}
           onBack={() => setStep('form')}
           onShieldResolved={() => {
             setShieldAlert(null)
+            setInitialPreview((prev) => (prev ? { ...prev, shield_warning: false } : prev))
             setPreview((prev) => (prev ? { ...prev, shield_warning: false } : prev))
           }}
-          onContinue={(updatedPreview?: PreviewResponse) => {
-            if (updatedPreview) setPreview(updatedPreview)
-            setStep('pin')
-          }}
+          onContinue={() => setStep('pin')}
         />
       )}
       {step === 'pin' && preview && (

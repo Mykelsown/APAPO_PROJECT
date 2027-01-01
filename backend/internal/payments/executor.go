@@ -46,6 +46,19 @@ type StartInput struct {
 	IdempotencyKey string
 	Recipient      Recipient
 	Plan           planner.Plan
+	CustomLegs     bool
+}
+
+func sameLegShares(a, b []Leg) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if a[i].AccountID != b[i].AccountID || a[i].AmountKobo != b[i].AmountKobo {
+			return false
+		}
+	}
+	return true
 }
 
 func newID(prefix string) string {
@@ -75,7 +88,7 @@ func (e *Executor) Start(ctx context.Context, in StartInput) (*Payment, bool, er
 		return nil, false, err
 	}
 	if !created {
-		if existing.AmountKobo != p.AmountKobo || existing.Recipient != p.Recipient {
+		if existing.AmountKobo != p.AmountKobo || existing.Recipient != p.Recipient || (in.CustomLegs && !sameLegShares(existing.Legs, p.Legs)) {
 			return nil, false, ErrIdempotencyConflict
 		}
 		return existing, false, nil
