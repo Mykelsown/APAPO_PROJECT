@@ -29,7 +29,35 @@ describe('Split-Pay Engine & Rollback (wire client)', () => {
     const sumOfLegs = preview.legs.reduce((acc, leg) => acc + leg.amount_kobo, 0)
     expect(sumOfLegs).toBe(15_000_000)
     expect(preview.total_amount_kobo).toBe(15_000_000)
-    expect(preview.total_fee_kobo).toBe(preview.legs.length * 5000)
+    expect(preview.total_fee_kobo).toBe(preview.legs.reduce((s, l) => s + l.fee_kobo, 0))
+    expect(preview.total_fee_kobo).toBe(2_500)
+  })
+
+  it('previews and executes custom legs with server-computed fees', async () => {
+    const legs = [
+      { account_id: 'acc_delta_1', amount_kobo: 5_100_000 },
+      { account_id: 'acc_savanna_1', amount_kobo: 3_000_000 },
+      { account_id: 'acc_harbor_1', amount_kobo: 1_900_000 },
+    ]
+    const preview = await api.splitPay.preview({ amount_kobo: 10_000_000, recipient: LOW, legs })
+    expect(preview.legs.map((l) => [l.account_id, l.amount_kobo, l.fee_kobo])).toEqual([
+      ['acc_delta_1', 5_100_000, 500],
+      ['acc_savanna_1', 3_000_000, 1_000],
+      ['acc_harbor_1', 1_900_000, 2_500],
+    ])
+    expect(preview.total_fee_kobo).toBe(4_000)
+
+    const exec = await api.splitPay.execute(
+      { amount_kobo: 10_000_000, recipient: LOW, pin: '4821', legs },
+      'custom-key-' + Date.now(),
+    )
+    const status = await api.splitPay.status(exec.payment_id)
+    expect(status.total_fee_kobo).toBe(4_000)
+    expect(status.legs.map((l) => [l.account_id, l.amount_kobo])).toEqual([
+      ['acc_delta_1', 5_100_000],
+      ['acc_savanna_1', 3_000_000],
+      ['acc_harbor_1', 1_900_000],
+    ])
   })
 
   it('rejects an amount exceeding combined linked balances with INSUFFICIENT_FUNDS', async () => {

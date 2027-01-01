@@ -21,7 +21,8 @@ function ShareReceiptBody({ status, preview, recipient, onClose }: Props) {
   // Stamped once when the receipt opens, so re-renders do not change the time.
   const [now] = useState(() => new Date().toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' }))
 
-  const totalCharged = preview.total_amount_kobo + preview.total_fee_kobo
+  const feeKobo = status.total_fee_kobo ?? preview.total_fee_kobo
+  const totalCharged = preview.total_amount_kobo + feeKobo
 
   const receiptText = `*APAPO TRANSFER RECEIPT*
 Reference: ${status.payment_id}
@@ -30,7 +31,7 @@ Status: Successful
 
 Recipient: ${recipient}
 Total Amount: ${formatKobo(preview.total_amount_kobo)}
-Network Fees: ${formatKobo(preview.total_fee_kobo)}
+Network Fees: ${formatKobo(feeKobo)}
 Total Charged: ${formatKobo(totalCharged)}
 
 *Multi-Account Breakdown:*
@@ -93,7 +94,7 @@ _Orchestrated securely via Apapo Multi-Bank Infrastructure_`
             </div>
             <div className="flex justify-between">
               <span className="text-[var(--color-ink-muted)] font-medium">Service Fees:</span>
-              <span className="text-[var(--color-ink)] font-semibold">{formatKobo(preview.total_fee_kobo)}</span>
+              <span className="text-[var(--color-ink)] font-semibold">{formatKobo(feeKobo)}</span>
             </div>
           </div>
 

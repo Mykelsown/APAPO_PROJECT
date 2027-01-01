@@ -563,5 +563,59 @@ describe('createRealApi', () => {
     expect(storage.get()).toBeNull()
     expect(onUnauthorized).toHaveBeenCalledTimes(1)
   })
+
+  it('forwards custom legs in splitPay.preview/execute and preserves fees in splitPay.status', async () => {
+    const storage = makeStorage({ access: 'tok_1' })
+    const sent: { url: string; body?: unknown }[] = []
+    const legs = [
+      { account_id: 'acc_delta_1', amount_kobo: 6_000_000 },
+      { account_id: 'acc_savanna_1', amount_kobo: 4_000_000 },
+    ]
+    const fetchFn = vi.fn(async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
+      const url = String(input)
+      sent.push({ url, body: init?.body ? JSON.parse(String(init.body)) : undefined })
+      if (url.endsWith('/api/banks/supported')) {
+        return jsonResponse(200, {
+          banks: [
+            { code: 'delta', name: 'Delta Trust Bank', supported: true },
+            { code: 'savanna', name: 'Savanna Bank', supported: true },
+          ],
+        })
+      }
+      if (url.endsWith('/api/splitpay/preview')) {
+        return jsonResponse(200, {
+          legs: [
+            { account_id: 'acc_delta_1', bank_name: 'Delta Trust Bank', amount_kobo: 6_000_000, fee_kobo: 500 },
+            { account_id: 'acc_savanna_1', bank_name: 'Savanna Bank', amount_kobo: 4_000_000, fee_kobo: 1000 },
+          ],
+          amount_kobo: 10_000_000,
+          total_fee_kobo: 1500,
+          risk: { tier: 'low', reasons: ['no_reports_and_no_warning_signs'] },
+        })
+      }
+      if (url.endsWith('/api/splitpay/execute')) {
+        return jsonResponse(202, { id: 'pay_custom', state: 'planned', message: 'Queued', legs: [] })
+      }
+      return jsonResponse(200, {
+        id: 'pay_custom',
+        state: 'completed',
+        total_fee_kobo: 1500,
+        message: 'Payment sent.',
+        legs: [
+          { account_id: 'acc_delta_1', bank_code: 'delta', amount_kobo: 6_000_000, fee_kobo: 500, state: 'collected' },
+          { account_id: 'acc_savanna_1', bank_code: 'savanna', amount_kobo: 4_000_000, fee_kobo: 1000, state: 'collected' },
+        ],
+      })
+    })
+    const api = createRealApi({ baseUrl: 'http://localhost:8080', storage, fetchFn })
+    await api.splitPay.preview({ amount_kobo: 10_000_000, recipient: { apapo_phone: '08098765432' }, legs })
+    await api.splitPay.execute({ amount_kobo: 10_000_000, recipient: { apapo_phone: '08098765432' }, pin: '4821', legs }, 'custom-idem-1234')
+    const st = await api.splitPay.status('pay_custom')
+
+    expect(sent.find((s) => s.url.endsWith('/api/splitpay/preview'))?.body).toMatchObject({ legs })
+    expect(sent.find((s) => s.url.endsWith('/api/splitpay/execute'))?.body).toMatchObject({ legs })
+    expect(st.total_fee_kobo).toBe(1500)
+    expect(st.legs.map((l) => l.fee_kobo)).toEqual([500, 1000])
+  })
 })
 

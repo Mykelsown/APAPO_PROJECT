@@ -149,9 +149,14 @@ export interface Recipient {
   recipient_type?: 'apapo' | 'outside'
   masked_display_name?: string
 }
+export interface ShareInput {
+  account_id: string
+  amount_kobo: number
+}
 export interface PreviewRequest {
   amount_kobo: number
   recipient: Recipient
+  legs?: ShareInput[]
 }
 export interface PreviewLeg {
   account_id: string
@@ -169,11 +174,12 @@ export interface PreviewResponse {
   shield_warning: boolean
   recipient?: Recipient
 }
-/** The backend plans again itself and never trusts client legs. It needs the user's PIN. */
+/** When `legs` is omitted, the backend plans the split itself. Server always computes fees. */
 export interface ExecuteRequest {
   amount_kobo: number
   recipient: Recipient
   pin: string
+  legs?: ShareInput[]
 }
 export interface ExecuteResponse {
   payment_id: string
@@ -183,12 +189,14 @@ export interface PaymentLeg {
   account_id: string
   bank_name?: string // extension
   amount_kobo: number
+  fee_kobo?: number
   state: LegState
   risk_tier?: RiskTier
 }
 export interface PaymentStatus {
   payment_id: string
   state: PaymentState
+  total_fee_kobo?: number
   legs: PaymentLeg[]
   message: string
   reversal_attempt_count?: number
